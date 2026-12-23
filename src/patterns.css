@@ -242,7 +242,7 @@
 .sl-masonry > * { break-inside: avoid; margin-bottom: 1.5rem; }
 .sl-scene { display: grid; place-items: center; padding: 2rem; text-align: center; border-radius: var(--bs-radius); }
 .sl-scene img { max-height: 10rem; max-width: 100%; }
-.sl-scene .sl-card { width: min(100%,24rem); }
+.sl-scene .card { width: min(100%,24rem); }
 @media (max-width:1199.98px) {
   .sl-reference { grid-template-columns: 13rem minmax(0, 1fr); }
 }
