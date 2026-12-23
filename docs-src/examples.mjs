@@ -247,4 +247,252 @@ snippet('jumbotrons', 'A full-width banner and two compact callouts built with u
   <div class="col-md-6">${block(`<h2>Explore the grid</h2>${cta('grid','See layouts','outline-primary')}`,'h-100 bg-primary-subtle')}</div>
 </div>`));
 
+const template = (name, intro, body) => add('Templates', name, intro, body);
+const localize = rtl => (english, arabic) => rtl ? arabic : english;
+const colors = ['primary','info','danger','success','warning','secondary'];
+const artNames = ['robot','sparkle','sparkle','robot','sparkle','robot'];
+
+function album(rtl) {
+  const t = localize(rtl);
+  const titles = t(['Orbit','Starlight','Eclipse','Daydream','Solar','Echo'], ['مدار','وهج','كسوف','خيال','شمس','صدى']);
+  return `<section lang="${t('en','ar')}">
+  <header class="text-center mb-4">
+    <span class="badge badge-primary mb-3">${t('Studio collection','مجموعة الاستوديو')}</span>
+    <h2 class="display-5">${t('Sticker shelf','مكتبة الملصقات')}</h2>
+    <p class="lead">${t('Six variations on two very important shapes.','ستة تصاميم لشكلين أساسيين.')}</p>
+  </header>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+${titles.map((title, i) => `    <div class="col">
+      <article class="card overflow-hidden h-100">
+        <div class="sl-scene rounded-0 bg-${colors[i]}-subtle" style="min-height: 13rem">
+          <img src="%ROOT%demo/${artNames[i]}.webp" width="128" alt="" style="filter: hue-rotate(${i*46}deg); rotate: ${i % 2 ? -8 : 12}deg">
+        </div>
+        <div class="card-body hstack gap-2 flex-wrap">
+          <h3 class="h5 mb-0 me-auto">${title}</h3>
+          ${toggleButton('heart',t('Like','إعجاب'),'outline-danger')}
+        </div>
+      </article>
+    </div>`).join('\n')}
+  </div>
+</section>`;
+}
+template('album', 'A responsive sticker collection with a favorite toggle on each card.', album(false));
+
+template('pricing', 'A plan comparison with a featured tier and expandable billing answers.',
+  `<header class="text-center mb-4">
+  <h2 class="display-4">Pick your <span class="sl-gradient-text">glow level.</span></h2>
+  <p class="lead">Monthly Orbit plans, priced in imaginary dollars.</p>
+</header>
+<div class="row g-3 row-cols-1 row-cols-lg-3">
+${[
+  ['Starter',0,'20 prompts','One private album','Sign in','sign-in'],
+  ['Creator',12,'2,000 prompts','Unlimited albums','Review checkout','checkout'],
+  ['Studio',49,'10 shared workspaces','Team analytics','Preview analytics','dashboard']
+].map(([name, cost, first, second, label, url], i) => `  <div class="col">
+    <article class="card card-body p-4 h-100${i===1?' border-primary border-2 shadow-lg':''}">
+      <h3 class="h4">${name} ${i===1?'<span class="badge badge-primary">Popular</span>':''}</h3>
+      <p><strong class="display-5">$${cost}</strong> / month</p>
+      <ul class="list-unstyled mb-4">
+        <li>${icon('check',16)} ${first}</li>
+        <li>${icon('check',16)} ${second}</li>
+      </ul>
+      <div class="mt-auto">${cta(url,label,i===1?'primary':'outline-primary')}</div>
+    </article>
+  </div>`).join('\n')}
+</div>
+<details class="sl-glass mt-4 p-3">
+  <summary class="fw-bold">Will I be charged?</summary>
+  <p class="mt-2 mb-0">No. The example checkout runs entirely in this page.</p>
+</details>`);
+
+function checkout(rtl) {
+  const t = localize(rtl);
+  return `<section lang="${t('en','ar')}" class="row g-4 justify-content-center">
+  <div class="col-lg-6">
+    <form class="needs-validation sl-glass p-4" autocomplete="off" onsubmit="event.preventDefault(); if (this.checkValidity()) Slop.show('#receipt')">
+      <h2 class="h3">${t('Review your plan','مراجعة خطتك')}</h2>
+      <p class="text-body-secondary">${t('Use sample details. Nothing leaves this page.','استخدم بيانات تجريبية. لن تُرسل معلوماتك.')}</p>
+      <label class="form-label" for="workspace">${t('Workspace','مساحة العمل')}</label>
+      <input id="workspace" class="form-control" placeholder="${t('Studio 42','استوديو ٤٢')}" required>
+      <div class="invalid-feedback">${t('Enter a workspace name.','أدخل اسم مساحة العمل.')}</div>
+      <label class="form-label mt-3" for="contact">${t('Billing email','البريد الإلكتروني')}</label>
+      <input id="contact" type="email" class="form-control" value="demo@example.com" dir="ltr" required>
+      <div class="invalid-feedback">${t('Enter a valid email address.','أدخل بريدًا إلكترونيًا صالحًا.')}</div>
+      <label class="form-label mt-3" for="delivery">${t('Monthly report','التقرير الشهري')}</label>
+      <select id="delivery" class="form-select">
+        <option>${t('Email summary','ملخص بالبريد')}</option><option>${t('Dashboard only','لوحة التحكم فقط')}</option>
+      </select>
+      <label class="form-check my-3">
+        <input class="form-check-input" type="checkbox" required>
+        ${t('I understand this is a simulation.','أفهم أن هذه محاكاة.')}
+      </label>
+      <button class="btn btn-primary w-100">${icon('lock',16)} ${t('Complete demo order','إتمام الطلب التجريبي')}</button>
+    </form>
+  </div>
+  <aside class="col-lg-4">
+    <div class="card card-body p-4">
+      <div class="hstack gap-2 mb-3">${art('sparkle',40)} <strong>${t('Orbit Creator','أوربت للمبدعين')}</strong></div>
+      <p class="hstack justify-content-between">${t('One month','شهر واحد')} <bdi>$12</bdi></p>
+      <div class="hstack border-top pt-3 justify-content-between"><strong>${t('Due in demo','إجمالي المحاكاة')}</strong> <bdi>$12</bdi></div>
+    </div>
+  </aside>
+  ${modal('receipt',t('Demo complete','اكتملت المحاكاة'), t('Your practice order is complete. No payment was taken.','اكتمل طلبك التجريبي. لم يتم تحصيل أي رسوم.'), t('Close','إغلاق'))}
+</section>`;
+}
+template('checkout','Client-side validation, an order summary and a simulated purchase without a payment service.',checkout(false));
+
+template('product','A launch page combines a compact header, a focused hero and three product features.',
+  wrap(`<header class="navbar">${brand}<nav class="nav">${navLinks}</nav></header>
+${hero}
+${features}
+${footer}`));
+
+template('cover','A single-screen invitation that adapts to the viewport height.',
+  `<section class="sl-aurora d-flex flex-column align-items-center text-center justify-content-between gap-4 rounded-5 p-4" style="min-height: 70dvh">
+  ${brand}
+  <div>
+    ${art('sparkle',100)}
+    <h2 class="display-3 my-3">Meet the <span class="sl-gradient-text">glow club.</span></h2>
+    <p class="lead">A tiny space for extremely shiny things.</p>
+    ${cta('album','Enter the gallery')}
+  </div>
+  <small class="text-body-secondary">An Orbit Studio exhibition</small>
+</section>`);
+
+function showcase(rtl) {
+  const t = localize(rtl);
+  const slides = t(['Instant ideas','Limitless sparkle','Meet your copilot'],['أفكار فورية','بريق بلا حدود','رفيقك الذكي']);
+  return `<section id="tour" class="carousel carousel-fade" aria-label="${t('Studio tour','جولة الاستوديو')}" lang="${t('en','ar')}">
+  <div class="carousel-inner">
+${slides.map((title, i) => `    <article class="carousel-item${i===0?' active':''}">
+      <div class="sl-scene bg-${colors[i]}-subtle px-5 py-5" style="min-height: 23rem">
+        <div>
+          ${art(i===1?'sparkle':'robot',132)}
+          <h2 class="display-6 mt-3">${title}</h2>
+          ${link((i===1?'album':'dashboard') + (rtl?'-rtl':''), t('Explore','استكشف'), 'fw-bold')}
+        </div>
+      </div>
+    </article>`).join('\n')}
+  </div>
+  <button class="carousel-control-prev" data-bs-target="#tour" data-bs-slide="prev" aria-label="${t('Previous','السابق')}"></button>
+  <button class="carousel-control-next" data-bs-target="#tour" data-bs-slide="next" aria-label="${t('Next','التالي')}"></button>
+  <div class="carousel-indicators">
+    ${slides.map((title,i)=>`<button class="${i===0?'active':''}" data-bs-target="#tour" data-bs-slide-to="${i}" aria-label="${title}"></button>`).join('\n    ')}
+  </div>
+</section>`;
+}
+template('carousel','A three-slide studio tour controlled by arrows, indicators, keyboard or swipe.',showcase(false));
+
+function blog(rtl) {
+  const t = localize(rtl);
+  return `<article class="vstack gap-4" lang="${t('en','ar')}">
+  <header class="text-center">
+    <p class="text-uppercase text-body-secondary fw-bold mb-2">${t('Orbit Journal','مجلة أوربت')}</p>
+    <h2 class="display-4">${t('A little less sparkle','بريق أقل قليلاً')}</h2>
+    <p class="text-body-secondary">${t('Studio notes · 2 min read','ملاحظات الاستوديو · دقيقتان للقراءة')}</p>
+  </header>
+  <div class="row justify-content-center g-4">
+    <div class="col-lg-7">
+      <figure>
+        <div class="sl-scene bg-primary-subtle">${art('sparkle',130)}</div>
+        <figcaption class="figure-caption mt-2">${t('One of the seventeen stars on our first screen.','نجمة من سبع عشرة نجمة على شاشتنا الأولى.')}</figcaption>
+      </figure>
+      <p class="lead">${t('When everyone asked where the Save button was, we knew the stars had won.','عندما سأل الجميع عن زر الحفظ، عرفنا أن النجوم قد فازت.')}</p>
+      <h3>${t('The second draft','المسودة الثانية')}</h3>
+      <p>${t('We removed sixteen stars. We moved the last one next to the primary action, kept its label visible and put the rest of the controls back on a quiet surface.','أزلنا ست عشرة نجمة. وضعنا الأخيرة بجوار الإجراء الرئيسي وأبقينا اسمه واضحًا، ثم أعدنا بقية الأزرار إلى خلفية هادئة.')}</p>
+      <blockquote class="blockquote">${t('One good highlight beats seventeen competing ones.','إشارة واحدة واضحة أفضل من سبع عشرة إشارة متنافسة.')}</blockquote>
+    </div>
+    <aside class="col-lg-3">
+      <div class="card card-body">
+        <h3 class="h5">${t('From the studio','من الاستوديو')}</h3>
+        ${link(rtl?'album-rtl':'album',t('Open sticker shelf','استعرض الملصقات'),'mb-2')}
+        ${link(rtl?'carousel-rtl':'carousel',t('Take the tour','شاهد الجولة'),'')}
+      </div>
+    </aside>
+  </div>
+</article>`;
+}
+template('blog','An editorial layout with a cover image, quote and related links.',blog(false));
+
+function dashboard(rtl) {
+  const t = localize(rtl);
+  const metrics = t(['Prompts','Images','Exports'], ['الطلبات','الصور','التصدير']);
+  const items = t(['Brand update','Launch email','Studio deck'], ['تحديث الهوية','رسالة الإطلاق','عرض الاستوديو']);
+  return `<section lang="${t('en','ar')}" class="row g-4">
+  <aside class="col-lg-3">
+    <div class="sl-glass p-3">
+      <div class="hstack gap-2 mb-3">${art('robot',44)}<strong>${t('Orbit Studio','استوديو أوربت')}</strong></div>
+      ${sideMenu(rtl)}
+    </div>
+  </aside>
+  <div class="col-lg-9">
+    <header class="hstack gap-3 flex-wrap justify-content-between mb-3">
+      <h2 class="h3 mb-0">${t('This week','هذا الأسبوع')}</h2>
+      ${cta(rtl?'album-rtl':'album',t('View gallery','عرض المعرض'))}
+    </header>
+    <div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
+${metrics.map((title,i)=>`      <div class="col">
+        <div class="card card-body">
+          <span class="text-body-secondary">${title}</span>
+          <strong class="fs-2">${[820,376,142][i]}</strong>
+          <div class="progress" role="progressbar" aria-label="${title}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${[82,65,42][i]}">
+            <div class="progress-bar bg-${colors[i]}" style="width: ${[82,65,42][i]}%"></div>
+          </div>
+        </div>
+      </div>`).join('\n')}
+    </div>
+    <h3 class="h5">${t('Recent projects','المشاريع الأخيرة')}</h3>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead><tr><th>${t('Name','الاسم')}</th><th>${t('Owner','المسؤول')}</th><th>${t('Stage','المرحلة')}</th></tr></thead>
+        <tbody>
+${items.map((name,i)=>`          <tr><th scope="row">${name}</th><td>${t(['Lee','Alex','Maya'],['لي','أليكس','مايا'])[i]}</td><td><span class="badge badge-${['success','warning','primary'][i]}">${t(['Live','Review','Draft'],['منشور','مراجعة','مسودة'])[i]}</span></td></tr>`).join('\n')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>`;
+}
+template('dashboard','A responsive workspace with summary metrics, progress indicators and a project table.',dashboard(false));
+
+template('sign-in','A local sign-in simulation with a demo code, floating labels and validation feedback.',
+  `<div class="sl-aurora sl-scene py-5 px-2">
+  <form class="card card-body needs-validation text-start p-4" autocomplete="off" onsubmit="event.preventDefault(); if (this.checkValidity()) Slop.show('#signed-in')">
+    <header class="text-center mb-3">
+      ${art('robot',84)}
+      <h2 class="h3 mt-2">Welcome back</h2>
+      <p class="text-body-secondary mb-0">Use demo code <strong>424242</strong> to enter.</p>
+    </header>
+    <div class="form-floating mb-3">
+      <input class="form-control" type="email" id="demo-email" value="demo@example.com" placeholder="Email" readonly>
+      <label for="demo-email">Demo account</label>
+    </div>
+    <div class="form-floating mb-3">
+      <input class="form-control" id="demo-code" inputmode="numeric" maxlength="6" pattern="424242" placeholder="Code" required>
+      <label for="demo-code">Demo code</label>
+      <div class="invalid-feedback">Use 424242 for this simulation.</div>
+    </div>
+    <button class="btn btn-primary">Sign in ${icon('arrow')}</button>
+  </form>
+</div>
+${modal('signed-in','Signed in to the demo', `<p>No credentials were sent.</p>${cta('dashboard','Open the dashboard')}`)}`);
+
+const pinnedFooter = navigation => `<div class="vstack gap-4 p-3 rounded border" style="min-height: 72dvh">
+  ${navigation ? `<nav class="navbar">${brand}<div class="nav">${navLinks}</div></nav>` : ''}
+  <section class="flex-grow-1 p-3">
+    <h2 class="display-6">Short page, grounded footer.</h2>
+    <p class="lead">The content above this footer takes up any spare height.</p>
+    <details>
+      <summary>Show a longer example</summary>
+      <div class="my-4">${features}</div>
+    </details>
+  </section>
+  ${footer}
+</div>`;
+template('sticky-footer','A flex column positions the footer at the bottom of a short page.', pinnedFooter(false));
+template('sticky-footer-navbar','Add responsive navigation above a flexible body and bottom-aligned footer.', pinnedFooter(true));
+template('jumbotron','An oversized campaign banner with feature panels and a site footer.', wrap(`${banner}
+${features}
+${footer}`));
+
 export default pages;
