@@ -62,7 +62,9 @@ ${modes}
 </div>`),
   {title:'Change the page',text:'Remove the attribute to return to the OS setting. The theme button in this site saves its preference locally.',lang:'js',code:`const root = document.documentElement
 root.dataset.bsTheme = 'dark'
-root.removeAttribute('data-bs-theme')`})
+
+// To follow the system again, run this line instead.
+// root.removeAttribute('data-bs-theme')`})
 add('customize/components','Change the appearance of one instance without affecting its neighbors.',
   sample('Button shape','Override a local custom property on a variant or an individual control.',`<button class="btn btn-primary" style="--bs-btn-border-radius: 50rem">Rounded</button>
 <button class="btn btn-primary" style="--bs-btn-border-radius: .3rem">Square</button>`),
@@ -108,7 +110,7 @@ add('about/team','Find the project owner, contributors and ways to give feedback
   {title:'Contributors',text:`See the <a href="${repo}/graphs/contributors">live contributor list</a> on GitHub. To report a bug, include a minimal example, the browser version and a short description of what happened.`})
 add('about/brand','Write the project name as slop.css. The dot is part of the name.',
   {title:'Logomark',html:`<div class="sl-glass p-4 d-flex align-items-center gap-3"><img width="72" src="%ROOT%demo/logo.svg" alt="Two violet sparkles"><a href="%ROOT%demo/logo.svg" download>Download SVG mark</a></div>`},
-  {title:'Website art',text:'The floating robot and sparkle belong to the documentation site. They are optional for consumers of the library. See the <a href="%ROOT%demo/artwork.md">artwork prompts</a>.'})
+  {title:'Website art',text:`The floating robot and sparkle belong to the documentation site. They are optional for consumers of the library. See the <a href="${repo}/blob/main/demo/artwork.md">artwork prompts</a>.`})
 add('about/license','The repository tracks the library code and site assets separately from third-party references.',
   {title:'Project code',text:`This project has no published license file at this revision. Check the <a href="${repo}">repository</a> for updates or contact the maintainer about permissions.`},
   {title:'Third-party material',text:'Plus Jakarta Sans is bundled only with the site under the <a href="%ROOT%demo/plus-jakarta-sans-LICENSE.txt">SIL Open Font License</a>. The compatibility inventory uses names from <a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3</a>. The framework does not load Bootstrap.'})

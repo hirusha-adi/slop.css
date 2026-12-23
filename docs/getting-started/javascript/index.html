@@ -62,7 +62,7 @@
       <p class="lead">Slop’s optional browser script adds behavior through data attributes and the window.Slop API.</p>
       <section class="sl-section">
   <h2 id="load-once">Load once</h2>
-  <p>Use this script on a new Slop site. For a styling-only change on an existing Bootstrap project, <a href="../../../docs/getting-started/bootstrap/index.html">Swap your Bootstrap stylesheet</a> and keep the original JavaScript instead.</p>
+  <p>Use this script on a new Slop site. For a styling-only change on an existing Bootstrap project, <a href="../../../docs/getting-started/bootstrap/index.html">swap your Bootstrap stylesheet</a> and keep the original JavaScript instead.</p>
 
   <div class="sl-preview">
   <div class="sl-preview-bar">HTML<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
@@ -82,20 +82,21 @@
 </section>
 <section class="sl-section">
   <h2 id="methods-and-events">Methods and events</h2>
-  <p>Run these methods after the deferred script loads. Use <code>Slop.refresh()</code> after inserting new component trees. Slop has its own API and events. Existing calls to <code>bootstrap.Modal</code> and other Bootstrap constructors still need Bootstrap JS.</p>
+  <p>Run this example after the deferred script loads, using the panel above. To close or toggle the panel, call <code>Slop.hide('#reveal')</code> or <code>Slop.toggle('#reveal')</code>.</p>
 
   <div class="sl-preview">
   <div class="sl-preview-bar">JS<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
-  <pre class="sl-code"><code>Slop.show('#reveal')
-Slop.hide('#reveal')
-Slop.toggle('#reveal')
-Slop.slide('#slides', 'next')
-Slop.refresh()
-
-document.addEventListener('sl:shown', event =<b>&gt;</b> {
+  <pre class="sl-code"><code>document.querySelector('#reveal').addEventListener('sl:shown', event =<b>&gt;</b> {
   console.log(event.target, event.detail.trigger)
-})</code></pre>
+})
+Slop.show('#reveal')</code></pre>
 </div>
+</section>
+<section class="sl-section">
+  <h2 id="other-controls">Other controls</h2>
+  <p>Use <code>Slop.slide(element, 'next')</code> with a <a href="../../../docs/components/carousel/index.html">carousel element</a>. Call <code>Slop.refresh()</code> after inserting new component trees. Slop has its own API and events. Existing calls to <code>bootstrap.Modal</code> and other Bootstrap constructors still need Bootstrap JS.</p>
+
+
 </section>
 <section class="sl-section">
   <h2 id="lifecycle">Lifecycle</h2>
@@ -109,7 +110,7 @@ document.addEventListener('sl:shown', event =<b>&gt;</b> {
     </main>
     <nav class="sl-rail d-none d-xl-block border-start" aria-label="On this page" id="outline">
       <div class="sl-rail-title">On this page</div>
-      <a class="nav-link" href="#load-once">Load once</a><a class="nav-link" href="#data-attributes">Data attributes</a><a class="nav-link" href="#methods-and-events">Methods and events</a><a class="nav-link" href="#lifecycle">Lifecycle</a>
+      <a class="nav-link" href="#load-once">Load once</a><a class="nav-link" href="#data-attributes">Data attributes</a><a class="nav-link" href="#methods-and-events">Methods and events</a><a class="nav-link" href="#other-controls">Other controls</a><a class="nav-link" href="#lifecycle">Lifecycle</a>
     </nav>
   </div>
 <footer class="sl-frame border-top d-flex flex-wrap gap-3 align-items-center justify-content-between py-4 mt-5 small">

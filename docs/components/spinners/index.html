@@ -64,26 +64,28 @@
   <h2 id="rotating-border">Rotating border</h2>
   <p>A spinner uses the current text color. Include one readable status for screen readers and mark any repeated decoration as hidden.</p>
 
-  <div class="sl-preview"><div class="sl-preview-body"><div class="d-flex flex-wrap align-items-center gap-2">
-  <span class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading Primary</span></span>
-  <span class="spinner-border text-secondary" role="status"><span class="visually-hidden">Loading Secondary</span></span>
-  <span class="spinner-border text-success" role="status"><span class="visually-hidden">Loading Success</span></span>
-  <span class="spinner-border text-danger" role="status"><span class="visually-hidden">Loading Danger</span></span>
-  <span class="spinner-border text-warning" role="status"><span class="visually-hidden">Loading Warning</span></span>
-  <span class="spinner-border text-info" role="status"><span class="visually-hidden">Loading Info</span></span>
-  <span class="spinner-border text-light" role="status"><span class="visually-hidden">Loading Light</span></span>
-  <span class="spinner-border text-dark" role="status"><span class="visually-hidden">Loading Dark</span></span>
+  <div class="sl-preview"><div class="sl-preview-body"><div class="d-flex flex-wrap align-items-center gap-2" role="status">
+  <span class="spinner-border text-primary" aria-hidden="true"></span>
+  <span class="spinner-border text-secondary" aria-hidden="true"></span>
+  <span class="spinner-border text-success" aria-hidden="true"></span>
+  <span class="spinner-border text-danger" aria-hidden="true"></span>
+  <span class="spinner-border text-warning" aria-hidden="true"></span>
+  <span class="spinner-border text-info" aria-hidden="true"></span>
+  <span class="spinner-border text-light" aria-hidden="true"></span>
+  <span class="spinner-border text-dark" aria-hidden="true"></span>
+  <span class="visually-hidden">Loading</span>
 </div></div>
   <div class="sl-preview-bar">HTML<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
-  <pre class="sl-code"><code><b>&lt;div</b> <em>class</em>=<i>"d-flex flex-wrap align-items-center gap-2"</i><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-primary"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Primary<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-secondary"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Secondary<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-success"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Success<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-danger"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Danger<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-warning"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Warning<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-info"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Info<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-light"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Light<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
-  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-dark"</i> <em>role</em>=<i>"status"</i><b>&gt;</b><b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading Dark<b>&lt;/span</b><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <pre class="sl-code"><code><b>&lt;div</b> <em>class</em>=<i>"d-flex flex-wrap align-items-center gap-2"</i> <em>role</em>=<i>"status"</i><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-primary"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-secondary"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-success"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-danger"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-warning"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-info"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-light"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"spinner-border text-dark"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;span</b> <em>class</em>=<i>"visually-hidden"</i><b>&gt;</b>Loading<b>&lt;/span</b><b>&gt;</b>
 <b>&lt;/div</b><b>&gt;</b></code></pre>
 </div>
 </section>

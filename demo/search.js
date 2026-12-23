@@ -3,7 +3,7 @@ window.slopPages = [
     "Introduction",
     "Getting started",
     "docs/getting-started/introduction",
-    "Already using Bootstrap? Use the component library Try your first component Starter page btn btn-primary btn-outline-primary"
+    "Already using Bootstrap? Use the component library Try your first component Starter page btn btn-primary"
   ],
   [
     "Replace Bootstrap CSS",
@@ -33,7 +33,7 @@ window.slopPages = [
     "JavaScript",
     "Getting started",
     "docs/getting-started/javascript",
-    "Load once Data attributes Methods and events Lifecycle btn btn-primary collapse mt-3"
+    "Load once Data attributes Methods and events Other controls Lifecycle btn btn-primary collapse mt-3"
   ],
   [
     "Webpack",
@@ -393,7 +393,7 @@ window.slopPages = [
     "Spinners",
     "Components",
     "docs/components/spinners",
-    "Rotating border Growing spinner Busy action d-flex flex-wrap align-items-center gap-2 spinner-border text-primary visually-hidden text-secondary text-success text-danger text-warning text-info text-light text-dark justify-content-center gap-3 spinner-grow spinner-grow-sm btn btn-primary spinner-border-sm"
+    "Rotating border Growing spinner Busy action d-flex flex-wrap align-items-center gap-2 spinner-border text-primary text-secondary text-success text-danger text-warning text-info text-light text-dark visually-hidden justify-content-center gap-3 spinner-grow spinner-grow-sm btn btn-primary spinner-border-sm"
   ],
   [
     "Toasts",

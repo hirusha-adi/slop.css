@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs'
 import { cdn, doc, route, repo, escape, inventory } from './layout.mjs'
-import { colors } from '../src/utilities.mjs'
 import { icon } from '../src/icons.mjs'
 
 const pages = []
@@ -10,11 +9,9 @@ function add(path, intro, ...sections) {
 }
 const link = `<link rel="stylesheet" href="${cdn}slop.css">`
 const script = `<script src="${cdn}slop.js" defer></script>`
-const pair = `<button type="button" class="btn btn-primary">Generate magic</button>
-<button type="button" class="btn btn-outline-primary">Try again</button>`
 const downloads = ['slop.css','slop.js','slop-icons.svg','slop-dropin.css']
 const file = name => `<a href="%ROOT%${name}" download>${name}</a>`
-const swap = `<a href="${doc('getting-started/bootstrap')}">Swap your Bootstrap stylesheet</a>`
+const swap = `<a href="${doc('getting-started/bootstrap')}">swap your Bootstrap stylesheet</a>`
 const boot = 'https://getbootstrap.com/docs/5.3/'
 const boilerplate = `<!doctype html>
 <html lang="en">
@@ -43,10 +40,10 @@ const setup = {
 }
 add('getting-started/introduction',
   'Slop is a CSS component library for building brilliantly overdesigned websites. Start with familiar Bootstrap 5.3 classes and add as much glow as you like.',
-  {title:'Already using Bootstrap?',text:`${swap} and keep your existing markup and Bootstrap JavaScript. For plain HTML without classes, see <a href="${doc('getting-started/drop-in')}">drop-in mode</a>.`},
+  {title:'Already using Bootstrap?',text:`You can ${swap} and keep your existing markup and Bootstrap JavaScript. For plain HTML without classes, see <a href="${doc('getting-started/drop-in')}">drop-in mode</a>.`},
   setup,
-  {title:'Try your first component',text:'Combine a base class with a color or style variant. Click to toggle the first button.',demo:pair.replace('class="btn btn-primary"', 'class="btn btn-primary" data-bs-toggle="button" aria-pressed="false"')},
-  {title:'Starter page',text:`Save this document as <code>index.html</code> or ${file('slop.css')} and ${file('slop.js')} locally and adjust the URLs. Browse <a href="${route('docs/components')}">all 24 components</a> and <a href="${route('examples')}">complete examples</a>.`,code:boilerplate})
+  {title:'Try your first component',text:'Combine a base class with a color or style variant. Use the button to switch between its active and inactive states.',demo:'<button type="button" class="btn btn-primary" data-bs-toggle="button" aria-pressed="false">Toggle sparkles</button>'},
+  {title:'Starter page',text:`Save this document as <code>index.html</code>. To work offline, download ${file('slop.css')} and ${file('slop.js')} to the same folder and replace the CDN URLs with the filenames. Browse <a href="${route('docs/components')}">all 24 components</a> and <a href="${route('examples')}">complete examples</a>.`,code:boilerplate})
 pages.push({group:'getting-started',slug:'bootstrap',title:'Replace Bootstrap CSS',
   intro:'Keep your Bootstrap 5.3 classes, layout and JavaScript. Replace the stylesheet URL to change the look of the entire site.',
   sections:[
@@ -64,7 +61,7 @@ pages.push({group:'getting-started',slug:'bootstrap',title:'Replace Bootstrap CS
   </div>
 </div>`},
     {title:'Keep one JavaScript runtime', text:`Leave <a href="${boot}getting-started/javascript/">Bootstrap’s bundle</a> and existing plugin initialization in place on a Bootstrap site. Loading <code>slop.js</code> as well would run two handlers per click. For a new Slop project, you can use our <a href="${doc('getting-started/javascript')}">vanilla JS API</a> instead.`},
-    {title:'What is covered?',text:`The build checks all <a href="%ROOT%reference/classes.txt">2,026 class names</a> and <a href="%ROOT%reference/elements.txt">51 native element names</a> against Bootstrap 5.3.9. This checks selector coverage. Dimensions, spacing, colors and motion intentionally differ. Test your custom overrides, compiled Sass, plugins and responsive breakpoints. Bootstrap 4 and 6 use different markup and are outside this target.`}
+    {title:'What is covered?',text:`The build checks all <a href="%ROOT%reference/classes.txt">2,026 class names</a>, <a href="%ROOT%reference/elements.txt">51 native element names</a> and <a href="%ROOT%reference/properties.txt">449 CSS custom property names</a> against Bootstrap 5.3.9. Matching names do not guarantee identical behavior. Dimensions, spacing, colors and motion intentionally differ. Test your custom overrides, compiled Sass, plugins and responsive breakpoints. Bootstrap 4 and 6 use different markup and are outside this target.`}
   ]})
 add('getting-started/download','Use the ready-made files directly or build a custom copy.',
   {title:'Choose your files',html:`<div class="list-group">${downloads.map((name,i)=>`<a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="%ROOT%${name}" download><span><b>${name}</b><small class="d-block text-body-secondary">${['Component styles, grid and utilities','Optional component behaviors','48 SVG symbols','Optional classless theme'][i]}</small></span>${icon('download')}</a>`).join('')}</div>`},
@@ -84,15 +81,11 @@ add('getting-started/javascript','Slop’s optional browser script adds behavior
   {title:'Load once',text:`Use this script on a new Slop site. For a styling-only change on an existing Bootstrap project, ${swap} and keep the original JavaScript instead.`,code:script},
   {title:'Data attributes',text:'Give each target a unique ID. A button can reference the ID with a CSS selector and expose its initial state to screen readers.',demo:`<button class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#reveal" aria-expanded="false" aria-controls="reveal">Reveal the secret</button>
 <div id="reveal" class="collapse"><p class="mt-3">It was a linear gradient.</p></div>`},
-  {title:'Methods and events',text:'Run these methods after the deferred script loads. Use <code>Slop.refresh()</code> after inserting new component trees. Slop has its own API and events. Existing calls to <code>bootstrap.Modal</code> and other Bootstrap constructors still need Bootstrap JS.',lang:'js',code:`Slop.show('#reveal')
-Slop.hide('#reveal')
-Slop.toggle('#reveal')
-Slop.slide('#slides', 'next')
-Slop.refresh()
-
-document.addEventListener('sl:shown', event => {
+  {title:'Methods and events',text:`Run this example after the deferred script loads, using the panel above. To close or toggle the panel, call <code>Slop.hide('#reveal')</code> or <code>Slop.toggle('#reveal')</code>.`,lang:'js',code:`document.querySelector('#reveal').addEventListener('sl:shown', event => {
   console.log(event.target, event.detail.trigger)
-})`},
+})
+Slop.show('#reveal')`},
+  {title:'Other controls',text:`Use <code>Slop.slide(element, 'next')</code> with a <a href="${doc('components/carousel')}">carousel element</a>. Call <code>Slop.refresh()</code> after inserting new component trees. Slop has its own API and events. Existing calls to <code>bootstrap.Modal</code> and other Bootstrap constructors still need Bootstrap JS.`},
   {title:'Lifecycle',text:'Listen for <code>sl:show</code>, <code>sl:shown</code>, <code>sl:hide</code>, <code>sl:hidden</code>, <code>sl:slide</code>, <code>sl:slid</code> and <code>sl:activate</code>. Cancel a show, hide or slide request with <code>event.preventDefault()</code>.'})
 for (const [name, info, command] of [
   ['Webpack','Use a CSS rule with style-loader and css-loader in an existing webpack app. Alternatively copy the compiled files into your static assets and link them in the HTML template.','npx webpack --mode production'],
@@ -101,7 +94,7 @@ for (const [name, info, command] of [
 ]) {
   add('getting-started/'+name.toLowerCase(),`Use the compiled Slop files in an existing ${name} project.`,
     {title:'Import locally',text:`${info} Put ${file('slop.css')} and ${file('slop.js')} in a <code>vendor</code> directory beside your entry module.`,lang:'js',code:`import './vendor/slop.css'\nimport './vendor/slop.js'`},
-    ...(name==='Webpack'?[{title:'CSS loader rule',text:'If your project has no CSS pipeline, install the two loaders as dev dependencies and add this rule to module.rules.',lang:'js',code:`{ test: /\.css$/i, use: ['style-loader', 'css-loader'] }`}]:[]),
+    ...(name==='Webpack'?[{title:'CSS loader rule',text:'If your project has no CSS pipeline, install the two loaders as dev dependencies and add this rule to module.rules.',lang:'js',code:String.raw`{ test: /\.css$/i, use: ['style-loader', 'css-loader'] }`}]:[]),
     {title:'Build and check',text:'Build the project and open its production output through your normal preview server. Confirm that the styles load only once.',lang:'shell',code:command},
     {title:'Smoke test',text:'Press the button and check that its state changes.',demo:'<button type="button" class="btn btn-primary" data-bs-toggle="button" aria-pressed="false">Toggle glow</button>'})
 }

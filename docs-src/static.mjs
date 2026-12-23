@@ -573,7 +573,10 @@ add('components', 'progress', 'Progress',
 add('components', 'spinners', 'Spinners',
   'Show ongoing work when there is no meaningful percentage to display.',
   example('Rotating border', 'A spinner uses the current text color. Include one readable status for screen readers and mark any repeated decoration as hidden.',
-    wrap(variants((tone,label) => `  <span class="spinner-border text-${tone}" role="status"><span class="visually-hidden">Loading ${label}</span></span>`))),
+`<div class="d-flex flex-wrap align-items-center gap-2" role="status">
+${variants(tone => `  <span class="spinner-border text-${tone}" aria-hidden="true"></span>`)}
+  <span class="visually-hidden">Loading</span>
+</div>`),
   example('Growing spinner', 'Use the matching small modifier for compact indicators. Center a single spinner with flex utilities or set a custom <code>--bs-spinner-size</code>.',
 `<div class="d-flex justify-content-center align-items-center gap-3 text-primary" role="status">
   <span class="spinner-grow spinner-grow-sm"></span>
