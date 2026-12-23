@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs'
 import { colors } from '../src/utilities.mjs'
 import { icon } from '../src/icons.mjs'
-import { doc, route, repo, inventory } from './layout.mjs'
+import { doc, route, repo, inventory, escape } from './layout.mjs'
 
 const pages = []
 function add(path, intro, ...sections) {
@@ -111,9 +112,15 @@ add('about/team','Find the project owner, contributors and ways to give feedback
 add('about/brand','Write the project name as slop.css. The dot is part of the name.',
   {title:'Logomark',html:`<div class="sl-glass p-4 d-flex align-items-center gap-3"><img width="72" src="%ROOT%demo/logo.svg" alt="Two violet sparkles"><a href="%ROOT%demo/logo.svg" download>Download SVG mark</a></div>`},
   {title:'Website art',text:`The floating robot and sparkle belong to the documentation site. They are optional for consumers of the library. See the <a href="${repo}/blob/main/demo/artwork.md">artwork prompts</a>.`})
-add('about/license','The repository tracks the library code and site assets separately from third-party references.',
-  {title:'Project code',text:`This project has no published license file at this revision. Check the <a href="${repo}">repository</a> for updates or contact the maintainer about permissions.`},
-  {title:'Third-party material',text:'Plus Jakarta Sans is bundled only with the site under the <a href="%ROOT%demo/plus-jakarta-sans-LICENSE.txt">SIL Open Font License</a>. The compatibility inventory uses names from <a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3</a>. The framework does not load Bootstrap.'})
+const [licenseTitle, ...terms] = readFileSync(new URL('../LICENSE', import.meta.url), 'utf8').trim().split(/\r?\n\r?\n/)
+add('about/license',`The slop.css component library, standalone drop-in stylesheet and documentation are available under the ${licenseTitle}.`,
+  {title:'Project code',text:'You can use, modify and distribute slop.css in personal and commercial projects. Include the copyright and permission notices in all copies or substantial portions of the software.',
+    html:`<div class="d-flex flex-wrap align-items-center gap-3">
+      <a class="btn btn-primary" href="%ROOT%LICENSE" download="LICENSE">${icon('download',18)} Download LICENSE</a>
+      <a class="icon-link" href="${repo}/blob/main/LICENSE">View on GitHub ${icon('external',16)}</a>
+    </div>`},
+  {title:licenseTitle,html:`<div class="card"><div class="card-body">${terms.map(paragraph=>`<p>${escape(paragraph)}</p>`).join('\n')}</div></div>`},
+  {title:'Third-party material',text:'The documentation site bundles Plus Jakarta Sans under the <a href="%ROOT%demo/plus-jakarta-sans-LICENSE.txt">SIL Open Font License 1.1</a>. The compatibility inventory uses names from <a href="https://getbootstrap.com/docs/5.3/">Bootstrap 5.3</a>. The framework does not load Bootstrap.'})
 add('about/translations','The reference is written in English. The layout supports local text and right-to-left content.',
   {title:'Translate an example',text:'Keep selector names, IDs and code keywords intact. Translate accessible names, placeholders and validation messages along with the visible text.',demo:'<button type="button" class="btn btn-primary" lang="es">Crear proyecto</button>'},
   {title:'Check text direction',text:`Use the <a href="${doc('getting-started/rtl')}">RTL guide</a> and test longer strings at the smallest supported viewport. Translations can be proposed in the project issue tracker.`})

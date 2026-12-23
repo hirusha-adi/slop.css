@@ -78,6 +78,7 @@ ${body}
     <a href="${route('docs')}">All docs</a>
     <a href="${doc('getting-started/download')}">Download</a>
     <a href="${doc('about/overview')}">About</a>
+    <a href="${doc('about/license')}">MIT License</a>
     <a href="${route('versions')}">Versions</a>
     <a href="${repo}">GitHub</a>
   </nav>

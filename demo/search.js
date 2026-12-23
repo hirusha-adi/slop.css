@@ -633,7 +633,7 @@ window.slopPages = [
     "License",
     "About",
     "docs/about/license",
-    "Project code Third-party material"
+    "Project code MIT License Third-party material"
   ],
   [
     "Translations",
