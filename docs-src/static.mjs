@@ -376,6 +376,11 @@ add('components', 'buttons', 'Buttons',
   <a class="btn btn-primary" href="${start}">Read docs</a>
   <a class="btn btn-primary btn-lg" href="${start}">Get started</a>
   <a class="btn btn-link" href="${start}">Learn more →</a>`)),
+  example('Custom buttons', 'Override the Bootstrap button variables directly for a single control, or move them into a reusable class. The size and hover values apply to this button alone.',
+`<button class="btn btn-primary" type="button"
+  style="--bs-btn-padding-y: .48rem; --bs-btn-padding-x: 1.6rem; --bs-btn-font-size: .88rem; --bs-btn-border-radius: 2rem; --bs-btn-bg: #7432ea; --bs-btn-hover-bg: #a21887">
+  Custom glow
+</button>`),
   example('Block actions', 'Use a grid wrapper to stretch an action to its parent. Switch to flex at a breakpoint to shrink it back to its content width.',
 `<div class="d-grid d-md-flex gap-2">
   <a class="btn btn-primary" href="${start}">Explore the library</a>
