@@ -169,7 +169,7 @@
   align-items: var(--bs-navbar-align, stretch);
 }
 .navbar-nav .nav-link { justify-content: flex-start; }
-.navbar-nav-scroll { max-height: var(--bs-navbar-scroll-height, 60vh); overflow-y: auto; }
+.navbar-nav-scroll { max-height: var(--bs-scroll-height, var(--bs-navbar-scroll-height, 60vh)); overflow-y: auto; }
 .navbar-collapse {
   flex: 1 1 var(--bs-navbar-basis, 100%);
   display: flex;
