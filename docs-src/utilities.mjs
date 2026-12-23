@@ -171,8 +171,8 @@ const helpers = [
         `<a class="focus-ring rounded-1" href="${gridUrl}">Grid</a>`,
         `<a class="focus-ring focus-ring-success rounded-1" href="${spacingUrl}">Spacing</a>`
       ], 'hstack gap-4')),
-    example('Use a custom color', 'Override <code>--bs-ring</code> on a single target. Check that both the text and the outline stand out against the surrounding surface.',
-      `<a class="focus-ring rounded-2" style="--bs-ring: var(--bs-pink)" href="${gridUrl}">Explore layouts</a>`)),
+    example('Use a custom color', 'Override <code>--bs-focus-ring-color</code> on a single target. Check that both the text and the outline stand out against the surrounding surface.',
+      `<a class="focus-ring rounded-2" style="--bs-focus-ring-color: var(--bs-pink)" href="${gridUrl}">Explore layouts</a>`)),
 
   helper('icon-link', 'Icon link', 'Align an icon and a link label without adjusting the line height by hand.',
     example('Leading icon', 'Place a direct <code>img</code>, <code>svg</code> or <code>.bi</code> inside the link. Give decorative images empty alt text.',
@@ -204,8 +204,8 @@ const helpers = [
       `<div class="ratio ratio-16x9 rounded bg-primary-subtle overflow-hidden">
   <img class="object-fit-contain p-3" src="${robot}" alt="Smiling robot">
 </div>`),
-    example('A custom frame', 'Use CSS width divided by height in <code>--bs-ratio</code>. The child fills the frame, so set an object fit on media.',
-      `<div class="ratio bg-info-subtle rounded" style="--bs-ratio: 3 / 1">
+    example('A custom frame', 'Express the height as a percentage of the width in <code>--bs-aspect-ratio</code>. The child fills the frame, so set an object fit on media.',
+      `<div class="ratio bg-info-subtle rounded" style="--bs-aspect-ratio: 33.3333%">
   <img class="object-fit-contain" src="${sparkle}" alt="Purple star">
 </div>`)),
 
@@ -423,8 +423,8 @@ writeFileSync('tracking.css', css);`, lang:'js'},
     example('Four levels', 'Use <code>.shadow-sm</code> for a quiet edge, <code>.shadow</code> for the theme default and <code>.shadow-lg</code> for a floating panel. Remove an existing shadow with <code>.shadow-none</code>.',
       group(['shadow-none','shadow-sm','shadow','shadow-lg'].map(name =>
         `<div class="${name} bg-body-secondary p-3 rounded border">${name}</div>`), 'hstack flex-wrap gap-4 py-2')),
-    example('Change the theme shadow', 'Override <code>--bs-shadow</code> in a subtree to tint every default shadow inside it.',
-      `<div class="shadow p-4 rounded" style="--bs-shadow: 0 8px 24px #e244a640">Extra pink</div>`)),
+    example('Change the theme shadow', 'Override <code>--bs-box-shadow</code> in a subtree to tint every default shadow inside it.',
+      `<div class="shadow p-4 rounded" style="--bs-box-shadow: 0 8px 24px #e244a640">Extra pink</div>`)),
 
   utility('sizing', 'Sizing', 'Make elements follow their parent’s dimensions or the size of the viewport.',
     example('Percentage widths', 'The width and height utilities accept 25, 50, 75, 100 and auto. A percentage height needs a parent with a definite height.',

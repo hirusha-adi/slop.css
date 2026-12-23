@@ -104,12 +104,13 @@ const helpers = `
   overflow:hidden!important;
   white-space:nowrap!important;
 }
-.ratio{position:relative;width:100%;aspect-ratio:var(--bs-ratio,1)}
+.ratio{position:relative;width:100%;--bs-aspect-ratio:100%}
+.ratio::before{content:"";display:block;padding-block-start:var(--bs-aspect-ratio)}
 .ratio>*{position:absolute;inset:0;width:100%;height:100%}
-.ratio-1x1{--bs-ratio:1}
-.ratio-4x3{--bs-ratio:4/3}
-.ratio-16x9{--bs-ratio:16/9}
-.ratio-21x9{--bs-ratio:21/9}
+.ratio-1x1{--bs-aspect-ratio:100%}
+.ratio-4x3{--bs-aspect-ratio:75%}
+.ratio-16x9{--bs-aspect-ratio:56.25%}
+.ratio-21x9{--bs-aspect-ratio:calc(900% / 21)}
 .fixed-top,.fixed-bottom{position:fixed;inset-inline:0;z-index:1030}
 .fixed-top{top:0}
 .fixed-bottom{bottom:0}
@@ -118,12 +119,12 @@ ${tiers(tier => `.sticky${tier}-top{position:sticky;top:0;z-index:1020}
 .focus-ring:focus{
   outline:2px solid var(--bs-ring,var(--bs-primary));
   outline-offset:2px;
-  box-shadow:0 0 0 .38rem color-mix(in srgb,var(--bs-ring,var(--bs-primary)) 22%,transparent);
+  box-shadow:var(--bs-focus-ring-x,0) var(--bs-focus-ring-y,0) var(--bs-focus-ring-blur,0) var(--bs-focus-ring-width) var(--bs-focus-ring-color);
 }
 .icon-link{display:inline-flex;gap:.4em;align-items:center;text-underline-offset:.25em}
 .icon-link>:is(svg,img,.bi){flex:none;width:1em;height:1em;transition:transform .2s}
-.icon-link-hover:is(:hover,:focus-visible)>:is(svg,img,.bi){transform:translateX(.2em) rotate(-8deg)}
-.icon-link-hover:dir(rtl):is(:hover,:focus-visible)>:is(svg,img,.bi){transform:translateX(-.2em) rotate(8deg)}
+.icon-link-hover:is(:hover,:focus-visible)>:is(svg,img,.bi){transform:var(--bs-icon-link-transform,translateX(.2em) rotate(-8deg))}
+.icon-link-hover:dir(rtl):is(:hover,:focus-visible)>:is(svg,img,.bi){transform:var(--bs-icon-link-transform,translateX(-.2em) rotate(8deg))}
 `;
 
 // Convert a property/value map to a family of classes. An empty
@@ -190,7 +191,7 @@ function responsive(tier) {
 const rule = (name, property, values, states) => utility({name, property, values, states});
 const positions = {0:'0', 50:'50%', 100:'100%'};
 const sizes = {25:'25%', 50:'50%', 75:'75%', 100:'100%', auto:'auto'};
-const opacity = {0:'0%', 10:'10%', 25:'25%', 50:'50%', 75:'75%', 100:'100%'};
+const opacity = {0:0, 10:.1, 25:.25, 50:.5, 75:.75, 100:1};
 
 const appearance = [
   rule('position', 'position', ['static', 'relative', 'absolute', 'fixed', 'sticky']),
@@ -208,11 +209,11 @@ const appearance = [
   rule('pe', 'pointer-events', ['none', 'auto']),
   rule('user-select', ['-webkit-user-select', 'user-select'], ['all', 'auto', 'none', 'text']),
   rule('shadow', 'box-shadow', {
-    '':'var(--bs-shadow)', sm:'0 3px 10px #6627981f',
-    lg:'0 20px 60px -15px #772fee55,0 6px 18px #ab46d626', none:'none'
+    '':'var(--bs-box-shadow)', sm:'var(--bs-box-shadow-sm)',
+    lg:'var(--bs-box-shadow-lg)', none:'none'
   }),
   rule('align', 'vertical-align', ['baseline', 'top', 'middle', 'bottom', 'text-bottom', 'text-top']),
-  rule('font', 'font-family', {monospace:'var(--bs-mono)'}),
+  rule('font', 'font-family', {monospace:'var(--bs-font-monospace)'}),
   rule('fs', 'font-size', {
     1:'clamp(1.85rem,1.3rem + 2vw,2.6rem)', 2:'clamp(1.6rem,1.25rem + 1.5vw,2.15rem)',
     3:'clamp(1.45rem,1.25rem + .85vw,1.8rem)', 4:'clamp(1.25rem,1.1rem + .75vw,1.5rem)',
@@ -241,8 +242,9 @@ for (const property of ['overflow', 'overflow-x', 'overflow-y']) {
 // Border width and color go after the shorthand so they can override it.
 const border = [];
 const radii = {
-  '':'var(--bs-radius)', 0:0, 1:'.35rem', 2:'.6rem', 3:'.9rem',
-  4:'1.25rem', 5:'1.75rem', circle:'50%', pill:'999rem'
+  '':'var(--bs-border-radius)', 0:0, 1:'var(--bs-border-radius-sm)', 2:'var(--bs-border-radius)',
+  3:'var(--bs-border-radius-lg)', 4:'var(--bs-border-radius-xl)', 5:'var(--bs-border-radius-xxl)',
+  circle:'50%', pill:'var(--bs-border-radius-pill)'
 };
 const corners = {
   top:['start-start', 'start-end'], end:['start-end', 'end-end'],
@@ -253,23 +255,23 @@ for (const [key, side] of Object.entries(edge)) {
   const suffix = key ? '-' + key : '';
   const properties = key ? corners[key].map(corner => `border-${corner}-radius`) : 'border-radius';
   border.push(
-    rule('border' + suffix, 'border' + side, {'':'1px solid var(--bs-border)', 0:'0'}),
+    rule('border' + suffix, 'border' + side, {'':'var(--bs-border-width) var(--bs-border-style) var(--bs-border-color)', 0:'0'}),
     rule('rounded' + suffix, properties, radii)
   );
 }
 border.push(rule('border', 'border-width', {1:'1px', 2:'2px', 3:'3px', 4:'4px', 5:'5px'}));
 
 // Opacity affects a single paint layer. Keep text inside translucent surfaces opaque.
-const mix = (color, name) => `color-mix(in srgb,${color} var(--bs-${name}-opacity,100%),transparent)`;
+const mix = (color, name) => `color-mix(in srgb,${color} calc(var(--bs-${name}-opacity,1) * 100%),transparent)`;
 const palette = [
   rule('text', 'color', {
-    reset:'inherit', body:'var(--bs-text)', muted:'var(--bs-muted)',
-    'body-secondary':'var(--bs-muted)', 'body-tertiary':'color-mix(in srgb,var(--bs-text) 65%,transparent)',
-    'body-emphasis':'var(--bs-text)', 'white-50':'#ffffff80', 'black-50':'#00000080'
+    reset:'inherit', body:mix('var(--bs-body-color)', 'text'), muted:'var(--bs-secondary-color)',
+    'body-secondary':'var(--bs-secondary-color)', 'body-tertiary':'var(--bs-tertiary-color)',
+    'body-emphasis':'var(--bs-emphasis-color)', 'white-50':'#ffffff80', 'black-50':'#00000080'
   }),
   rule('bg', 'background-color', {
-    transparent:'transparent', body:'var(--bs-bg)', 'body-secondary':'var(--bs-surface)',
-    'body-tertiary':'color-mix(in srgb,var(--bs-primary) 7%,var(--bs-bg))'
+    transparent:'transparent', body:mix('var(--bs-body-bg)', 'bg'), 'body-secondary':mix('var(--bs-secondary-bg)', 'bg'),
+    'body-tertiary':mix('var(--bs-tertiary-bg)', 'bg')
   }),
   rule('bg', 'background-image', {gradient:'var(--bs-gradient)'}),
   rule('bg-opacity', '--bs-bg-opacity', opacity),
@@ -291,16 +293,17 @@ for (const name of [...colors, 'white', 'black']) {
   if (!colors.includes(name)) continue;
   palette.push(
     rule('focus-ring', '--bs-ring', {[name]:paint}),
-    rule('bg', 'background-color', {[name + '-subtle']:`var(--bs-${name}-subtle)`}),
-    rule('border', 'border-color', {[name + '-subtle']:`var(--bs-${name}-border)`}),
-    rule('text', 'color', {[name + '-emphasis']:`var(--bs-${name}-text)`}),
+    rule('focus-ring', '--bs-focus-ring-color', {[name]:mix(paint, 'focus-ring')}),
+    rule('bg', 'background-color', {[name + '-subtle']:`var(--bs-${name}-bg-subtle)`}),
+    rule('border', 'border-color', {[name + '-subtle']:`var(--bs-${name}-border-subtle)`}),
+    rule('text', 'color', {[name + '-emphasis']:`var(--bs-${name}-text-emphasis)`}),
     rule('text-bg', 'background-color', {[name]:mix(paint, 'bg')}),
     rule('text-bg', 'color', {[name]:`var(--bs-on-${name})`}),
     rule('link-underline', '--bs-underline', {[name]:paint})
   );
 }
 for (const name of [...colors, 'body-emphasis']) {
-  const paint = name === 'body-emphasis' ? 'var(--bs-text)' : `var(--bs-${name}-text)`;
+  const paint = name === 'body-emphasis' ? 'var(--bs-text)' : `var(--bs-${name}-text-emphasis)`;
   palette.push(
     `.link-${name}{--bs-link-paint:${paint}}`,
     `.link-${name}:is(:hover,:focus-visible){--bs-link-paint:color-mix(in srgb,${paint} 75%,var(--bs-text))}`
