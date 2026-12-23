@@ -1,0 +1,11 @@
+{
+  "name": "slop.css",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A zero-dependency component library with an optional classless stylesheet.",
+  "style": "slop.css",
+  "files": ["slop.css", "slop.js", "slop-dropin.css", "slop-icons.svg"],
+  "scripts": {
+    "build:css": "node scripts/css.mjs"
+  }
+}
