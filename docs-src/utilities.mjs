@@ -256,4 +256,137 @@ const helpers = [
 <p id="preview-target" tabindex="-1" class="sl-mt-2 sl-mb-0">Summary of changes</p>`)),
 ];
 
-export default [...layouts, ...helpers];
+const utilities = [
+  utility('api', 'Utility API', 'Generate your own utility families with the same build-time function as the main stylesheet.',
+    {title:'Add a property', text:'From the repository root, save this as <code>extend.mjs</code> and run <code>node extend.mjs</code>. Link the generated stylesheet after the main bundle. Node is only needed while generating CSS.',
+      code:`import { writeFileSync } from 'node:fs';
+import { utility } from './src/utilities.mjs';
+
+const css = utility({
+  name: 'tracking',
+  property: 'letter-spacing',
+  values: { snug: '-.03em', wide: '.08em' },
+  responsive: true,
+  states: ['hover', 'focus-visible']
+});
+writeFileSync('tracking.css', css);`, lang:'js'},
+    {title:'Apply the result', text:'The generator inserts each breakpoint before the value and each state after it. The final class takes effect only while the element matches its pseudo-class.',
+      code:`<a class="sl-tracking-snug sl-tracking-md-wide-hover" href="${gridUrl}">Track changes</a>`},
+    reference('Generator options', 'The return value is a CSS string. Only pass trusted build configuration to the generator.',
+      ['Option','Meaning'], [
+        ['<code>name</code>','Class stem, such as <code>tracking</code>'],
+        ['<code>property</code>','One CSS property or an array of properties sharing each value'],
+        ['<code>values</code>','A suffix map or array of literal values. An empty suffix yields a bare class.'],
+        ['<code>responsive</code>','Enable every breakpoint. Defaults to false.'],
+        ['<code>print</code>','Add print-only variants. Defaults to false.'],
+        ['<code>states</code>','An array of pseudo-class names without leading punctuation'],
+        ['<code>important</code>','Emit important declarations by default. Pass false for softer defaults.']
+      ]),
+    example('Built-in utility output', 'The existing responsive margin and alignment families use the same class structure.',
+      `<div class="sl-m-1 sl-m-md-3 sl-text-start sl-text-md-center">Switch to a wider screen</div>`)),
+
+  utility('background', 'Background', 'Layer a brand color, a quiet tint or a very loud gradient behind your content.',
+    example('Theme swatches', `Use <code>.sl-bg-*</code> with ${tones}. Subtle colors have a matching text emphasis variant. The body, body-secondary and body-tertiary options follow the active theme.`,
+      group(colors.map(name => tile(name, name)))),
+    example('Tint one layer', 'The background opacity steps are 0, 10, 25, 50, 75 and 100. The text remains opaque.',
+      `<div class="sl-bg-primary sl-bg-opacity-10 sl-text-primary-emphasis sl-p-3 sl-rounded">Ten percent purple</div>`),
+    example('Turn up the gradient', 'Use <code>.sl-bg-gradient</code> for the signature spectrum. The helper sets a background image. Choose a readable text color separately.',
+      `<div class="sl-bg-gradient sl-text-white sl-fw-bold sl-rounded sl-p-4">100% AI assisted ✦</div>`)),
+
+  utility('borders', 'Borders', 'Separate surfaces with a tint, an edge or a generous corner radius.',
+    example('Add and remove edges', 'Use <code>.sl-border</code> on every edge, or append <code>top</code>, <code>bottom</code>, <code>start</code> or <code>end</code> for one side. Append <code>-0</code> to remove an edge.',
+      group(['border', 'border-start', 'border-bottom', 'border sl-border-end-0'].map(name =>
+        `<span class="sl-${name} sl-p-2 sl-border-primary">${name.replace('border sl-border-end-0','Open end')}</span>`))),
+    example('Width and tint', 'Choose a width from 1 to 5 pixels and a theme color. Opacity applies to solid color classes. Subtle borders use a separate adaptive token.',
+      `<div class="sl-border sl-border-3 sl-border-primary sl-border-opacity-50 sl-p-3 sl-rounded">Half strength</div>
+<div class="sl-border sl-border-success-subtle sl-p-3 sl-rounded sl-mt-2">Soft outline</div>`),
+    example('Round corners', 'Use <code>.sl-rounded</code> for the theme radius. The scale runs from 0 to 5. Use <code>circle</code> on a square or <code>pill</code> on a longer shape. A side can come first, as in <code>.sl-rounded-top-4</code>.',
+      group([0,1,2,3,4,5,'pill'].map(value => `<span class="sl-p-3 sl-text-bg-primary sl-rounded-${value}">${value}</span>`)))),
+
+  utility('colors', 'Colors', 'Choose text colors that reinforce the meaning of a label or message.',
+    example('Adaptive emphasis', 'The <code>-emphasis</code> family uses theme-aware foreground tokens. Switch between light and dark to see the difference.',
+      group(colors.map(name => `<strong class="sl-text-${name}-emphasis sl-text-capitalize">${name}</strong>`))),
+    example('Body colors', 'Use body for standard text, body-secondary or body-tertiary for supporting copy, and reset to inherit the parent’s color.',
+      `<p class="sl-text-body">Export finished.</p>
+<p class="sl-text-body-secondary">Saved as <a class="sl-text-reset" href="${sparkle}">sparkle.webp</a></p>
+<small class="sl-text-body-tertiary">One file</small>`),
+    example('Fixed colors and opacity', 'Use <code>.sl-text-*</code> with a theme color, white or black for a fixed hue. Apply opacity to a color utility. Check contrast over the intended background.',
+      `<span class="sl-d-inline-block sl-bg-dark sl-text-white sl-text-opacity-75 sl-rounded sl-p-3">75% white</span>`)),
+
+  utility('display', 'Display', 'Switch layout models or remove an element from the layout at a breakpoint.',
+    example('Change display by width', 'Hide the supplementary label below 576px. Elements hidden with display none also leave the accessibility tree. The HTML hidden attribute takes priority over display utilities.',
+      `<span class="sl-badge sl-badge-success">Live</span>
+<span class="sl-d-none sl-d-sm-inline">All systems operational</span>`),
+    example('Print only', 'Open print preview to see the second line instead of the first. Insert <code>print</code> in the breakpoint position.',
+      `<span class="sl-d-print-none">Interactive preview</span>
+<span class="sl-d-none sl-d-print-block">Printed copy</span>`),
+    reference('Display values', 'Use these names after <code>.sl-d-</code> or a responsive stem like <code>.sl-d-lg-</code>.',
+      ['Layout','Suffixes'],[
+        ['Flow','inline, inline-block, block, contents'],['Flex and grid','flex, inline-flex, grid, inline-grid'],
+        ['Tables','table, table-row, table-cell'],['Hide','none']
+      ])),
+
+  utility('flex', 'Flex', 'Align and distribute items when the content decides how much space it needs.',
+    example('Direction and wrapping', 'Start with <code>.sl-d-flex</code> or <code>.sl-d-inline-flex</code>. Switch between row, column and their reverse variants with <code>.sl-flex-*</code>. Wrapping options are wrap, nowrap and wrap-reverse.',
+      group([tile('Blog'),tile('Gallery','info'),tile('Archive','success')], 'sl-d-flex sl-flex-column sl-flex-sm-row sl-flex-wrap sl-gap-2')),
+    example('Two alignment axes', 'Use justify-content for the main axis and align-items for the cross axis. Override the alignment for a single item with align-self.',
+      `<div class="sl-d-flex sl-justify-content-between sl-align-items-center sl-gap-1" style="min-height: 6rem">
+  ${tile('Start')}
+  <span class="sl-align-self-end sl-badge sl-badge-success">Bottom</span>
+  ${tile('End','info')}
+</div>`),
+    example('Grow and shrink', 'A growing child takes up remaining room. Set shrink to zero on the item that needs its original size. Use <code>.sl-flex-fill</code> to start with the content width and share extra space.',
+      `<div class="sl-hstack sl-gap-2">
+  <div class="sl-flex-grow-1">${tile('Queue')}</div>
+  <span class="sl-flex-shrink-0 sl-badge sl-badge-primary">3</span>
+</div>`),
+    reference('Responsive families', 'Each family accepts a tier before the value. Examples include <code>.sl-justify-content-md-between</code> and <code>.sl-flex-lg-grow-1</code>.',
+      ['Stem','Values'],[
+        ['justify-content','start, center, end, between, around, evenly'],
+        ['align-items','start, center, end, baseline, stretch'],
+        ['align-self','All item values and auto'],
+        ['align-content','start, center, end, between, around, evenly, stretch'],
+        ['flex','fill, grow-0, grow-1, shrink-0, shrink-1, direction and wrap values'],
+        ['order','first, 0 through 5, last']
+      ])),
+
+  utility('float', 'Float', 'Wrap running text around an image on the logical start or end edge.',
+    example('Logical start', 'The start edge follows the text direction. Wrap the paragraph and the image in a clearfix parent to contain the float.',
+      `<div class="sl-clearfix">
+  <img src="${robot}" width="74" class="sl-float-start sl-me-3" alt="">
+  Our resident robot reviewed this paragraph and suggested another twelve adjectives.
+</div>`),
+    example('Float on wider screens', 'Use <code>.sl-float-none</code> to clear a previous float. Floats have no effect on flex or grid items.',
+      `<div class="sl-clearfix">
+  <img src="${sparkle}" width="64" class="sl-d-block sl-float-none sl-float-sm-end" alt="">
+  On wider screens the sparkle moves to the far edge.
+</div>`)),
+
+  utility('interactions', 'Interactions', 'Control text selection and pointer targeting independently of keyboard navigation.',
+    example('Select a whole value', 'Click this code to select all of it. Use <code>.sl-user-select-none</code> sparingly on decorative labels, or restore normal selection with <code>.sl-user-select-auto</code>.',
+      `<code class="sl-user-select-all">slop-theme-violet</code>`),
+    example('Let a click pass through', 'The sparkle sits above the link. <code>.sl-pe-none</code> lets clicks reach the link beneath it. Use <code>.sl-pe-auto</code> to opt a child back in. A disabled button still needs the native disabled attribute.',
+      `<div class="sl-position-relative sl-d-inline-block">
+  <a href="${gridUrl}" class="sl-btn sl-btn-primary sl-pe-5">Read the guide</a>
+  <img class="sl-position-absolute sl-end-0 sl-top-50 sl-translate-middle-y sl-pe-none sl-me-2" width="28" src="${sparkle}" alt="">
+</div>`)),
+
+  utility('link', 'Link', 'Style a link’s underline separately from its text.',
+    example('Underline color and offset', 'Use <code>.sl-link-underline</code> to add a line and <code>.sl-link-underline-*</code> for its color. Offset values 1, 2 and 3 move the line down by increasing amounts.',
+      group([1,2,3].map(n => `<a href="${spacingUrl}" class="sl-link-underline sl-link-underline-danger sl-link-offset-${n}">Offset ${n}</a>`), 'sl-hstack sl-flex-wrap sl-gap-4')),
+    example('Change on hover', 'Add <code>-hover</code> to opacity and offset utilities. Both opacity families accept 0, 10, 25, 50, 75 and 100. Keep links readable before interaction.',
+      `<a href="${spacingUrl}" class="sl-link-primary sl-link-underline-opacity-25 sl-link-underline-opacity-100-hover sl-link-offset-3-hover">
+  Read the spacing guide
+</a>`)),
+
+  utility('object-fit', 'Object fit', 'Choose how an image or video fits its frame when their proportions differ.',
+    example('Contain, cover and fill', 'Contain preserves the full image. Cover crops it to fill the frame. Fill stretches it. Use none for intrinsic size, or scale to shrink only when necessary.',
+      group(['contain','cover','fill'].map(name => `<figure class="sl-m-0 sl-text-center">
+    <img class="sl-object-fit-${name} sl-rounded sl-bg-primary-subtle" src="${robot}" width="126" height="76" alt="">
+    <figcaption>${name}</figcaption>
+  </figure>`))),
+    example('Responsive crop', 'Use <code>.sl-object-fit-md-cover</code> to change the crop from 768px. Set a height or a ratio so the browser has a frame to fill.',
+      `<img class="sl-w-100 sl-object-fit-contain sl-object-fit-md-cover sl-bg-primary-subtle sl-rounded" height="136" src="${sparkle}" alt="A glossy star">`)),
+];
+
+export default [...layouts, ...helpers, ...utilities];
