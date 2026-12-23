@@ -175,13 +175,13 @@ const helpers = [
       `<a class="focus-ring rounded-2" style="--bs-ring: var(--bs-pink)" href="${gridUrl}">Explore layouts</a>`)),
 
   helper('icon-link', 'Icon link', 'Align an icon and a link label without adjusting the line height by hand.',
-    example('Leading icon', 'Place a direct <code>img</code>, <code>svg</code> or <code>.icon</code> inside the link. Give decorative images empty alt text.',
+    example('Leading icon', 'Place a direct <code>img</code>, <code>svg</code> or <code>.bi</code> inside the link. Give decorative images empty alt text.',
       `<a class="icon-link" href="${gridUrl}">
   <img src="${sparkle}" alt=""> Build a grid
 </a>`),
     example('Trailing motion', 'Add <code>.icon-link-hover</code> to move the icon on hover or keyboard focus. The direction follows the writing direction.',
       `<a class="icon-link icon-link-hover" href="${spacingUrl}">
-  Spacing guide <span class="icon" aria-hidden="true">→</span>
+  Spacing guide <span class="bi" aria-hidden="true">→</span>
 </a>`)),
 
   helper('position', 'Position', 'Keep important navigation within reach as the page scrolls.',
@@ -387,6 +387,119 @@ writeFileSync('tracking.css', css);`, lang:'js'},
   </figure>`))),
     example('Responsive crop', 'Use <code>.object-fit-md-cover</code> to change the crop from 768px. Set a height or a ratio so the browser has a frame to fill.',
       `<img class="w-100 object-fit-contain object-fit-md-cover bg-primary-subtle rounded" height="136" src="${sparkle}" alt="A glossy star">`)),
+
+  utility('opacity', 'Opacity', 'Fade an entire element, including its background, text and children.',
+    example('Compare levels', 'The suffix is a percentage. Use 0, 10, 25, 50, 75 or 100. These decorative stars keep their visible labels outside the faded element.',
+      group([10,25,50,75,100].map(n => `<figure class="m-0 text-center">
+    <img class="opacity-${n}" src="${sparkle}" width="52" alt="">
+    <figcaption>${n}%</figcaption>
+  </figure>`))),
+    example('Fade only the background', 'A transparent control can still receive clicks and keyboard focus. Use a background opacity utility when the text needs to stay clear.',
+      `<div class="bg-primary bg-opacity-10 p-3 rounded">Draft preview</div>`)),
+
+  utility('overflow', 'Overflow', 'Choose which edges clip content and which ones allow scrolling.',
+    example('Vertical scroll area', 'Set a height constraint first. The auto value shows a scrollbar when needed. Give a keyboard-scrollable area a name and a tab stop.',
+      `<div class="overflow-y-auto border rounded p-2" tabindex="0" role="region" aria-label="Recent renders" style="max-height: 7rem">
+  ${['Aurora','Constellation','Sunrise','Prism','Final'].map(name => `<p class="mb-2">${name}.webp</p>`).join('\n  ')}
+</div>`),
+    example('Horizontal scroll area', 'Use <code>.overflow-*</code> for both axes, or insert <code>x</code> or <code>y</code> before the value. Choose auto, hidden, scroll or visible. Avoid clipping interactive controls.',
+      `<div class="overflow-x-auto text-nowrap bg-primary-subtle rounded p-3" tabindex="0" role="region" aria-label="Saved prompts">
+  Rewrite as a haiku · Add more depth · Make it pop · More glow · Even more glow · Revert to the original
+</div>`)),
+
+  utility('position', 'Position', 'Anchor one element to another with offsets and a centering translation.',
+    example('Center on both axes', 'A relative parent establishes the containing block. Move the child’s starting corner to the center and translate it back by half its own dimensions.',
+      `<div class="position-relative rounded bg-primary-subtle" style="height: 9rem">
+  <img class="position-absolute top-50 start-50 translate-middle" src="${robot}" width="88" alt="Centered robot">
+</div>`),
+    example('Pin a counter', 'Offsets accept <code>0</code>, <code>50</code> and <code>100</code> for top, bottom, start and end. Choose <code>.translate-middle-x</code> or <code>.translate-middle-y</code> to shift one axis.',
+      `<div class="position-relative d-inline-block border rounded p-3 mt-2">
+  Queue
+  <span class="position-absolute top-0 start-100 translate-middle badge text-bg-danger">9</span>
+</div>`),
+    {title:'Position modes', text:'Available values are static, relative, absolute, fixed and sticky. Sticky and fixed bars also have dedicated <a href="%ROOT%docs/helpers/position/index.html">position helpers</a>.'}),
+
+  utility('shadows', 'Shadows', 'Give surfaces depth with soft violet shadows that match the library’s cards.',
+    example('Four levels', 'Use <code>.shadow-sm</code> for a quiet edge, <code>.shadow</code> for the theme default and <code>.shadow-lg</code> for a floating panel. Remove an existing shadow with <code>.shadow-none</code>.',
+      group(['shadow-none','shadow-sm','shadow','shadow-lg'].map(name =>
+        `<div class="${name} bg-body-secondary p-3 rounded border">${name}</div>`), 'hstack flex-wrap gap-4 py-2')),
+    example('Change the theme shadow', 'Override <code>--bs-shadow</code> in a subtree to tint every default shadow inside it.',
+      `<div class="shadow p-4 rounded" style="--bs-shadow: 0 8px 24px #e244a640">Extra pink</div>`)),
+
+  utility('sizing', 'Sizing', 'Make elements follow their parent’s dimensions or the size of the viewport.',
+    example('Percentage widths', 'The width and height utilities accept 25, 50, 75, 100 and auto. A percentage height needs a parent with a definite height.',
+      group([25,50,75,100].map(n => `<div class="w-${n} text-bg-primary rounded-pill py-1 text-center">${n}%</div>`), 'vstack gap-2')),
+    example('Relative heights', 'Use <code>.mw-100</code> or <code>.mh-100</code> to let content shrink without forcing it to grow.',
+      group([25,50,75,100].map(n => `<div class="h-${n} bg-info rounded-2 flex-fill"></div>`), 'd-flex align-items-end gap-2').replace('<div ', '<div style="height: 7rem" ')),
+    {title:'Viewport sizing', text:'Use <code>.vw-100</code> and <code>.vh-100</code> for one viewport. A minimum such as <code>.min-vh-100</code> lets a section grow when more content arrives.',
+      code:`<main class="min-vh-100 d-flex align-items-center justify-content-center">
+  <h1>Ready when you are.</h1>
+</main>`}),
+
+  utility('spacing', 'Spacing', 'Use one numeric scale for margin, padding, flex gaps and grid gaps.',
+    example('Inside and outside', 'Start with <code>m</code> for margin or <code>p</code> for padding. Leave off the side to target every edge. Use <code>x</code> and <code>y</code> for the two axes or <code>t</code>, <code>b</code>, <code>s</code>, <code>e</code> for top, bottom, start and end.',
+      `<div class="bg-primary-subtle rounded p-2 p-md-4">
+  <div class="text-bg-primary rounded px-3 py-2 mb-3">First prompt</div>
+  <div class="text-bg-primary rounded px-3 py-2">Follow-up</div>
+</div>`),
+    example('Gaps and auto margins', 'Use <code>.gap-*</code> for both directions or choose row-gap and column-gap separately. Margins also support auto to distribute free space.',
+      `<div class="hstack gap-2 flex-wrap">
+  <span class="badge text-bg-primary">3</span> pending
+  <a class="ms-auto" href="${gridUrl}">Grid guide</a>
+</div>`),
+    reference('Scale', 'Each family accepts responsive tiers. For example, <code>.px-lg-5</code> adds inline padding at 992px and above.',
+      ['Suffix','CSS value','Example'], spacing.map((length, i) => [i, length, `<code>.p-${i}</code>`]))),
+
+  utility('text', 'Text', 'Adjust alignment, emphasis, line height and wrapping without changing document structure.',
+    example('Alignment and wrapping', 'Use start and end for direction-aware alignment. Add a breakpoint to change alignment. Wrap permits normal line breaks, nowrap preserves one line and break splits long tokens when necessary.',
+      `<div class="text-start text-md-center fw-bold">Ready to publish</div>
+<div class="text-end text-break">untitled_really_absolutely_final_this_time_v12.webp</div>`),
+    example('Weight, size and style', 'Font sizes run from <code>.fs-1</code> to <code>.fs-6</code>. Use a heading element only for a real heading.',
+      `<p class="fs-3 fw-bold mb-1">Small model, big feelings</p>
+<p class="fs-6 fst-italic text-body-secondary">A field guide to autocomplete</p>
+<code class="font-monospace text-uppercase">Build 07</code>`),
+    reference('Text options', 'For a compact measure, pair a smaller font size with a readable line height.',
+      ['Class stem','Values'],[
+        ['fw','lighter, light, normal, medium, semibold, bold, bolder'],
+        ['fst','italic, normal'],['lh','1, sm, base, lg'],['text','lowercase, uppercase, capitalize'],
+        ['text-decoration','none, underline, line-through']
+      ])),
+
+  utility('vertical-align', 'Vertical align', 'Align inline boxes and table cells against neighboring content.',
+    example('Inline images', 'Use <code>.align-middle</code> to sit an icon alongside text. Other values include baseline, top, bottom, text-top and text-bottom.',
+      `<img class="align-middle" src="${sparkle}" width="32" alt=""> Fresh output
+<img class="align-text-top" src="${sparkle}" width="20" alt="">`),
+    example('Table cells', 'These classes control vertical alignment inside a row. In a flex or grid layout use align-items or align-self instead.',
+      `<table class="table">
+  <tbody>
+    <tr style="height: 6rem">
+      <td class="align-top">Top</td>
+      <td class="align-middle">Middle</td>
+      <td class="align-bottom">Bottom</td>
+    </tr>
+  </tbody>
+</table>`)),
+
+  utility('visibility', 'Visibility', 'Temporarily hide content while keeping the space it occupies.',
+    example('A reserved slot', 'The center item with <code>.invisible</code> still takes up room. Visibility hidden also hides the content from assistive technologies.',
+      group([tile('One'),'<span class="invisible">Reserved</span>',tile('Three','success')], 'd-flex justify-content-between gap-1')),
+    example('Restore a child', 'Use <code>.visible</code> to restore an individual child of an invisible wrapper. To reclaim the empty space, choose <code>.d-none</code> on the element you want to remove.',
+      `<div class="invisible">
+  Hidden label
+  <span class="visible badge text-bg-success">Result ready</span>
+</div>`)),
+
+  utility('z-index', 'Z-index', 'Choose which local element sits on top when items overlap.',
+    example('Layer two images', 'Available levels are <code>.z-n1</code>, <code>.z-0</code>, <code>.z-1</code>, <code>.z-2</code> and <code>.z-3</code>. Give ordinary blocks a non-static position first.',
+      `<div class="position-relative z-0 mx-auto" style="width: 10rem; height: 8rem">
+  <img class="position-absolute top-0 start-0 z-2" src="${robot}" width="110" alt="Robot">
+  <img class="position-absolute bottom-0 end-0 z-1" src="${sparkle}" width="85" alt="">
+</div>`),
+    example('Behind the content', 'Set a local context on the wrapper before giving the decorative element a negative layer. This keeps the artwork above the wrapper’s background.',
+      `<div class="position-relative z-0 bg-body-secondary p-4 rounded">
+  <img class="position-absolute z-n1 top-0 end-0 opacity-25" src="${sparkle}" width="60" alt="">
+  <strong>Subtle but unmistakable</strong>
+</div>`)),
 ];
 
 export default [...layouts, ...helpers, ...utilities];
