@@ -74,6 +74,16 @@ export function home() {
       <p>Keep your classes and JavaScript. <a href="${doc('getting-started/bootstrap')}">Replace the Bootstrap 5.3 stylesheet</a> with this link.</p>
       ${preview({code:`<link rel="stylesheet" href="${primaryURL}">`})}
     </section>
+    <section class="mt-5 pt-4">
+      <h2 id="drop-in" class="sl-anchor">Standalone <span class="text-nowrap">drop-in</span> framework</h2>
+      <p>Working with plain HTML? The original SlopUI stylesheet gives headings a gradient, wraps articles in frosted glass and adds sparkles to buttons. No classes or JavaScript required.</p>
+      <p>Use <code>slop-dropin.css</code> on its own. Paste this link at the end of your <code>&lt;head&gt;</code>, after any existing styles.</p>
+      ${preview({code:`<link rel="stylesheet" href="${cdn}slop-dropin.css">`})}
+      <div class="d-flex align-items-center flex-wrap gap-3">
+        <a class="btn btn-outline-primary" href="${doc('getting-started/drop-in')}">Explore Drop-in mode ${icon('arrow',18)}</a>
+        <a class="icon-link" href="%ROOT%example.html">See the plain HTML demo ${icon('external',16)}</a>
+      </div>
+    </section>
   </main>
   <dialog class="modal" id="magic" aria-labelledby="magic-title">
     <div class="modal-header"><h2 id="magic-title">Fresh slop</h2><button class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button></div>
