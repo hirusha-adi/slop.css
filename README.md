@@ -1,13 +1,13 @@
-# SlopUI
+# slop.css — Drop-in mode
 
 Give ordinary HTML the full AI startup treatment. Expect purple gradients, glowing buttons, frosted glass, unnecessary sparkles and a suspicious number of pills.
 
 ## Drop it in
 
-Save [slop.css](slop.css) next to your HTML file. Put this line at the end of `<head>`, after your other stylesheets.
+Save [slop-dropin.css](slop-dropin.css) next to your HTML file. Put this line at the end of `<head>`, after your other stylesheets.
 
 ```html
-<link rel="stylesheet" href="slop.css">
+<link rel="stylesheet" href="slop-dropin.css">
 ```
 
 That’s the whole install. No classes, build step, JavaScript, external fonts or network requests beyond the stylesheet. If you keep CSS in a separate directory, adjust `href` to match.
@@ -27,7 +27,7 @@ SlopUI targets native HTML, several ARIA roles and common existing classes such 
 
 The default theme follows the system. Set `data-slop-theme="light"` or `data-slop-theme="dark"` on `<html>` to choose one. Motion respects the system’s reduced-motion preference.
 
-For more control, override the custom properties defined at the top of `slop.css` in a later stylesheet.
+For more control, override the custom properties defined at the top of `slop-dropin.css` in a later stylesheet.
 
 ```css
 :root {

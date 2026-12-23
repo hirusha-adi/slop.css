@@ -42,7 +42,7 @@ for (const button of document.querySelectorAll('[data-copy]')) {
       icon.setAttribute('href', '#check');
       clearTimeout(iconTimer);
       iconTimer = setTimeout(() => icon.setAttribute('href', '#copy'), 2200);
-      notice.textContent = target.id === 'snippet' ? 'Link tag copied. Save slop.css next to your HTML.' : 'HTML copied!';
+      notice.textContent = target.id === 'snippet' ? 'Link tag copied. Save slop-dropin.css next to your HTML.' : 'HTML copied!';
     } catch {
       // The browser may block clipboard access for local or insecure pages.
       target.scrollIntoView({ block: 'center' });

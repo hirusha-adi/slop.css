@@ -1,0 +1,131 @@
+/* Slop design tokens. Override variables after the bundle, or on any subtree. */
+:root, [data-sl-theme] {
+  color-scheme: light dark;
+  --sl-text: light-dark(#1b1832, #f7f5ff);
+  --sl-muted: light-dark(#605d76, #c1bbd9);
+  --sl-bg: light-dark(#fbfaff, #100e20);
+  --sl-surface: light-dark(#fff, #211c37);
+  --sl-glass: light-dark(#ffffffcf, #211c37d4);
+  --sl-border: light-dark(#e4e0f1, #433c5e);
+  --sl-body-bg: var(--sl-bg);
+  --sl-body-color: var(--sl-text);
+  --sl-primary: #7642ed;
+  --sl-secondary: #666181;
+  --sl-success: #087957;
+  --sl-info: #5cceff;
+  --sl-warning: #ffcb52;
+  --sl-danger: #cc2861;
+  --sl-light: #f3efff;
+  --sl-dark: #201a38;
+  --sl-pink: #e92aa1;
+  --sl-primary-text: light-dark(#6430cf, #c0a4ff);
+  --sl-secondary-text: light-dark(#534e70, #d3cee8);
+  --sl-success-text: light-dark(#026144, #6debb9);
+  --sl-info-text: light-dark(#155e98, #7fd8ff);
+  --sl-warning-text: light-dark(#885000, #ffdd73);
+  --sl-danger-text: light-dark(#b01750, #ff91bb);
+  --sl-light-text: light-dark(#56506c, #fff);
+  --sl-dark-text: light-dark(#241d40, #ece7ff);
+  --sl-on-primary: white;
+  --sl-on-secondary: white;
+  --sl-on-success: white;
+  --sl-on-danger: white;
+  --sl-on-info: #102341;
+  --sl-on-warning: #3e2500;
+  --sl-on-light: #211937;
+  --sl-on-dark: #fff;
+  --sl-gradient: linear-gradient(112deg, #5648fb, var(--sl-primary) 40%, #bf27ae 95%);
+  --sl-shadow: 0 12px 36px -12px light-dark(#55369532, #03011188), 0 2px 6px #3b26750a;
+  --sl-radius: 1.25rem;
+  --sl-radius-sm: .75rem;
+  --sl-primary-subtle: color-mix(in srgb, var(--sl-primary-text) 10%, var(--sl-surface));
+  --sl-primary-border: color-mix(in srgb, var(--sl-primary-text) 25%, var(--sl-surface));
+  --sl-secondary-subtle: color-mix(in srgb, var(--sl-secondary-text) 10%, var(--sl-surface));
+  --sl-secondary-border: color-mix(in srgb, var(--sl-secondary-text) 25%, var(--sl-surface));
+  --sl-success-subtle: color-mix(in srgb, var(--sl-success-text) 10%, var(--sl-surface));
+  --sl-success-border: color-mix(in srgb, var(--sl-success-text) 25%, var(--sl-surface));
+  --sl-info-subtle: color-mix(in srgb, var(--sl-info-text) 10%, var(--sl-surface));
+  --sl-info-border: color-mix(in srgb, var(--sl-info-text) 25%, var(--sl-surface));
+  --sl-warning-subtle: color-mix(in srgb, var(--sl-warning-text) 10%, var(--sl-surface));
+  --sl-warning-border: color-mix(in srgb, var(--sl-warning-text) 25%, var(--sl-surface));
+  --sl-danger-subtle: color-mix(in srgb, var(--sl-danger-text) 10%, var(--sl-surface));
+  --sl-danger-border: color-mix(in srgb, var(--sl-danger-text) 25%, var(--sl-surface));
+  --sl-light-subtle: color-mix(in srgb, var(--sl-light-text) 10%, var(--sl-surface));
+  --sl-light-border: color-mix(in srgb, var(--sl-light-text) 25%, var(--sl-surface));
+  --sl-dark-subtle: color-mix(in srgb, var(--sl-dark-text) 10%, var(--sl-surface));
+  --sl-dark-border: color-mix(in srgb, var(--sl-dark-text) 25%, var(--sl-surface));
+}
+:root {
+  --sl-font: Inter, ui-sans-serif, system-ui, sans-serif;
+  --sl-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+[data-sl-theme="light"] { color-scheme: light; }
+[data-sl-theme="dark"] { color-scheme: dark; }
+:where([data-sl-theme]) { color: var(--sl-text); background-color: var(--sl-bg); }
+
+/* Low specificity normalization leaves component styling opt-in. */
+*, ::before, ::after { box-sizing: border-box; }
+:where(html) { -webkit-text-size-adjust: 100%; tab-size: 2; }
+:where(body) {
+  margin: 0;
+  color: var(--sl-body-color);
+  background: var(--sl-body-bg);
+  font: 400 1rem/1.6 var(--sl-font);
+  accent-color: var(--sl-primary);
+}
+:where(h1,h2,h3,h4,h5,h6) {
+  margin: 0 0 .55em;
+  font-weight: 780;
+  line-height: 1.18;
+  letter-spacing: -.036em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+:where(h1) { font-size: clamp(2rem, 1.3rem + 2vw, 3rem); }
+:where(h2) { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); }
+:where(h3) { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); }
+:where(h4) { font-size: 1.35rem; }
+:where(h5) { font-size: 1.125rem; }
+:where(h6) { font-size: 1rem; }
+:where(p, ol, ul, dl, figure, address, blockquote, pre) { margin: 0 0 1rem; }
+:where(ul, ol) { padding-inline-start: 1.75em; }
+:where(ol, ul) :where(ol, ul) { margin: 0; }
+:where(dt,b,strong) { font-weight: 700; }
+:where(dd) { margin: 0 0 .5em; }
+:where(address) { font-style: normal; }
+:where(small) { font-size: .875em; }
+:where(sup, sub) { font-size: .75em; line-height: 0; }
+:where(mark) { padding: .1em .2em; color: var(--sl-warning-text); background: var(--sl-warning-subtle); }
+:where(hr) { border: none; border-block-start: 1px solid var(--sl-border); margin-block: 1.5rem; }
+:where(a) { color: var(--sl-primary-text); text-underline-offset: .2em; }
+:where(a:hover) { text-decoration-thickness: .14em; }
+:where(abbr[title]) { text-decoration: underline dotted; cursor: help; }
+:where(pre,code,kbd,samp) { font-family: var(--sl-mono); font-size: .9em; }
+:where(code) { color: var(--sl-primary-text); overflow-wrap: anywhere; }
+:where(pre) { overflow: auto; }
+:where(pre code) { color: inherit; font-size: inherit; }
+:where(kbd) { border: 1px solid var(--sl-border); background: var(--sl-surface); border-radius: .4rem; padding: .12em .4em; }
+:where(iframe) { border: 0; }
+:where(img,svg) { vertical-align: middle; }
+:where(table) { border-collapse: collapse; text-align: start; }
+:where(th) { text-align: inherit; }
+:where(caption) { color: var(--sl-muted); text-align: start; padding-block: .5rem; }
+:where(button, input, optgroup, select, textarea) { margin: 0; font: inherit; color: inherit; }
+:where(button:enabled,[type="submit"]:enabled,summary,[role="button"]) { cursor: pointer; }
+:where(button:disabled,[disabled]) { cursor: not-allowed; }
+:where(fieldset) { margin: 0; padding: 0; min-width: 0; border: 0; }
+:where(legend) { padding: 0; font-size: 1.25rem; }
+:where(textarea) { resize: vertical; }
+:where(progress, output, label) { vertical-align: middle; }
+:focus-visible { outline: 3px solid var(--sl-primary-text); outline-offset: 3px; }
+::selection { background: #6536d8; color: white; }
+[hidden]:not([hidden="until-found"]) { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0s !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
