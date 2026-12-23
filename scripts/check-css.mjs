@@ -7,7 +7,9 @@ const selectors = Array.from(source.matchAll(/([^{}]+)\{/g), match => match[1].t
   .filter(selector => !selector.startsWith('@')).join('\n')
 const classes = new Set(Array.from(selectors.matchAll(/\.([a-z][a-z0-9-]*)/g), match => match[1]))
 const elements = new Set(Array.from(selectors.matchAll(/(?:^|[\s>~,+\(])([a-z][a-z0-9-]*)\b/gm), match => match[1]))
-for (const [kind, actual] of Object.entries({classes, elements})) {
+// A component may consume an optional property through a var() fallback.
+const properties = new Set(source.match(/--bs-[a-zA-Z0-9-]+/g))
+for (const [kind, actual] of Object.entries({classes, elements, properties})) {
   const expected = read('reference/' + kind + '.txt').trim().split('\n')
   assert.deepEqual(expected.filter(name => !actual.has(name)), [], 'Missing ' + kind + ' from the reference')
   console.log('Matched all', expected.length, 'Bootstrap 5.3.9',kind)
