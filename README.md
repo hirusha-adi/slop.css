@@ -1,4 +1,11 @@
-# slop.css
+<h1 align="center">
+  <a href="https://hirusha-adi.github.io/slop.css/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="demo/banner-dark.webp">
+      <img src="demo/banner-light.webp" alt="slop.css" width="100%">
+    </picture>
+  </a>
+</h1>
 
 An intentionally overdesigned CSS component library. Familiar Bootstrap 5.3 class names, gradient buttons, glass cards, an unreasonable number of sparkles and an optional vanilla JavaScript runtime.
 
