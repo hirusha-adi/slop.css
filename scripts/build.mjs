@@ -1,4 +1,3 @@
-import { dropInPath } from '../docs-src/drop-in.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,7 +16,7 @@ import examples from '../docs-src/examples.mjs'
 const all = [...guides, ...other, ...utilities, ...components, ...interactive]
 const order = Object.keys(inventory.pages)
 order.splice(1,0,'getting-started/bootstrap')
-order.splice(order.indexOf('getting-started/contribute')+1,0,'getting-started/drop-in',dropInPath)
+order.splice(order.indexOf('getting-started/contribute')+1,0,'getting-started/drop-in')
 assert.deepEqual(all.map(pathFor).sort(), [...order].sort())
 assert.deepEqual(examples.map(p=>'examples/'+p.slug).sort(), Object.keys(inventory.examples).sort())
 const pages = order.map(path=>all.find(p=>pathFor(p)===path))
@@ -44,7 +43,7 @@ for (const p of pages) {
   const path = 'docs/'+pathFor(p)
   assert(p.sections.length && p.intro && p.title,'Incomplete page '+path)
   html(path,reference(p,pages))
-  const tags = new Set([...p.sections.map(s=>s.title), ...(p.keywords || [])])
+  const tags = new Set(p.sections.map(s=>s.title))
   for (const s of p.sections) {
     for (const m of (s.demo || '').matchAll(/class="([^"]+)"/g))
       for (const token of m[1].split(/\s+/)) tags.add(token)

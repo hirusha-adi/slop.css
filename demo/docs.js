@@ -120,24 +120,12 @@ if (filter) {
 const switcher = $('#dropin-switch')
 if (switcher) {
   const iframe = $('#dropin-example')
-  const scheme = $('#dropin-theme')
-  const custom = $('#dropin-custom')
   const update = () => {
-    const doc = iframe.contentDocument
-    const sheet = doc?.querySelector('link[rel=stylesheet]')
-    if (!sheet) return
-    sheet.disabled = !switcher.checked
-    if (scheme && custom) {
-      scheme.disabled = custom.disabled = !switcher.checked
-      const html = doc.documentElement
-      if (scheme.disabled || scheme.value === 'auto') delete html.dataset.slopTheme
-      else html.dataset.slopTheme = scheme.value
-      doc.querySelector('style').media = custom.checked && switcher.checked ? 'all' : 'not all'
-    }
+    const sheet = iframe.contentDocument?.querySelector('link[rel=stylesheet]')
+    if (sheet) sheet.disabled = !switcher.checked
   }
   iframe.addEventListener('load',update)
-  for (const control of [switcher, scheme, custom]) control?.addEventListener('change',update)
-  update()
+  switcher.onchange = update
 }
 
 const sampler = $('#sampler')

@@ -54,11 +54,11 @@ The [JavaScript guide](https://hirusha-adi.github.io/slop.css/docs/getting-start
 - **24 component families** with working previews and copyable examples, plus forms, content styling, responsive grids, helpers, utilities and RTL layouts.
 - **48 original icons** in [slop-icons.svg](slop-icons.svg). The [icon browser](https://hirusha-adi.github.io/slop.css/icons/) copies individual SVGs.
 - **Color modes** that follow your system or `data-bs-theme="light"` and `data-bs-theme="dark"`. Override CSS variables after the bundle to customize the look.
-- **Optional classless mode** for plain HTML. Use [slop-dropin.css](slop-dropin.css) by itself. See [the one-link example](https://hirusha-adi.github.io/slop.css/example.html) and the [CSS Drop In Framework tutorial](https://hirusha-adi.github.io/slop.css/docs/getting-started/css-drop-in-framework/). The [drop-in quick reference](https://hirusha-adi.github.io/slop.css/docs/getting-started/drop-in/) includes a live example.
+- **Optional classless mode** for plain HTML. Use [slop-dropin.css](slop-dropin.css) by itself. See [the one-link example](https://hirusha-adi.github.io/slop.css/example.html) and [the drop-in guide](https://hirusha-adi.github.io/slop.css/docs/getting-started/drop-in/).
 
 ## Documentation and development
 
-Open `index.html` locally or [visit the documentation](https://hirusha-adi.github.io/slop.css/docs/). The prebuilt site includes 109 guides and 40 examples. It uses the same Slop components it documents. Search with `Ctrl K`, `⌘ K` or `/`.
+Open `index.html` locally or [visit the documentation](https://hirusha-adi.github.io/slop.css/docs/). The prebuilt site includes 108 guides and 40 examples. It uses the same Slop components it documents. Search with `Ctrl K`, `⌘ K` or `/`.
 
 The build and static checks use Node.js with no package install. From the repository root, run
 

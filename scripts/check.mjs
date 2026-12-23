@@ -1,4 +1,3 @@
-import { dropInPath } from '../docs-src/drop-in.mjs'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve, relative, dirname } from 'node:path'
@@ -9,7 +8,7 @@ import { inventory, labels, site, cdn } from '../docs-src/layout.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 const routes = [
   '', 'docs/', 'examples/', 'versions/', 'blog/', 'icons/',
-  'docs/getting-started/bootstrap/', 'docs/getting-started/drop-in/', 'docs/'+dropInPath+'/',
+  'docs/getting-started/bootstrap/', 'docs/getting-started/drop-in/',
   ...Object.keys(labels).map(label=>'docs/'+label+'/'),
   ...Object.keys(inventory.pages).map(path=>'docs/'+path+'/'),
   ...Object.keys(inventory.examples).map(path=>path+'/')

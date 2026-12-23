@@ -81,13 +81,7 @@ window.slopPages = [
     "Drop-in mode",
     "Getting started",
     "docs/getting-started/drop-in",
-    "Link the optional theme Try the same HTML CSS Drop In Framework Choose a theme"
-  ],
-  [
-    "CSS Drop In Framework",
-    "Getting started",
-    "docs/getting-started/css-drop-in-framework",
-    "1. Link the stylesheet 2. Compare the same HTML 3. Build your own pass 4. Add custom CSS 5. Pick a color mode Using the original SlopUI Check an existing site classless slop-dropin.css SlopUI drop-in framework tutorial plain HTML"
+    "Link the optional theme Try the same HTML Choose a theme"
   ],
   [
     "Overview",
