@@ -1,3 +1,4 @@
+import { dropInGuide, dropInPath } from './drop-in.mjs'
 import { readFileSync } from 'node:fs'
 import { cdn, doc, route, repo, escape, inventory } from './layout.mjs'
 import { icon } from '../src/icons.mjs'
@@ -118,7 +119,9 @@ pages.push({group:'getting-started',slug:'drop-in',title:'Drop-in mode',
   sections:[
     {title:'Link the optional theme',text:`Download ${file('slop-dropin.css')} and place it after your existing styles. It targets native HTML directly and works without JavaScript. Use it on its own. If you have Bootstrap classes, ${swap} instead.`,code:'<link rel="stylesheet" href="slop-dropin.css">'},
     {title:'Try the same HTML',text:'Toggle the theme in the frame or open the <a href="%ROOT%example.html">standalone example</a>.',html:`<div class="form-check form-switch mb-3"><input class="form-check-input" id="dropin-switch" type="checkbox" role="switch" checked><label for="dropin-switch">Slop mode</label></div><iframe title="Classless theme example" id="dropin-example" class="rounded-4 border w-100" height="550" srcdoc="${escape(sample).replaceAll('"','&quot;')}"></iframe>`},
+    {title:'CSS Drop In Framework',text:`Follow the <a href="${doc(dropInPath)}">classless tutorial</a> to build a conference pass using the original SlopUI stylesheet. Try your own color mode and see what a few CSS overrides change.`},
     {title:'Choose a theme',text:'This standalone file keeps its own settings. Use <code>data-slop-theme</code> on the document root to force light or dark colors.',lang:'css',code:':root { --slop-radius: 1rem; --slop-sparkles: none; }'}
   ]})
 
+pages.push(dropInGuide)
 export default pages
