@@ -1,40 +1,70 @@
-# slop.css — Drop-in mode
+# slop.css
 
-Give ordinary HTML the full AI startup treatment. Expect purple gradients, glowing buttons, frosted glass, unnecessary sparkles and a suspicious number of pills.
+An intentionally overdesigned CSS component library. Familiar Bootstrap 5.3 class names, gradient buttons, glass cards, an unreasonable number of sparkles and an optional vanilla JavaScript runtime.
 
-## Drop it in
+**[Component gallery](docs/components/index.html) · [Getting started](docs/getting-started/introduction/index.html) · [Examples](examples/index.html) · [Icons](icons/index.html)**
 
-Save [slop-dropin.css](slop-dropin.css) next to your HTML file. Put this line at the end of `<head>`, after your other stylesheets.
+## Already using Bootstrap?
+
+Change the URL of your Bootstrap 5.3 stylesheet to this one.
 
 ```html
-<link rel="stylesheet" href="slop-dropin.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/slop.css">
 ```
 
-That’s the whole install. No classes, build step, JavaScript, external fonts or network requests beyond the stylesheet. If you keep CSS in a separate directory, adjust `href` to match.
+Keep your existing HTML, `data-bs-*` attributes, Bootstrap JavaScript and application overrides. Load just one copy of the styles and one JavaScript runtime. The CDN link tracks `main`. You can also self-host [slop.css](slop.css) or replace `main` with a commit ID for a pinned copy.
 
-Open [example.html](example.html) for a page styled by just that link. Open [index.html](index.html) for the interactive playground. Flip **Slop mode** to compare the controls with and without the stylesheet. The artwork, custom font and JavaScript in `demo/` belong only to the playground.
+If the old link has an `integrity` attribute, that hash belongs to the Bootstrap file. Use a matching hash for your pinned Slop asset. See the [swap guide](docs/getting-started/bootstrap/index.html) and [MDN’s explanation of subresource integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity).
 
-## What changes
+The [compatibility inventory](reference/README.md) targets [Bootstrap 5.3.9](https://getbootstrap.com/docs/5.3/). The build checks all 2,026 class names, 51 native element names and 449 CSS custom property names in that distribution. Shapes, spacing, animation and some component defaults intentionally differ. Test your own layouts, third-party plugins and CSS overrides. Older Bootstrap major versions and the v6 alpha use different conventions.
 
-- Headings get oversized gradient type. A sparkle follows every `h1`.
-- Navigation, articles, sections, sidebars, dialogs and popovers get translucent backgrounds and soft shadows.
-- Buttons get gradient fills and a shine on hover. Plain text buttons get a bonus sparkle.
-- Forms, progress bars, tables, quotes, code, details, badges and alerts get matching styles.
+## Starting a new project?
 
-SlopUI targets native HTML, several ARIA roles and common existing classes such as `.card`, `.btn`, `.navbar`, `.panel` and `.badge`. It changes spacing and sizing as well as colors. Check your layouts after linking it. Inline styles and more specific selectors can still win. Styles inside iframes and shadow roots are separate.
+Download [slop.css](slop.css) and [slop.js](slop.js) alongside your page. The CSS is self-contained. Include the script only if you want the interactive components.
 
-## Turn the slop down
-
-The default theme follows the system. Set `data-slop-theme="light"` or `data-slop-theme="dark"` on `<html>` to choose one. Motion respects the system’s reduced-motion preference.
-
-For more control, override the custom properties defined at the top of `slop-dropin.css` in a later stylesheet.
-
-```css
-:root {
-  --slop-radius: 1rem;
-  --slop-sparkles: none;
-  --slop-cta: linear-gradient(115deg, #4338ca, #a21caf);
-}
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slop starter</title>
+  <link rel="stylesheet" href="slop.css">
+  <script defer src="slop.js"></script>
+</head>
+<body class="container py-5">
+  <div class="card">
+    <div class="card-body">
+      <h1 class="card-title">Launch checklist</h1>
+      <button class="btn btn-primary" data-bs-toggle="collapse"
+              data-bs-target="#notes" aria-controls="notes" aria-expanded="false">
+        Show notes
+      </button>
+      <div id="notes" class="collapse mt-3">Add another gradient.</div>
+    </div>
+  </div>
+</body>
+</html>
 ```
 
-Use a modern browser with support for `light-dark()`, `color-mix()` and `:has()`. To undo everything, remove the link.
+The [JavaScript guide](docs/getting-started/javascript/index.html) covers the `Slop` API and events. Projects calling `bootstrap.Modal` or other Bootstrap constructors should keep their Bootstrap bundle.
+
+## What’s included
+
+- **24 component families** with working previews and copyable examples, plus forms, content styling, responsive grids, helpers, utilities and RTL layouts.
+- **48 original icons** in [slop-icons.svg](slop-icons.svg). The [icon browser](icons/index.html) copies individual SVGs.
+- **Color modes** that follow your system or `data-bs-theme="light"` and `data-bs-theme="dark"`. Override CSS variables after the bundle to customize the look.
+- **Optional classless mode** for plain HTML. Use [slop-dropin.css](slop-dropin.css) by itself. See [the one-link example](example.html) and [the drop-in guide](docs/getting-started/drop-in/index.html).
+
+## Documentation and development
+
+Open [index.html](index.html) locally. The prebuilt site includes 108 guides and 40 examples. It uses the same Slop components it documents. Search with `Ctrl K`, `⌘ K` or `/`.
+
+The build and static checks use Node.js with no package install. From the repository root, run
+
+```sh
+npm run build
+npm test
+```
+
+Edit CSS modules and utility generators under `src/`, the standalone runtime in `slop.js` and documentation templates under `docs-src/`. Run `npm run build:css` to generate just the CSS and icon sprite, or rebuild the entire site before committing. Tests also check local links, IDs and component targets. The [site font](demo/plus-jakarta-sans-LICENSE.txt) and [generated illustrations](demo/artwork.md) are optional demo assets.
