@@ -315,4 +315,164 @@ add('forms', 'validation', 'Validation',
   <div class="invalid-tooltip" id="pin-tip">Two digits missing</div>
 </div>`));
 
+const close = '<button type="button" class="btn-close" aria-label="Dismiss message" data-bs-dismiss="alert"></button>';
+const buttonVariants = prefix => wrap(variants((tone, label) =>
+  `  <button type="button" class="btn btn-${prefix}${tone}">${label}</button>`));
+
+add('components', 'alerts', 'Alerts',
+  'Show the outcome of an action near the place it happened. Reserve urgent announcements for messages that need immediate attention.',
+  example('Contextual alerts', 'Pair <code>.alert</code> with a contextual tone. Include a meaningful status in the text so the message still works without color.',
+    variants((tone,label) => `<div class="alert alert-${tone}"><strong>${label}</strong> · ${{
+      primary:'Meet your new copilot.', secondary:'Your plan renews next month.', success:'Changes saved.', danger:'Upload failed.',
+      warning:'Two credits remaining.', info:'A new version is available.', light:'Notes are private.', dark:'Incognito mode is on.'
+    }[tone]}</div>`)),
+  example('Rich content', 'Use <code>.alert-heading</code> and <code>.alert-link</code> inside a longer explanation. Hide decorative icons from screen readers.',
+`<div class="alert alert-info">
+  <h3 class="alert-heading h5"><span aria-hidden="true">✦</span> Start with a button</h3>
+  <p>Choose a shape and tone from the <a class="alert-link" href="${buttons}">button guide</a>.</p>
+</div>`),
+  example('Dismiss a message', 'Load <code>slop.js</code> and add <code>data-bs-dismiss="alert"</code> to a labeled close button. The dismissible class reserves room for the control. Reload to try again.',
+`<div class="alert alert-success alert-dismissible" role="alert">
+  <strong>All set!</strong> Your avatar has a fresh coat of chrome.
+  ${close}
+</div>`));
+
+add('components', 'badge', 'Badges',
+  'Use a compact label for a count, state or short qualifier. Badges scale with the surrounding font.',
+  example('Inline and pill shapes', 'The base class creates a soft label. Add <code>.rounded-pill</code> to round the ends. Keep badge content brief so it fits on a single line.',
+`<h3>Studio <span class="badge rounded-pill">✦ Beta</span></h3>
+<p>Exports <span class="badge text-bg-success">Ready</span></p>`),
+  example('Color options', 'Use <code>.text-bg-*</code> for a solid fill and matching foreground, or <code>.badge-*</code> for Slop’s tinted variation.',
+    wrap(variants((tone,label) => `  <span class="badge text-bg-${tone}">${label}</span>`))+'\n<div class="mt-2"></div>\n'+
+    wrap(variants((tone,label) => `  <span class="badge badge-${tone}">${label}</span>`))),
+  example('Corner counts', 'Anchor the badge to a positioned parent. Visually hidden text explains what the number counts.',
+`<a class="btn btn-primary position-relative" href="${buttons}">
+  Buttons
+  <span class="badge rounded-pill text-bg-danger position-absolute top-0 start-100 translate-middle">
+    8 <span class="visually-hidden">color variants</span>
+  </span>
+</a>`));
+
+const trail = divider => `<nav aria-label="Breadcrumb"${divider ? ' style="--bs-breadcrumb-divider: '+divider+'"' : ''}>
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="%ROOT%index.html">Home</a></li>
+    <li class="breadcrumb-item"><a href="${start}">Docs</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Breadcrumb</li>
+  </ol>
+</nav>`;
+add('components', 'breadcrumb', 'Breadcrumb',
+  'Give readers a short path back to higher levels of the site.',
+  example('A labeled trail', 'Use an ordered list inside a named navigation landmark. Mark the current page with <code>aria-current="page"</code> and leave it unlinked.', trail()),
+  example('Alternate dividers', 'Override <code>--bs-breadcrumb-divider</code> with a quoted CSS string. An empty string hides the divider without removing the space.', trail("'›'")));
+
+add('components', 'buttons', 'Buttons',
+  'Pick a gradient action, a quieter outline or a text link. Use a button for an action and an anchor for navigation.',
+  example('Filled buttons', 'Start with <code>.btn</code> and add a tone. Use <code>type="button"</code> inside forms to avoid an accidental submit. These samples demonstrate appearance only.',
+    buttonVariants('')),
+  example('Outlines', 'Choose an outline when several actions compete for attention. Hover or focus a sample to check the interactive state.',
+    buttonVariants('outline-')),
+  example('Sizes and links', 'Mix <code>.btn-sm</code>, the base size and <code>.btn-lg</code> as needed. A link can have button styling without losing its native navigation behavior.',
+    wrap(`  <a class="btn btn-primary btn-sm" href="${start}">Quick start</a>
+  <a class="btn btn-primary" href="${start}">Read docs</a>
+  <a class="btn btn-primary btn-lg" href="${start}">Get started</a>
+  <a class="btn btn-link" href="${start}">Learn more →</a>`)),
+  example('Block actions', 'Use a grid wrapper to stretch an action to its parent. Switch to flex at a breakpoint to shrink it back to its content width.',
+`<div class="d-grid d-md-flex gap-2">
+  <a class="btn btn-primary" href="${start}">Explore the library</a>
+  <button class="btn btn-outline-secondary" disabled>Coming soon</button>
+</div>`),
+  example('Pressed and disabled states', 'Load <code>slop.js</code> for a persistent pressed state. Initialize the class and <code>aria-pressed</code> together. Use native <code>disabled</code> on buttons. For an unavailable link, omit its href and set <code>aria-disabled</code>.',
+    wrap(`  <button type="button" class="btn btn-outline-primary" data-bs-toggle="button" aria-pressed="false">✦ Extra sparkle</button>
+  <button type="button" class="btn btn-outline-success active" data-bs-toggle="button" aria-pressed="true">Auto-save</button>
+  <a class="btn btn-secondary disabled" aria-disabled="true" role="link">Archived</a>`)));
+
+const segments = (type, name, classes, labels) => `<div class="${classes}" role="group" aria-label="${name}">
+${labels.map((label,i) => `  <input type="${type}" class="btn-check" id="${name}-${i}" name="${name}" value="${label}"${i===0 ? ' checked' : ''}>
+  <label class="btn btn-outline-primary" for="${name}-${i}">${label}</label>`).join('\n')}
+</div>`;
+add('components', 'button-group', 'Button group',
+  'Keep related actions together with shared edges and a name for the whole group.',
+  example('Single choice', 'Place each radio immediately before its label. Radio controls sharing a name allow one active choice. Arrow keys move between options.',
+    segments('radio','Quality','btn-group',['Draft','Fine','Ultra'])),
+  example('Multiple choices', 'Use checkboxes to toggle options independently. Apply <code>.btn-group-sm</code> or <code>.btn-group-lg</code> to the parent to size every button.',
+    segments('checkbox','Effects','btn-group btn-group-sm',['Glow','Blur','Shine'])),
+  example('Toolbar and menus', 'Name each group and give the wrapping toolbar a separate label. A nested group can host a <code>slop.js</code> dropdown.',
+`<div class="btn-toolbar" role="toolbar" aria-label="Documentation">
+  <div class="btn-group" role="group" aria-label="Browse">
+    <a class="btn btn-primary" href="${start}">Start</a>
+    <div class="btn-group" role="group" aria-label="Additional guides">
+      <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+      <div class="dropdown-menu">
+        <a class="dropdown-item" href="${buttons}">Buttons</a>
+        <a class="dropdown-item" href="${docs}forms/overview/index.html">Forms</a>
+      </div>
+    </div>
+  </div>
+  <a class="btn btn-outline-primary" href="%ROOT%index.html">Home</a>
+</div>`),
+  example('Vertical group', 'Use <code>.btn-group-vertical</code> to stack longer labels in a narrow sidebar.',
+    segments('radio','Layout','btn-group-vertical',['Wide layout','Compact layout','Reading mode'])));
+
+add('components', 'card', 'Cards',
+  'Arrange imagery, text and actions on a frosted surface. Cards expand to fill their parent, so a grid column or a width rule can control their size.',
+  example('A single card', 'Use a body for internal padding. A title, subtitle and text establish hierarchy while a regular button provides the action.',
+`<article class="card" style="max-width: 21rem">
+  <div class="card-body">
+    <img src="${robot}" width="80" height="80" alt="" class="mb-3">
+    <h3 class="card-title">Meet Orbit</h3>
+    <p class="card-subtitle">Assistant of the month</p>
+    <p class="card-text">Turns perfectly good ideas into stunning gradients.</p>
+    <a class="btn btn-primary" href="${start}">Get started →</a>
+  </div>
+</article>`),
+  example('Headers, footers and lists', 'Place list groups directly in the card for edge-to-edge rows. Add <code>.card-header-tabs</code> or <code>.card-header-pills</code> to a nav inside the header for navigation.',
+`<article class="card">
+  <header class="card-header">Starter kit</header>
+  <div class="card-body"><h3 class="card-title">UI essentials</h3></div>
+  <ul class="list-group list-group-flush">
+    <li class="list-group-item">1 gradient engine</li>
+    <li class="list-group-item">Unlimited gleam</li>
+  </ul>
+  <footer class="card-footer">
+    <a class="card-link" href="${start}">Introduction</a>
+    <a class="card-link" href="${buttons}">Buttons</a>
+  </footer>
+</article>`),
+  example('Media and overlays', 'Use <code>.card-img-top</code> or <code>.card-img-bottom</code> for an image at an edge. For an overlay, use a full-card image and keep the text short enough to read at narrow widths.',
+`<article class="card bg-dark" style="max-width: 22rem">
+  <img class="card-img" src="${sparkle}" alt="" height="210">
+  <div class="card-img-overlay">
+    <h3 class="card-title">Afterglow</h3>
+    <p class="card-text">A field guide to holographic stars.</p>
+  </div>
+</article>`),
+  example('Horizontal card', 'Use a row with no gutters inside the card. At small widths these columns stack automatically.',
+`<article class="card">
+  <div class="row g-0 align-items-center">
+    <div class="col-sm-4">
+      <img class="card-img-top" src="${robot}" alt="" height="160">
+    </div>
+    <div class="col-sm-8">
+      <div class="card-body"><h3 class="card-title">The design team</h3><p class="card-text">One robot. Many hats.</p></div>
+    </div>
+  </div>
+</article>`),
+  example('Connected cards', 'Use <code>.card-group</code> to connect cards from the small breakpoint upward. For separated cards, wrap each in a grid column and use <code>.h-100</code> for equal heights.',
+`<div class="card-group">
+  <article class="card"><div class="card-body"><h3 class="card-title">Free</h3>One sparkle</div></article>
+  <article class="card text-bg-primary"><div class="card-body"><h3 class="card-title">Plus</h3>All the sparkles</div></article>
+</div>`));
+
+add('components', 'close-button', 'Close button',
+  'Use a compact icon to dismiss its containing alert, dialog, drawer or toast.',
+  example('Dismiss a parent', 'Provide an accessible label because the icon is decorative. Use <code>data-bs-dismiss</code> with the component name and load <code>slop.js</code> to handle the click.',
+`<div class="alert alert-dismissible alert-primary">
+  Close this announcement.
+  ${close}
+</div>`),
+  example('Contrast and disabled state', 'The close button inherits text color. A white variant works against a dark background. The native disabled attribute blocks clicks.',
+`<div class="bg-dark rounded p-2">
+  <button type="button" class="btn-close btn-close-white" aria-label="Close" disabled></button>
+</div>`));
+
 export default pages;
