@@ -1,0 +1,219 @@
+/* Labels and fields */
+.sl-form-label, .sl-col-form-label {
+  display: inline-block;
+  font-size: .92rem;
+  font-weight: 670;
+  line-height: 1.5;
+}
+.sl-form-label { margin-block-end: .42rem; }
+.sl-col-form-label { padding-block: .74rem; }
+.sl-col-form-label-sm { padding-block: .48rem; font-size: .84rem; }
+.sl-col-form-label-lg { padding-block: .9rem; font-size: 1.1rem; }
+.sl-form-text { display: block; margin-block-start: .38rem; font-size: .85rem; color: var(--sl-muted); }
+.sl-form-control, .sl-form-control-plaintext, .sl-form-select, .sl-input-group-text {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: var(--sl-field-padding, .65em .95em);
+  color: var(--sl-text);
+  font-size: var(--sl-field-size, 1rem);
+  font-weight: 480;
+  line-height: 1.5;
+  background-color: var(--sl-surface);
+  border: 1px solid var(--sl-field-border, var(--sl-border));
+  border-radius: var(--sl-radius-sm);
+  box-shadow: inset 0 1px 3px #41188008, 0 2px 5px #44139908;
+  transition: border-color .18s, box-shadow .18s;
+}
+.sl-form-control::placeholder { color: var(--sl-muted); opacity: .8; }
+.sl-form-control:focus, .sl-form-select:focus {
+  border-color: var(--sl-field-border,var(--sl-primary));
+  outline: 2px solid var(--sl-field-border,var(--sl-primary));
+  outline-offset: -1px;
+  box-shadow: 0 0 0 5px color-mix(in srgb,var(--sl-field-border,var(--sl-primary)) 13%,transparent);
+}
+.sl-form-control-plaintext { border-color: transparent; background: none; padding-inline: 0; box-shadow: none; }
+.sl-form-control:read-only:not([type=file],[type=color]) { background-color: var(--sl-bg); }
+:is(.sl-form-control,.sl-form-select,.sl-form-check-input,.sl-form-range):disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.sl-form-control-sm, .sl-form-select-sm, .sl-input-group-sm {
+  --sl-field-size: .875rem;
+  --sl-field-padding: .45em .72em;
+}
+.sl-form-control-lg, .sl-form-select-lg, .sl-input-group-lg {
+  --sl-field-size: 1.15rem;
+  --sl-field-padding: .78em 1.06em;
+}
+.sl-form-control[type=file] { overflow: hidden; padding-block: 0; padding-inline-start: 0; }
+.sl-form-control::file-selector-button {
+  padding: var(--sl-field-padding, .65em .95em);
+  margin-inline-end: .85em;
+  font: inherit;
+  font-weight: 660;
+  background: var(--sl-primary-subtle);
+  color: var(--sl-primary-text);
+  border: none;
+  border-inline-end: 1px solid var(--sl-primary-border);
+  cursor: pointer;
+}
+.sl-form-control-color { width: 3.8em; height: 2.9em; padding: .32em; cursor: pointer; }
+.sl-form-control-color::-webkit-color-swatch-wrapper { padding: 0; }
+.sl-form-control-color::-webkit-color-swatch { border: 0; border-radius: .45em; }
+.sl-form-control-color::-moz-color-swatch { border: 0; border-radius: .45em; }
+.sl-form-select { cursor: pointer; }
+.sl-form-select option { background: var(--sl-surface); color: var(--sl-text); }
+.sl-form-select:is([multiple],[size]) option { padding: .4em .6em; border-radius: .4em; }
+
+/* Checks, radios and switches */
+.sl-form-check { position: relative; display: block; margin-block-end: .4rem; padding-inline-start: 1.8em; }
+.sl-form-check-inline { display: inline-block; margin-inline-end: 1.1em; }
+.sl-form-check-reverse { padding-inline: 0 1.8em; text-align: end; }
+.sl-form-check-input {
+  display: inline-block;
+  width: 1.26em;
+  height: 1.26em;
+  vertical-align: -.2em;
+  accent-color: var(--sl-primary);
+  cursor: pointer;
+}
+.sl-form-check > .sl-form-check-input { position: absolute; inset-inline-start: 0; inset-block-start: .17em; }
+.sl-form-check-reverse > .sl-form-check-input { inset-inline-start: auto; inset-inline-end: 0; }
+.sl-form-check-label { cursor: pointer; }
+.sl-form-check-input:disabled + .sl-form-check-label { opacity: .6; cursor: not-allowed; }
+.sl-form-switch { padding-inline-start: 3.05em; }
+.sl-form-switch.sl-form-check-reverse { padding-inline: 0 3.05em; }
+.sl-form-switch .sl-form-check-input {
+  appearance: none;
+  width: 2.5em;
+  height: 1.4em;
+  inset-block-start: .1em;
+  border-radius: 999px;
+  padding: .18em;
+  background: var(--sl-secondary);
+  box-shadow: inset 0 1px 3px #16093040;
+}
+.sl-form-switch .sl-form-check-input::before {
+  display: block;
+  content: "";
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 5px #18032e40;
+  transition: transform .18s;
+}
+.sl-form-switch .sl-form-check-input:checked { background: var(--sl-gradient); }
+.sl-form-switch .sl-form-check-input:checked::before { transform: translateX(1.1em); }
+.sl-form-switch .sl-form-check-input:checked:dir(rtl)::before { transform: translateX(-1.1em); }
+.sl-form-range {
+  display: block;
+  width: 100%;
+  height: 1.85rem;
+  accent-color: var(--sl-primary);
+  cursor: pointer;
+}
+.sl-form-range::-webkit-slider-thumb { box-shadow: 0 0 0 .25rem var(--sl-primary-subtle); border-radius: 50%; }
+.sl-form-range::-moz-range-thumb { box-shadow: 0 0 0 .25rem var(--sl-primary-subtle); border-radius: 50%; }
+
+/* Joined fields */
+.sl-input-group {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.sl-input-group-text {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  white-space: nowrap;
+  background-color: var(--sl-primary-subtle);
+  color: var(--sl-primary-text);
+  font-weight: 630;
+}
+.sl-input-group > :is(.sl-form-control,.sl-form-select,.sl-form-floating) { flex: 1 1 0; width: 1%; min-width: 0; }
+.sl-input-group > .sl-btn { font-size: var(--sl-field-size,1rem); padding: var(--sl-field-padding, .65em .95em); translate: none; }
+.sl-input-group > :is(.sl-form-control,.sl-form-select,.sl-form-floating,.sl-btn):focus-within { z-index: 2; }
+.sl-input-group > :is(.sl-form-control,.sl-form-select,.sl-input-group-text,.sl-btn):not(:first-child),
+.sl-input-group > .sl-form-floating:not(:first-child) > :is(.sl-form-control,.sl-form-select) {
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.sl-input-group > :is(.sl-form-control,.sl-form-select,.sl-input-group-text,.sl-btn):has(~ :is(.sl-form-control,.sl-form-select,.sl-input-group-text,.sl-btn,.sl-form-floating)),
+.sl-input-group > .sl-form-floating:has(~ :is(.sl-form-control,.sl-form-select,.sl-input-group-text,.sl-btn)) > :is(.sl-form-control,.sl-form-select) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.sl-input-group.sl-has-validation { flex-wrap: wrap; }
+
+/* Floating fields reserve space for the label when a value is present. */
+.sl-form-floating { position: relative; }
+.sl-form-floating > :is(.sl-form-control,.sl-form-control-plaintext,.sl-form-select) {
+  min-height: 3.85rem;
+  padding: 1.55rem .95rem .45rem;
+}
+.sl-form-floating > .sl-form-control::placeholder { color: transparent; }
+.sl-form-floating > label {
+  position: absolute;
+  inset-block-start: .38rem;
+  inset-inline: .95rem;
+  display: block;
+  color: var(--sl-primary-text);
+  font-weight: 620;
+  font-size: .78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color .15s, font-size .15s, inset-block-start .15s;
+}
+.sl-form-floating > .sl-form-control:placeholder-shown:not(:focus) ~ label {
+  inset-block-start: 1.1rem;
+  font-size: 1rem;
+  color: var(--sl-muted);
+}
+.sl-form-floating:has(:disabled) > label { opacity: .6; }
+
+/* Validation works with server states or the browser validity API. */
+.sl-valid-feedback,.sl-invalid-feedback,.sl-valid-tooltip,.sl-invalid-tooltip {
+  display: none;
+  width: 100%;
+  margin-block-start: .36rem;
+  color: var(--sl-success-text);
+  font-size: .86rem;
+  font-weight: 620;
+}
+.sl-invalid-feedback { color: var(--sl-danger-text); }
+.sl-valid-tooltip, .sl-invalid-tooltip {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  width: max-content;
+  max-width: 100%;
+  padding: .35rem .77rem;
+  border-radius: .65rem;
+  background: var(--sl-success);
+  color: var(--sl-on-success);
+}
+.sl-invalid-tooltip { background: var(--sl-danger); color: var(--sl-on-danger); }
+.sl-is-valid, .sl-was-validated :enabled:valid { --sl-field-border: var(--sl-success); }
+.sl-is-invalid, .sl-was-validated :enabled:invalid { --sl-field-border: var(--sl-danger); }
+.sl-form-check-input:is(.sl-is-valid,.sl-is-invalid), .sl-was-validated .sl-form-check-input {
+  accent-color: var(--sl-field-border);
+  outline: 1px solid var(--sl-field-border);
+  outline-offset: 2px;
+}
+.sl-is-valid ~ :is(.sl-valid-feedback,.sl-valid-tooltip),
+.sl-was-validated :enabled:valid ~ :is(.sl-valid-feedback,.sl-valid-tooltip),
+.sl-is-invalid ~ :is(.sl-invalid-feedback,.sl-invalid-tooltip),
+.sl-was-validated :enabled:invalid ~ :is(.sl-invalid-feedback,.sl-invalid-tooltip) { display: block; }
+
+@media (forced-colors: active) {
+  .sl-form-switch .sl-form-check-input { appearance: auto; }
+  .sl-form-switch .sl-form-check-input::before { content: none; }
+}
