@@ -1,206 +1,154 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SlopUI — Instant AI slop</title>
-  <meta name="description" content="A classless CSS framework for making any website look suspiciously AI-generated. One stylesheet, no dependencies.">
+  <title>Instant AI slop · slop.css</title>
+  <meta name="description" content="A delightfully overdesigned UI library with 24 components, responsive utilities, and zero dependencies.">
   <link rel="icon" href="demo/logo.svg">
-  <link rel="stylesheet" href="slop-dropin.css" id="slop">
-  <link rel="stylesheet" href="demo/site.css">
-  <script src="demo/site.js" defer></script>
+  <script>try{const t=localStorage.getItem('slop-theme');if(t)document.documentElement.dataset.bsTheme=t}catch{}</script>
+  <link rel="stylesheet" href="slop.css">
+  <style>@font-face{font-family:Jakarta;src:url("demo/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}:root{--bs-font:Jakarta,system-ui,sans-serif}</style>
+  <script src="slop.js" defer></script>
+  <script src="demo/search.js" defer></script>
+  <script src="demo/docs.js" defer></script>
 </head>
-<body class="showcase">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
-    <symbol id="copy" viewBox="0 0 24 24">
-      <rect x="8" y="8" width="13" height="13" rx="3"/>
-      <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
-    </symbol>
-    <symbol id="download" viewBox="0 0 24 24">
-      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
-    </symbol>
-    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
-    <symbol id="glint" viewBox="0 0 24 24">
-      <path d="M10 3.8c1.5 6.8 2.5 7.8 9.3 9.3-6.8 1.5-7.8 2.5-9.3 9.3-1.5-6.8-2.5-7.8-9.3-9.3C7.5 11.6 8.5 10.6 10 3.8Z"/>
-      <path d="M19 1v6m-3-3h6M4 2v3m-1.5-1.5h3"/>
-    </symbol>
-  </svg>
-
-  <header class="topbar wrap">
-    <a class="brand" href="./"><img src="demo/logo.svg" width="37" height="37" alt="">SlopUI</a>
-    <span class="version">v1.0.0</span>
-    <nav aria-label="Main">
-      <a href="#playground">Playground</a>
-      <a href="#install">Installation</a>
-      <a href="https://github.com/hirusha-adi/slop.css" class="github">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.93-1.38-3.93-1.38-.54-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.78 2.74 1.27 3.4.98.1-.75.4-1.27.74-1.56-2.58-.29-5.3-1.3-5.3-5.75 0-1.27.46-2.32 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.87 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.47-2.72 5.45-5.32 5.74.42.36.8 1.07.8 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-        GitHub
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
-      </a>
-    </nav>
-    <button class="theme icon-button" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13a9 9 0 0 1-9.8-9.8A9 9 0 1 0 20.8 13Z"/></svg>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-    </button>
-  </header>
-
-  <main class="wrap">
-    <div class="hero">
-      <div class="decor" aria-hidden="true">
-        <img class="star" src="demo/sparkle.webp" alt="" width="340" height="340">
-        <img class="robot" src="demo/robot.webp" alt="" width="460" height="460">
-        <i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-      <div class="eyebrow"><svg aria-hidden="true"><use href="#glint"/></svg> Classless CSS framework</div>
-      <h1>Instant <span>AI slop.</span></h1>
-      <p>Give any website that unmistakable AI-generated look.<br>One CSS file. Zero classes. Zero restraint.</p>
-      <div class="actions">
-        <a class="action primary" href="slop-dropin.css" download="slop-dropin.css">
-          <svg aria-hidden="true"><use href="#download"/></svg>Download CSS
-        </a>
-        <button class="action secondary" type="button" data-copy="snippet">
-          <svg aria-hidden="true"><use href="#copy"/></svg><span>Copy &lt;link&gt; tag</span>
-        </button>
-      </div>
+<body class="sl-aurora">
+<a class="visually-hidden-focusable btn btn-primary position-absolute z-3" href="#main">Skip to content</a>
+<header class="sl-topbar">
+  <div class="sl-frame">
+    <a class="sl-brand" href="index.html"><img src="demo/logo.svg" alt="">slop.css</a>
+    <nav aria-label="Main" class="nav d-none d-lg-flex ms-3"><a class="nav-link" href="docs/getting-started/introduction/index.html">Docs</a><a class="nav-link" href="docs/components/index.html">Components</a><a class="nav-link" href="examples/index.html">Examples</a><a class="nav-link" href="icons/index.html">Icons</a><a class="nav-link" href="blog/index.html">Blog</a></nav>
+    <div class="d-flex align-items-center gap-1 gap-lg-2 ms-auto">
+      <button class="sl-search-btn" aria-label="Search docs" data-bs-toggle="modal" data-bs-target="#search-dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5.5 5.5"/></svg><span class="d-none d-lg-inline">Search docs</span><kbd class="d-none d-xl-inline">Ctrl K</kbd></button>
+      <a class="sl-icon-btn" href="https://github.com/hirusha-adi/slop.css" aria-label="GitHub repository"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.93-1.38-3.93-1.38-.54-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.78 2.74 1.27 3.4.98.1-.75.4-1.27.74-1.56-2.58-.29-5.3-1.3-5.3-5.75 0-1.27.46-2.32 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.87 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.47-2.72 5.45-5.32 5.74.42.36.8 1.07.8 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+      <button class="sl-icon-btn" id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button class="sl-icon-btn d-lg-none" aria-label="Menu" data-bs-toggle="offcanvas" data-bs-target="#mobile-nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
+  </div>
+</header>
+<dialog class="offcanvas offcanvas-start" id="mobile-nav" aria-labelledby="menu-title">
+  <div class="offcanvas-header"><h2 id="menu-title">Menu</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+  <div class="offcanvas-body">
+    <nav class="nav mb-4" aria-label="Site navigation"><a class="nav-link" href="docs/getting-started/introduction/index.html">Docs</a><a class="nav-link" href="docs/components/index.html">Components</a><a class="nav-link" href="examples/index.html">Examples</a><a class="nav-link" href="icons/index.html">Icons</a><a class="nav-link" href="blog/index.html">Blog</a></nav>
+    <div data-menu-rail></div>
+  </div>
+</dialog>
+<dialog id="search-dialog" class="modal modal-dialog-scrollable" aria-labelledby="search-title">
+  <div class="modal-header"><h2 id="search-title">Search slop.css</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close search"></button></div>
+  <div class="modal-body">
+    <input class="form-control" type="search" id="query" placeholder="Find components, utilities, and examples…" aria-label="Search the documentation" autocomplete="off" autofocus>
+    <nav class="vstack gap-1 pt-3" id="results" aria-label="Search results"></nav>
+  </div>
+</dialog>
 
-    <div id="playground">
-      <div class="toolbar">
-        <h2><span class="status"></span>Live playground</h2>
-        <button id="view" type="button" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>
-          <span>View HTML</span>
-        </button>
-        <button type="button" id="toggle" role="switch" aria-checked="true" aria-controls="examples">
-          Slop mode <span class="switch"></span>
-        </button>
+  <main id="main" class="sl-frame">
+    <section class="sl-hero">
+      <div class="sl-hero-art" aria-hidden="true">
+        <img src="demo/sparkle.webp" alt=""><img src="demo/robot.webp" alt=""><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-
-      <form id="examples" autocomplete="off">
-        <article>
-          <h3>
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 10 11 4.5-5 1.5-1.5 5L10 10ZM5.5 5.5 3 3M10 5V2M5 10H2m4 4-2 2m10-10 2-2"/></svg>
-            Buttons
-          </h3>
-          <button type="submit">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c1.5 6.6 2.4 7.5 9 9-6.6 1.5-7.5 2.4-9 9-1.5-6.6-2.4-7.5-9-9 6.6-1.5 7.5-2.4 9-9Zm9-3v6m-3-3h6"/></svg>
-            Generate magic
-          </button>
-          <button type="reset">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
-            Reset inputs
-          </button>
-          <button type="button" disabled>Coming soon</button>
-        </article>
-        <article>
-          <h3>
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M8 9v6m-2-6h4m-4 6h4m3-3h.01m3 0h.01"/></svg>
-            Form inputs
-          </h3>
-          <label>Your name
-            <input name="author" placeholder="Jane Doe" maxlength="60">
-          </label>
-          <label>AI model
-            <select name="model">
-              <option>SlopGPT-4o</option>
-              <option>Claude Slopnet</option>
-              <option>Gemini Ultra Slop</option>
-            </select>
-          </label>
-          <label><input name="sparkles" type="checkbox" checked> Add extra sparkles</label>
-        </article>
-        <article>
-          <h3>
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a2 2 0 0 1 0 2.8L14.8 21a2 2 0 0 1-2.8 0l-9-9Z"/><circle cx="8" cy="8" r="1.2"/></svg>
-            Badges &amp; alerts
-          </h3>
-          <p>
-            <mark>✦ AI Powered</mark>
-            <mark>● Live</mark>
-            <mark>Pro</mark>
-          </p>
-          <div role="status">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
-            Slop applied successfully!
+      <a class="badge rounded-pill text-decoration-none py-2 px-3" href="docs/getting-started/bootstrap/index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1v6m-3-3h6M4 2v3M2.5 3.5h3"/></svg> Bootstrap 5.3 compatible <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+      <h1 class="sl-hero-title">Instant <span class="sl-gradient-text">AI slop.</span></h1>
+      <p class="lead">A delightfully overdesigned UI library with 24 components, responsive utilities, and zero dependencies.</p>
+      <div class="hstack gap-2 gap-sm-3 justify-content-center flex-wrap">
+        <a class="btn btn-primary btn-lg" href="docs/getting-started/introduction/index.html">Get started <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        <a class="btn btn-light btn-lg border" href="docs/getting-started/download/index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg> Download</a>
+      </div>
+    </section>
+    <section>
+      <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-4">
+        <h2 class="h3 mb-0">Component showcase</h2>
+        <a class="icon-link icon-link-hover fw-semibold text-decoration-none" href="docs/components/index.html">View all 24 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col"><article class="card h-100"><div class="card-body p-lg-4">
+  <h3 class="card-title mb-4"><a class="hstack gap-2 text-decoration-none text-body" href="docs/components/buttons/index.html">
+    <span class="sl-tile bg-primary-subtle text-primary-emphasis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 10 11 4.5-5 1.5-1.5 5L10 10ZM5.5 5.5 3 3M10 5V2M5 10H2m4 4-2 2m10-10 2-2"/></svg></span>
+    Buttons <span class="ms-auto text-body-secondary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+  </a></h3>
+  <div class="vstack gap-3">
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#magic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4ZM19 1v6m-3-3h6M4 2v3M2.5 3.5h3"/></svg> Generate magic</button>
+          <button class="btn btn-outline-primary" data-bs-toggle="popover" data-bs-title="Absolutely!" data-bs-content="Let’s dive into a world of limitless possibilities."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 1-2ZM7 8h10m-10 5h7"/></svg> Ask AI</button>
+          <button class="btn btn-light" disabled>Coming soon</button></div>
+  </div></article></div>
+        <div class="col"><article class="card h-100"><div class="card-body p-lg-4">
+  <h3 class="card-title mb-4"><a class="hstack gap-2 text-decoration-none text-body" href="docs/forms/overview/index.html">
+    <span class="sl-tile bg-info-subtle text-info-emphasis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2zM8 9v6m-2-6h4m-4 6h4m3-3h.1m3 0h.1"/></svg></span>
+    Form inputs <span class="ms-auto text-body-secondary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+  </a></h3>
+  <label class="form-label" for="prompt">Your prompt</label>
+          <input id="prompt" class="form-control mb-3" placeholder="Make it pop…" maxlength="200">
+          <label class="form-label" for="model">AI model</label>
+          <select class="form-select" id="model"><option>SlopGPT-4o</option><option>Claude Slopnet</option><option>Gemini Ultra Slop</option></select>
+  </div></article></div>
+        <div class="col"><article class="card h-100"><div class="card-body p-lg-4">
+  <h3 class="card-title mb-4"><a class="hstack gap-2 text-decoration-none text-body" href="docs/components/badge/index.html">
+    <span class="sl-tile bg-danger-subtle text-danger-emphasis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h9l9 9q1 1 0 2l-7 7q-1 1-2 0l-9-9V3ZM9 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></span>
+    Badges & alerts <span class="ms-auto text-body-secondary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+  </a></h3>
+  <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge rounded-pill">✦ AI Powered</span><span class="badge badge-success rounded-pill">● Live</span><span class="badge badge-danger rounded-pill">Pro</span>
           </div>
-          <div role="note">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/></svg>
-            You are out of free tokens.
+          <div class="alert alert-success d-flex align-items-center gap-2 small p-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Slop applied successfully!</div>
+          <div class="alert alert-primary d-flex align-items-center gap-2 small p-3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.1"/></svg> You are out of free tokens.</div>
+  </div></article></div>
+        <div class="col"><article class="card h-100"><div class="card-body p-lg-4">
+  <h3 class="card-title mb-4"><a class="hstack gap-2 text-decoration-none text-body" href="docs/components/progress/index.html">
+    <span class="sl-tile bg-warning-subtle text-warning-emphasis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h5m4 0h9M3 18h9m4 0h5M8 4h4v4H8zM12 16h4v4h-4z"/></svg></span>
+    Progress <span class="ms-auto text-body-secondary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+  </a></h3>
+  <label class="form-label" for="sampler">Slop level</label>
+          <input class="form-range mb-3" id="sampler" value="85" type="range">
+          <p>AI saturation <output class="float-end text-primary-emphasis" id="percent" for="sampler">85%</output></p>
+          <div class="progress" role="progressbar" aria-label="AI saturation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><div id="saturation" class="progress-bar" style="width:85%"></div></div>
+  </div></article></div>
+        <div class="col"><article class="card h-100"><div class="card-body p-lg-4">
+  <h3 class="card-title mb-4"><a class="hstack gap-2 text-decoration-none text-body" href="docs/components/navs-tabs/index.html">
+    <span class="sl-tile bg-primary-subtle text-primary-emphasis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg></span>
+    Tabs <span class="ms-auto text-body-secondary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+  </a></h3>
+  <div class="nav nav-pills mb-3" role="tablist">
+          <button class="nav-link active" id="ai-tab" data-bs-toggle="tab" data-bs-target="#ai-pane" role="tab" aria-controls="ai-pane" aria-selected="true">AI</button>
+          <button class="nav-link" id="human-tab" data-bs-toggle="tab" data-bs-target="#human-pane" role="tab" aria-controls="human-pane" aria-selected="false">Human</button>
           </div>
-        </article>
-        <article>
-          <h3>
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>
-            Typography
-          </h3>
-          <h2>Hello, world!</h2>
-          <p>A <strong>bold</strong> statement, a little <em>emphasis</em> and a <a href="#install">link to the docs</a>.</p>
-          <blockquote>Let’s delve into the future.</blockquote>
-        </article>
-        <article>
-          <h3>
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a10 10 0 1 1 18 0M12 13l5-5"/><circle cx="12" cy="13" r="1.5"/></svg>
-            Progress
-          </h3>
-          <label>Slop level
-            <input type="range" name="level" value="85" min="0" max="100">
-          </label>
-          <p>AI saturation <output name="percent">85%</output></p>
-          <progress aria-label="AI saturation" value="85" max="100"></progress>
-          <p><small>Slide responsibly.</small></p>
-        </article>
-        <article>
-          <h3>
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.3 2.7c-.9.4-1.3 1-1.3 1.8m0 3v.01"/></svg>
-            Accordion
-          </h3>
-          <details>
-            <summary>Does it actually use AI?</summary>
-            <p>No. The gradients do all the heavy lifting.</p>
-          </details>
-          <details>
-            <summary>Do I need JavaScript?</summary>
-            <p>Only the playground controls use JavaScript. The framework is pure CSS.</p>
-          </details>
-          <details>
-            <summary>Can I undo this?</summary>
-            <p>Remove the <code>&lt;link&gt;</code> tag. Your good taste will return immediately.</p>
-          </details>
-        </article>
-      </form>
-    </div>
-
-    <div id="install">
-      <h2>Installation</h2>
-      <p><a href="slop-dropin.css" download>Download slop-dropin.css</a> next to your HTML file. Paste this line at the end of your <code>&lt;head&gt;</code>.</p>
-      <div class="snippet">
-        <pre><code id="snippet">&lt;link rel="stylesheet" href="slop-dropin.css"&gt;</code></pre>
-        <button class="icon-button" type="button" data-copy="snippet" aria-label="Copy link tag" title="Copy link tag"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <div class="tab-content"><div id="ai-pane" class="tab-pane active show" role="tabpanel" aria-labelledby="ai-tab">Revolutionize your productivity with a cutting-edge hydration solution.</div>
+          <div id="human-pane" class="tab-pane" role="tabpanel" aria-labelledby="human-tab">Drink some water.</div></div>
+  </div></article></div>
+        <div class="col"><article class="card h-100"><div class="card-body p-lg-4">
+  <h3 class="card-title mb-4"><a class="hstack gap-2 text-decoration-none text-body" href="docs/components/accordion/index.html">
+    <span class="sl-tile bg-success-subtle text-success-emphasis"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.2M3 12h.2M3 19h.2M8 5h13M8 12h13M8 19h13"/></svg></span>
+    Accordion <span class="ms-auto text-body-secondary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+  </a></h3>
+  <div class="accordion" id="faq"><div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed py-2 small" data-bs-toggle="collapse" data-bs-target="#faq-0" aria-expanded="false" aria-controls="faq-0">Does this call an AI?</button></h4><div id="faq-0" data-bs-parent="#faq" class="accordion-collapse collapse"><div class="accordion-body">No. The gradients do all the heavy lifting.</div></div></div><div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed py-2 small" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="false" aria-controls="faq-1">Using Bootstrap already?</button></h4><div id="faq-1" data-bs-parent="#faq" class="accordion-collapse collapse"><div class="accordion-body"><a href="docs/getting-started/bootstrap/index.html">Swap your CSS URL</a> and keep your markup.</div></div></div><div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed py-2 small" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">No classes in your HTML?</button></h4><div id="faq-2" data-bs-parent="#faq" class="accordion-collapse collapse"><div class="accordion-body">Try the separate <a href="docs/getting-started/drop-in/index.html">drop-in theme</a>.</div></div></div></div>
+  </div></article></div>
       </div>
-      <p><a href="example.html">See a page styled with just this link →</a></p>
-    </div>
+    </section>
+    <section class="mt-5 pt-4">
+      <h2>Already using Bootstrap?</h2>
+      <p>Keep your classes and JavaScript. <a href="docs/getting-started/bootstrap/index.html">Replace the Bootstrap 5.3 stylesheet</a> with this link.</p>
+      <div class="sl-preview">
+  <div class="sl-preview-bar">HTML<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
+  <pre class="sl-code"><code><b>&lt;link</b> <em>rel</em>=<i>"stylesheet"</i> <em>href</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/slop.css"</i><b>&gt;</b></code></pre>
+</div>
+    </section>
   </main>
-
-  <footer class="wrap">
-    <a class="brand" href="#"><img src="demo/logo.svg" width="27" height="27" alt="">SlopUI</a>
-    <span>Made with questionable taste.</span>
-  </footer>
-
-  <dialog id="source" aria-labelledby="source-title">
-    <h2 id="source-title">Playground HTML</h2>
-    <pre><code id="markup"></code></pre>
-    <form method="dialog">
-      <button type="reset" data-copy="markup"><svg aria-hidden="true"><use href="#copy"/></svg> <span>Copy HTML</span></button>
-      <button>Close</button>
-    </form>
+  <dialog class="modal" id="magic" aria-labelledby="magic-title">
+    <div class="modal-header"><h2 id="magic-title">Fresh slop</h2><button class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body text-center">
+      <img width="86" src="demo/robot.webp" alt="">
+      <p class="my-3" data-pitch></p>
+      <small class="text-body-secondary" data-credit></small>
+    </div>
   </dialog>
-
-  <dialog id="magic" aria-labelledby="magic-title">
-    <h2 id="magic-title">Fresh slop</h2>
-    <p></p>
-    <small></small>
-    <form method="dialog"><button>Close</button></form>
-  </dialog>
-  <div id="notice" aria-live="polite"></div>
+<footer class="sl-frame border-top d-flex flex-wrap gap-3 align-items-center justify-content-between py-4 mt-5 small">
+  <a class="sl-brand" href="index.html"><img src="demo/logo.svg" alt="">slop.css</a>
+  <nav class="hstack flex-wrap gap-3" aria-label="Footer">
+    <a href="docs/index.html">All docs</a>
+    <a href="docs/getting-started/download/index.html">Download</a>
+    <a href="docs/about/overview/index.html">About</a>
+    <a href="versions/index.html">Versions</a>
+    <a href="https://github.com/hirusha-adi/slop.css">GitHub</a>
+  </nav>
+</footer>
 </body>
 </html>

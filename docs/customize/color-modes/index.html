@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-root="../../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color modes · Customize · slop.css</title>
+  <meta name="description" content="Slop follows the system theme until a data-bs-theme attribute sets a preferred scheme.">
+  <link rel="icon" href="../../../demo/logo.svg">
+  <script>try{const t=localStorage.getItem('slop-theme');if(t)document.documentElement.dataset.bsTheme=t}catch{}</script>
+  <link rel="stylesheet" href="../../../slop.css">
+  <style>@font-face{font-family:Jakarta;src:url("../../../demo/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}:root{--bs-font:Jakarta,system-ui,sans-serif}</style>
+  <script src="../../../slop.js" defer></script>
+  <script src="../../../demo/search.js" defer></script>
+  <script src="../../../demo/docs.js" defer></script>
+</head>
+<body class="">
+<a class="visually-hidden-focusable btn btn-primary position-absolute z-3" href="#main">Skip to content</a>
+<header class="sl-topbar">
+  <div class="sl-wide">
+    <a class="sl-brand" href="../../../index.html"><img src="../../../demo/logo.svg" alt="">slop.css</a>
+    <nav aria-label="Main" class="nav d-none d-lg-flex ms-3"><a class="nav-link" href="../../../docs/getting-started/introduction/index.html" aria-current="page">Docs</a><a class="nav-link" href="../../../docs/components/index.html">Components</a><a class="nav-link" href="../../../examples/index.html">Examples</a><a class="nav-link" href="../../../icons/index.html">Icons</a><a class="nav-link" href="../../../blog/index.html">Blog</a></nav>
+    <div class="d-flex align-items-center gap-1 gap-lg-2 ms-auto">
+      <button class="sl-search-btn" aria-label="Search docs" data-bs-toggle="modal" data-bs-target="#search-dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5.5 5.5"/></svg><span class="d-none d-lg-inline">Search docs</span><kbd class="d-none d-xl-inline">Ctrl K</kbd></button>
+      <a class="sl-icon-btn" href="https://github.com/hirusha-adi/slop.css" aria-label="GitHub repository"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.93-1.38-3.93-1.38-.54-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.78 2.74 1.27 3.4.98.1-.75.4-1.27.74-1.56-2.58-.29-5.3-1.3-5.3-5.75 0-1.27.46-2.32 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.87 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.47-2.72 5.45-5.32 5.74.42.36.8 1.07.8 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+      <button class="sl-icon-btn" id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button class="sl-icon-btn d-lg-none" aria-label="Browse docs" data-bs-toggle="offcanvas" data-bs-target="#mobile-nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog class="offcanvas offcanvas-start" id="mobile-nav" aria-labelledby="menu-title">
+  <div class="offcanvas-header"><h2 id="menu-title">Browse docs</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+  <div class="offcanvas-body">
+    <nav class="nav mb-4" aria-label="Site navigation"><a class="nav-link" href="../../../docs/getting-started/introduction/index.html" aria-current="page">Docs</a><a class="nav-link" href="../../../docs/components/index.html">Components</a><a class="nav-link" href="../../../examples/index.html">Examples</a><a class="nav-link" href="../../../icons/index.html">Icons</a><a class="nav-link" href="../../../blog/index.html">Blog</a></nav>
+    <div data-menu-rail></div>
+  </div>
+</dialog>
+<dialog id="search-dialog" class="modal modal-dialog-scrollable" aria-labelledby="search-title">
+  <div class="modal-header"><h2 id="search-title">Search slop.css</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close search"></button></div>
+  <div class="modal-body">
+    <input class="form-control" type="search" id="query" placeholder="Find components, utilities, and examples…" aria-label="Search the documentation" autocomplete="off" autofocus>
+    <nav class="vstack gap-1 pt-3" id="results" aria-label="Search results"></nav>
+  </div>
+</dialog>
+<div class="sl-wide sl-reference">
+    <nav class="sl-rail d-none d-lg-block" id="chapters" aria-label="Documentation"><div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-12h-8z"/></svg> Getting started</div><a href="../../../docs/getting-started/introduction/index.html" class="nav-link">Introduction</a><a href="../../../docs/getting-started/bootstrap/index.html" class="nav-link">Replace Bootstrap CSS</a><a href="../../../docs/getting-started/download/index.html" class="nav-link">Download</a><a href="../../../docs/getting-started/contents/index.html" class="nav-link">Contents</a><a href="../../../docs/getting-started/browsers-devices/index.html" class="nav-link">Browsers &amp; devices</a><a href="../../../docs/getting-started/javascript/index.html" class="nav-link">JavaScript</a><a href="../../../docs/getting-started/webpack/index.html" class="nav-link">Webpack</a><a href="../../../docs/getting-started/parcel/index.html" class="nav-link">Parcel</a><a href="../../../docs/getting-started/vite/index.html" class="nav-link">Vite</a><a href="../../../docs/getting-started/accessibility/index.html" class="nav-link">Accessibility</a><a href="../../../docs/getting-started/rfs/index.html" class="nav-link">RFS</a><a href="../../../docs/getting-started/rtl/index.html" class="nav-link">RTL</a><a href="../../../docs/getting-started/contribute/index.html" class="nav-link">Contribute</a><a href="../../../docs/getting-started/drop-in/index.html" class="nav-link">Drop-in mode</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h5m4 0h9M3 18h9m4 0h5M8 4h4v4H8zM12 16h4v4h-4z"/></svg> Customize</div><a href="../../../docs/customize/overview/index.html" class="nav-link">Overview</a><a href="../../../docs/customize/sass/index.html" class="nav-link">Sass</a><a href="../../../docs/customize/options/index.html" class="nav-link">Options</a><a href="../../../docs/customize/color/index.html" class="nav-link">Color</a><a href="../../../docs/customize/color-modes/index.html" class="nav-link" aria-current="page">Color modes</a><a href="../../../docs/customize/components/index.html" class="nav-link">Components</a><a href="../../../docs/customize/css-variables/index.html" class="nav-link">CSS variables</a><a href="../../../docs/customize/optimize/index.html" class="nav-link">Optimize</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 9v12"/></svg> Layout</div><a href="../../../docs/layout/breakpoints/index.html" class="nav-link">Breakpoints</a><a href="../../../docs/layout/containers/index.html" class="nav-link">Containers</a><a href="../../../docs/layout/grid/index.html" class="nav-link">Grid</a><a href="../../../docs/layout/columns/index.html" class="nav-link">Columns</a><a href="../../../docs/layout/gutters/index.html" class="nav-link">Gutters</a><a href="../../../docs/layout/utilities/index.html" class="nav-link">Layout utilities</a><a href="../../../docs/layout/z-index/index.html" class="nav-link">Z-index</a><a href="../../../docs/layout/css-grid/index.html" class="nav-link">CSS Grid</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V4h16v4m-8-4v16m-4 0h8"/></svg> Content</div><a href="../../../docs/content/reboot/index.html" class="nav-link">Reboot</a><a href="../../../docs/content/typography/index.html" class="nav-link">Typography</a><a href="../../../docs/content/images/index.html" class="nav-link">Images</a><a href="../../../docs/content/tables/index.html" class="nav-link">Tables</a><a href="../../../docs/content/figures/index.html" class="nav-link">Figures</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20v14H2zM8 9v6m-2-6h4m-4 6h4m3-3h.1m3 0h.1"/></svg> Forms</div><a href="../../../docs/forms/overview/index.html" class="nav-link">Forms</a><a href="../../../docs/forms/form-control/index.html" class="nav-link">Form controls</a><a href="../../../docs/forms/select/index.html" class="nav-link">Select</a><a href="../../../docs/forms/checks-radios/index.html" class="nav-link">Checks and radios</a><a href="../../../docs/forms/range/index.html" class="nav-link">Range</a><a href="../../../docs/forms/input-group/index.html" class="nav-link">Input group</a><a href="../../../docs/forms/floating-labels/index.html" class="nav-link">Floating labels</a><a href="../../../docs/forms/layout/index.html" class="nav-link">Form layout</a><a href="../../../docs/forms/validation/index.html" class="nav-link">Validation</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg> Components</div><a href="../../../docs/components/accordion/index.html" class="nav-link">Accordion</a><a href="../../../docs/components/alerts/index.html" class="nav-link">Alerts</a><a href="../../../docs/components/badge/index.html" class="nav-link">Badges</a><a href="../../../docs/components/breadcrumb/index.html" class="nav-link">Breadcrumb</a><a href="../../../docs/components/buttons/index.html" class="nav-link">Buttons</a><a href="../../../docs/components/button-group/index.html" class="nav-link">Button group</a><a href="../../../docs/components/card/index.html" class="nav-link">Cards</a><a href="../../../docs/components/carousel/index.html" class="nav-link">Carousel</a><a href="../../../docs/components/close-button/index.html" class="nav-link">Close button</a><a href="../../../docs/components/collapse/index.html" class="nav-link">Collapse</a><a href="../../../docs/components/dropdowns/index.html" class="nav-link">Dropdowns</a><a href="../../../docs/components/list-group/index.html" class="nav-link">List group</a><a href="../../../docs/components/modal/index.html" class="nav-link">Modal</a><a href="../../../docs/components/navbar/index.html" class="nav-link">Navbar</a><a href="../../../docs/components/navs-tabs/index.html" class="nav-link">Navs &amp; tabs</a><a href="../../../docs/components/offcanvas/index.html" class="nav-link">Offcanvas</a><a href="../../../docs/components/pagination/index.html" class="nav-link">Pagination</a><a href="../../../docs/components/placeholders/index.html" class="nav-link">Placeholders</a><a href="../../../docs/components/popovers/index.html" class="nav-link">Popovers</a><a href="../../../docs/components/progress/index.html" class="nav-link">Progress</a><a href="../../../docs/components/scrollspy/index.html" class="nav-link">Scrollspy</a><a href="../../../docs/components/spinners/index.html" class="nav-link">Spinners</a><a href="../../../docs/components/toasts/index.html" class="nav-link">Toasts</a><a href="../../../docs/components/tooltips/index.html" class="nav-link">Tooltips</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4 13C-3 5 7-1 12 7c5-8 15-2 8 6Z"/></svg> Helpers</div><a href="../../../docs/helpers/clearfix/index.html" class="nav-link">Clearfix</a><a href="../../../docs/helpers/color-background/index.html" class="nav-link">Color and background</a><a href="../../../docs/helpers/colored-links/index.html" class="nav-link">Colored links</a><a href="../../../docs/helpers/focus-ring/index.html" class="nav-link">Focus ring</a><a href="../../../docs/helpers/icon-link/index.html" class="nav-link">Icon link</a><a href="../../../docs/helpers/position/index.html" class="nav-link">Position</a><a href="../../../docs/helpers/ratio/index.html" class="nav-link">Ratio</a><a href="../../../docs/helpers/stacks/index.html" class="nav-link">Stacks</a><a href="../../../docs/helpers/stretched-link/index.html" class="nav-link">Stretched link</a><a href="../../../docs/helpers/text-truncation/index.html" class="nav-link">Text truncation</a><a href="../../../docs/helpers/vertical-rule/index.html" class="nav-link">Vertical rule</a><a href="../../../docs/helpers/visually-hidden/index.html" class="nav-link">Visually hidden</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5v10l-10 5-10-5V7l10-5Zm0 20V12M2 7l10 5 10-5M7 4.5l10 5"/></svg> Utilities</div><a href="../../../docs/utilities/api/index.html" class="nav-link">Utility API</a><a href="../../../docs/utilities/background/index.html" class="nav-link">Background</a><a href="../../../docs/utilities/borders/index.html" class="nav-link">Borders</a><a href="../../../docs/utilities/colors/index.html" class="nav-link">Colors</a><a href="../../../docs/utilities/display/index.html" class="nav-link">Display</a><a href="../../../docs/utilities/flex/index.html" class="nav-link">Flex</a><a href="../../../docs/utilities/float/index.html" class="nav-link">Float</a><a href="../../../docs/utilities/interactions/index.html" class="nav-link">Interactions</a><a href="../../../docs/utilities/link/index.html" class="nav-link">Link</a><a href="../../../docs/utilities/object-fit/index.html" class="nav-link">Object fit</a><a href="../../../docs/utilities/opacity/index.html" class="nav-link">Opacity</a><a href="../../../docs/utilities/overflow/index.html" class="nav-link">Overflow</a><a href="../../../docs/utilities/position/index.html" class="nav-link">Position</a><a href="../../../docs/utilities/shadows/index.html" class="nav-link">Shadows</a><a href="../../../docs/utilities/sizing/index.html" class="nav-link">Sizing</a><a href="../../../docs/utilities/spacing/index.html" class="nav-link">Spacing</a><a href="../../../docs/utilities/text/index.html" class="nav-link">Text</a><a href="../../../docs/utilities/vertical-align/index.html" class="nav-link">Vertical align</a><a href="../../../docs/utilities/visibility/index.html" class="nav-link">Visibility</a><a href="../../../docs/utilities/z-index/index.html" class="nav-link">Z-index</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg> Extend</div><a href="../../../docs/extend/approach/index.html" class="nav-link">Approach</a><a href="../../../docs/extend/icons/index.html" class="nav-link">Icons</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.1"/></svg> About</div><a href="../../../docs/about/overview/index.html" class="nav-link">Overview</a><a href="../../../docs/about/team/index.html" class="nav-link">Team</a><a href="../../../docs/about/brand/index.html" class="nav-link">Brand</a><a href="../../../docs/about/license/index.html" class="nav-link">License</a><a href="../../../docs/about/translations/index.html" class="nav-link">Translations</a></div>
+<div class="sl-rail-group"><div class="sl-rail-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg> Migration</div><a href="../../../docs/migration/index.html" class="nav-link">Migration</a></div></nav>
+    <main id="main">
+      <div class="hstack gap-2 small fw-semibold text-body-secondary mb-3">
+        <a href="../../../docs/index.html">Docs</a> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        <a href="../../../docs/customize/index.html">Customize</a>
+      </div>
+      <h1>Color modes</h1>
+      <p class="lead">Slop follows the system theme until a data-bs-theme attribute sets a preferred scheme.</p>
+      <section class="sl-section">
+  <h2 id="mix-color-modes">Mix color modes</h2>
+  <p>Place the attribute on the root element to switch a page, or use it locally on sections and controls.</p>
+
+  <div class="sl-preview"><div class="sl-preview-body"><div class="vstack gap-3">
+  <article class="card p-4" data-bs-theme="light">
+    <h3 class="h5">Day shift</h3>
+    <p class="text-body-secondary">This card has its own color scheme.</p>
+    <span class="badge text-bg-success align-self-start">Online</span>
+  </article>
+  <article class="card p-4" data-bs-theme="dark">
+    <h3 class="h5">Night shift</h3>
+    <p class="text-body-secondary">This card has its own color scheme.</p>
+    <span class="badge text-bg-success align-self-start">Online</span>
+  </article>
+</div></div>
+  <div class="sl-preview-bar">HTML<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
+  <pre class="sl-code"><code><b>&lt;div</b> <em>class</em>=<i>"vstack gap-3"</i><b>&gt;</b>
+  <b>&lt;article</b> <em>class</em>=<i>"card p-4"</i> <em>data-bs-theme</em>=<i>"light"</i><b>&gt;</b>
+    <b>&lt;h3</b> <em>class</em>=<i>"h5"</i><b>&gt;</b>Day shift<b>&lt;/h3</b><b>&gt;</b>
+    <b>&lt;p</b> <em>class</em>=<i>"text-body-secondary"</i><b>&gt;</b>This card has its own color scheme.<b>&lt;/p</b><b>&gt;</b>
+    <b>&lt;span</b> <em>class</em>=<i>"badge text-bg-success align-self-start"</i><b>&gt;</b>Online<b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;/article</b><b>&gt;</b>
+  <b>&lt;article</b> <em>class</em>=<i>"card p-4"</i> <em>data-bs-theme</em>=<i>"dark"</i><b>&gt;</b>
+    <b>&lt;h3</b> <em>class</em>=<i>"h5"</i><b>&gt;</b>Night shift<b>&lt;/h3</b><b>&gt;</b>
+    <b>&lt;p</b> <em>class</em>=<i>"text-body-secondary"</i><b>&gt;</b>This card has its own color scheme.<b>&lt;/p</b><b>&gt;</b>
+    <b>&lt;span</b> <em>class</em>=<i>"badge text-bg-success align-self-start"</i><b>&gt;</b>Online<b>&lt;/span</b><b>&gt;</b>
+  <b>&lt;/article</b><b>&gt;</b>
+<b>&lt;/div</b><b>&gt;</b></code></pre>
+</div>
+</section>
+<section class="sl-section">
+  <h2 id="change-the-page">Change the page</h2>
+  <p>Remove the attribute to return to the OS setting. The theme button in this site saves its preference locally.</p>
+
+  <div class="sl-preview">
+  <div class="sl-preview-bar">JS<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
+  <pre class="sl-code"><code>const root = document.documentElement
+root.dataset.bsTheme = 'dark'
+root.removeAttribute('data-bs-theme')</code></pre>
+</div>
+</section>
+      <nav class="d-flex flex-wrap gap-3 mt-5" aria-label="Chapters"><a href="../../../docs/customize/color/index.html" class="sl-link-card ">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span><small class="d-block text-body-secondary">Previous</small>Color</span></a><a href="../../../docs/customize/components/index.html" class="sl-link-card ms-auto text-end">
+      <span><small class="d-block text-body-secondary">Next</small>Components</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></nav>
+    </main>
+    <nav class="sl-rail d-none d-xl-block border-start" aria-label="On this page" id="outline">
+      <div class="sl-rail-title">On this page</div>
+      <a class="nav-link" href="#mix-color-modes">Mix color modes</a><a class="nav-link" href="#change-the-page">Change the page</a>
+    </nav>
+  </div>
+<footer class="sl-frame border-top d-flex flex-wrap gap-3 align-items-center justify-content-between py-4 mt-5 small">
+  <a class="sl-brand" href="../../../index.html"><img src="../../../demo/logo.svg" alt="">slop.css</a>
+  <nav class="hstack flex-wrap gap-3" aria-label="Footer">
+    <a href="../../../docs/index.html">All docs</a>
+    <a href="../../../docs/getting-started/download/index.html">Download</a>
+    <a href="../../../docs/about/overview/index.html">About</a>
+    <a href="../../../versions/index.html">Versions</a>
+    <a href="https://github.com/hirusha-adi/slop.css">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

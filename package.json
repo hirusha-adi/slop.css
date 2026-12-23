@@ -4,8 +4,15 @@
   "private": true,
   "description": "A zero-dependency component library with an optional classless stylesheet.",
   "style": "slop.css",
-  "files": ["slop.css", "slop.js", "slop-dropin.css", "slop-icons.svg"],
+  "files": [
+    "slop.css",
+    "slop.js",
+    "slop-dropin.css",
+    "slop-icons.svg"
+  ],
   "scripts": {
-    "build:css": "node scripts/css.mjs"
+    "build:css": "node scripts/css.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/check-css.mjs"
   }
 }

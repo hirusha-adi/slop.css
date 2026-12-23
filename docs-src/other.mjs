@@ -64,11 +64,11 @@ ${modes}
 root.dataset.bsTheme = 'dark'
 root.removeAttribute('data-bs-theme')`})
 add('customize/components','Change the appearance of one instance without affecting its neighbors.',
-  sample('Button shape','Override a local custom property on a variant or an individual control.',`<button class="btn btn-primary" style="--bs-btn-radius: 50rem">Rounded</button>
-<button class="btn btn-primary" style="--bs-btn-radius: .3rem">Square</button>`),
+  sample('Button shape','Override a local custom property on a variant or an individual control.',`<button class="btn btn-primary" style="--bs-btn-border-radius: 50rem">Rounded</button>
+<button class="btn btn-primary" style="--bs-btn-border-radius: .3rem">Square</button>`),
   css('Create a reusable variant','Add a class after the core component styles, then combine it with <code>.btn.btn-primary</code>.',`.btn.candy {
   --bs-gradient: linear-gradient(115deg, #6a2bba, #c61b70);
-  --bs-btn-radius: 2rem;
+  --bs-btn-border-radius: 2rem;
 }`))
 add('customize/css-variables','Use global tokens to set a default look and local properties to tune component details.',
   {title:'Core variables',html:`<table class="table table-striped"><thead><tr><th>Variable</th><th>Controls</th></tr></thead><tbody>${Object.entries({'font':'Font stack','text':'Main text','muted':'Secondary text','bg':'Page canvas','surface':'Solid surfaces','glass':'Translucent surfaces','gradient':'Primary gradient','radius':'Large corners','radius-sm':'Small corners','border':'Divider color','shadow':'Card shadow','primary':'Accent color'}).map(([key,description])=>`<tr><td><code>--bs-${key}</code></td><td>${description}</td></tr>`).join('')}</tbody></table>`},

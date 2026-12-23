@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing example · slop.css</title>
+  <meta name="description" content="A plan comparison with a featured tier and expandable billing answers.">
+  <link rel="icon" href="../../demo/logo.svg">
+  <script>try{const t=localStorage.getItem('slop-theme');if(t)document.documentElement.dataset.bsTheme=t}catch{}</script>
+  <link rel="stylesheet" href="../../slop.css">
+  <style>@font-face{font-family:Jakarta;src:url("../../demo/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}:root{--bs-font:Jakarta,system-ui,sans-serif}</style>
+  <script src="../../slop.js" defer></script>
+  <script src="../../demo/search.js" defer></script>
+  <script src="../../demo/docs.js" defer></script>
+</head>
+<body class="">
+<a class="visually-hidden-focusable btn btn-primary position-absolute z-3" href="#main">Skip to content</a>
+<header class="sl-topbar">
+  <div class="sl-wide">
+    <a class="sl-brand" href="../../index.html"><img src="../../demo/logo.svg" alt="">slop.css</a>
+    <nav aria-label="Main" class="nav d-none d-lg-flex ms-3"><a class="nav-link" href="../../docs/getting-started/introduction/index.html">Docs</a><a class="nav-link" href="../../docs/components/index.html">Components</a><a class="nav-link" href="../../examples/index.html" aria-current="page">Examples</a><a class="nav-link" href="../../icons/index.html">Icons</a><a class="nav-link" href="../../blog/index.html">Blog</a></nav>
+    <div class="d-flex align-items-center gap-1 gap-lg-2 ms-auto">
+      <button class="sl-search-btn" aria-label="Search docs" data-bs-toggle="modal" data-bs-target="#search-dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5.5 5.5"/></svg><span class="d-none d-lg-inline">Search docs</span><kbd class="d-none d-xl-inline">Ctrl K</kbd></button>
+      <a class="sl-icon-btn" href="https://github.com/hirusha-adi/slop.css" aria-label="GitHub repository"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.93-1.38-3.93-1.38-.54-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.78 2.74 1.27 3.4.98.1-.75.4-1.27.74-1.56-2.58-.29-5.3-1.3-5.3-5.75 0-1.27.46-2.32 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.87 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.47-2.72 5.45-5.32 5.74.42.36.8 1.07.8 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+      <button class="sl-icon-btn" id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button class="sl-icon-btn d-lg-none" aria-label="Menu" data-bs-toggle="offcanvas" data-bs-target="#mobile-nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog class="offcanvas offcanvas-start" id="mobile-nav" aria-labelledby="menu-title">
+  <div class="offcanvas-header"><h2 id="menu-title">Menu</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+  <div class="offcanvas-body">
+    <nav class="nav mb-4" aria-label="Site navigation"><a class="nav-link" href="../../docs/getting-started/introduction/index.html">Docs</a><a class="nav-link" href="../../docs/components/index.html">Components</a><a class="nav-link" href="../../examples/index.html" aria-current="page">Examples</a><a class="nav-link" href="../../icons/index.html">Icons</a><a class="nav-link" href="../../blog/index.html">Blog</a></nav>
+    <div data-menu-rail></div>
+  </div>
+</dialog>
+<dialog id="search-dialog" class="modal modal-dialog-scrollable" aria-labelledby="search-title">
+  <div class="modal-header"><h2 id="search-title">Search slop.css</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close search"></button></div>
+  <div class="modal-body">
+    <input class="form-control" type="search" id="query" placeholder="Find components, utilities, and examples…" aria-label="Search the documentation" autocomplete="off" autofocus>
+    <nav class="vstack gap-1 pt-3" id="results" aria-label="Search results"></nav>
+  </div>
+</dialog>
+
+  <main class="sl-frame py-5" id="main">
+    <a class="icon-link mb-3" href="../../examples/index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All examples</a>
+    <div class="hstack justify-content-between flex-wrap gap-3">
+      <h1 class="mb-0">Pricing</h1>
+      <a href="#source" class="btn btn-outline-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg> View HTML</a>
+    </div>
+    <p class="lead mt-3">A plan comparison with a featured tier and expandable billing answers.</p>
+    <div class="py-5"><header class="text-center mb-4">
+  <h2 class="display-4">Pick your <span class="sl-gradient-text">glow level.</span></h2>
+  <p class="lead">Monthly Orbit plans, priced in imaginary dollars.</p>
+</header>
+<div class="row g-3 row-cols-1 row-cols-lg-3">
+  <div class="col">
+    <article class="card card-body p-4 h-100">
+      <h3 class="h4">Starter </h3>
+      <p><strong class="display-5">$0</strong> / month</p>
+      <ul class="list-unstyled mb-4">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> 20 prompts</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> One private album</li>
+      </ul>
+      <div class="mt-auto"><a class="btn btn-outline-primary" href="../../examples/sign-in/index.html">Sign in</a></div>
+    </article>
+  </div>
+  <div class="col">
+    <article class="card card-body p-4 h-100 border-primary border-2 shadow-lg">
+      <h3 class="h4">Creator <span class="badge badge-primary">Popular</span></h3>
+      <p><strong class="display-5">$12</strong> / month</p>
+      <ul class="list-unstyled mb-4">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> 2,000 prompts</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Unlimited albums</li>
+      </ul>
+      <div class="mt-auto"><a class="btn btn-primary" href="../../examples/checkout/index.html">Review checkout</a></div>
+    </article>
+  </div>
+  <div class="col">
+    <article class="card card-body p-4 h-100">
+      <h3 class="h4">Studio </h3>
+      <p><strong class="display-5">$49</strong> / month</p>
+      <ul class="list-unstyled mb-4">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> 10 shared workspaces</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg> Team analytics</li>
+      </ul>
+      <div class="mt-auto"><a class="btn btn-outline-primary" href="../../examples/dashboard/index.html">Preview analytics</a></div>
+    </article>
+  </div>
+</div>
+<details class="sl-glass mt-4 p-3">
+  <summary class="fw-bold">Will I be charged?</summary>
+  <p class="mt-2 mb-0">No. The example checkout runs entirely in this page.</p>
+</details></div>
+    <h2 class="sl-anchor h3" id="source">Example source</h2>
+    <div class="sl-preview">
+  <div class="sl-preview-bar">HTML<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
+  <pre class="sl-code"><code><b>&lt;header</b> <em>class</em>=<i>"text-center mb-4"</i><b>&gt;</b>
+  <b>&lt;h2</b> <em>class</em>=<i>"display-4"</i><b>&gt;</b>Pick your <b>&lt;span</b> <em>class</em>=<i>"sl-gradient-text"</i><b>&gt;</b>glow level.<b>&lt;/span</b><b>&gt;</b><b>&lt;/h2</b><b>&gt;</b>
+  <b>&lt;p</b> <em>class</em>=<i>"lead"</i><b>&gt;</b>Monthly Orbit plans, priced in imaginary dollars.<b>&lt;/p</b><b>&gt;</b>
+<b>&lt;/header</b><b>&gt;</b>
+<b>&lt;div</b> <em>class</em>=<i>"row g-3 row-cols-1 row-cols-lg-3"</i><b>&gt;</b>
+  <b>&lt;div</b> <em>class</em>=<i>"col"</i><b>&gt;</b>
+    <b>&lt;article</b> <em>class</em>=<i>"card card-body p-4 h-100"</i><b>&gt;</b>
+      <b>&lt;h3</b> <em>class</em>=<i>"h4"</i><b>&gt;</b>Starter <b>&lt;/h3</b><b>&gt;</b>
+      <b>&lt;p</b><b>&gt;</b><b>&lt;strong</b> <em>class</em>=<i>"display-5"</i><b>&gt;</b>$0<b>&lt;/strong</b><b>&gt;</b> / month<b>&lt;/p</b><b>&gt;</b>
+      <b>&lt;ul</b> <em>class</em>=<i>"list-unstyled mb-4"</i><b>&gt;</b>
+        <b>&lt;li</b><b>&gt;</b><b>&lt;svg</b> <em>width</em>=<i>"16"</i> <em>height</em>=<i>"16"</i> <em>viewBox</em>=<i>"0 0 24 24"</i> <em>fill</em>=<i>"none"</i> <em>stroke</em>=<i>"currentColor"</i> <em>stroke-width</em>=<i>"1.9"</i> <em>stroke-linecap</em>=<i>"round"</i> <em>stroke-linejoin</em>=<i>"round"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;path</b> <em>d</em>=<i>"m4 12 5 5L20 6"</i>/<b>&gt;</b><b>&lt;/svg</b><b>&gt;</b> 20 prompts<b>&lt;/li</b><b>&gt;</b>
+        <b>&lt;li</b><b>&gt;</b><b>&lt;svg</b> <em>width</em>=<i>"16"</i> <em>height</em>=<i>"16"</i> <em>viewBox</em>=<i>"0 0 24 24"</i> <em>fill</em>=<i>"none"</i> <em>stroke</em>=<i>"currentColor"</i> <em>stroke-width</em>=<i>"1.9"</i> <em>stroke-linecap</em>=<i>"round"</i> <em>stroke-linejoin</em>=<i>"round"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;path</b> <em>d</em>=<i>"m4 12 5 5L20 6"</i>/<b>&gt;</b><b>&lt;/svg</b><b>&gt;</b> One private album<b>&lt;/li</b><b>&gt;</b>
+      <b>&lt;/ul</b><b>&gt;</b>
+      <b>&lt;div</b> <em>class</em>=<i>"mt-auto"</i><b>&gt;</b><b>&lt;a</b> <em>class</em>=<i>"btn btn-outline-primary"</i> <em>href</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/examples/sign-in/index.html"</i><b>&gt;</b>Sign in<b>&lt;/a</b><b>&gt;</b><b>&lt;/div</b><b>&gt;</b>
+    <b>&lt;/article</b><b>&gt;</b>
+  <b>&lt;/div</b><b>&gt;</b>
+  <b>&lt;div</b> <em>class</em>=<i>"col"</i><b>&gt;</b>
+    <b>&lt;article</b> <em>class</em>=<i>"card card-body p-4 h-100 border-primary border-2 shadow-lg"</i><b>&gt;</b>
+      <b>&lt;h3</b> <em>class</em>=<i>"h4"</i><b>&gt;</b>Creator <b>&lt;span</b> <em>class</em>=<i>"badge badge-primary"</i><b>&gt;</b>Popular<b>&lt;/span</b><b>&gt;</b><b>&lt;/h3</b><b>&gt;</b>
+      <b>&lt;p</b><b>&gt;</b><b>&lt;strong</b> <em>class</em>=<i>"display-5"</i><b>&gt;</b>$12<b>&lt;/strong</b><b>&gt;</b> / month<b>&lt;/p</b><b>&gt;</b>
+      <b>&lt;ul</b> <em>class</em>=<i>"list-unstyled mb-4"</i><b>&gt;</b>
+        <b>&lt;li</b><b>&gt;</b><b>&lt;svg</b> <em>width</em>=<i>"16"</i> <em>height</em>=<i>"16"</i> <em>viewBox</em>=<i>"0 0 24 24"</i> <em>fill</em>=<i>"none"</i> <em>stroke</em>=<i>"currentColor"</i> <em>stroke-width</em>=<i>"1.9"</i> <em>stroke-linecap</em>=<i>"round"</i> <em>stroke-linejoin</em>=<i>"round"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;path</b> <em>d</em>=<i>"m4 12 5 5L20 6"</i>/<b>&gt;</b><b>&lt;/svg</b><b>&gt;</b> 2,000 prompts<b>&lt;/li</b><b>&gt;</b>
+        <b>&lt;li</b><b>&gt;</b><b>&lt;svg</b> <em>width</em>=<i>"16"</i> <em>height</em>=<i>"16"</i> <em>viewBox</em>=<i>"0 0 24 24"</i> <em>fill</em>=<i>"none"</i> <em>stroke</em>=<i>"currentColor"</i> <em>stroke-width</em>=<i>"1.9"</i> <em>stroke-linecap</em>=<i>"round"</i> <em>stroke-linejoin</em>=<i>"round"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;path</b> <em>d</em>=<i>"m4 12 5 5L20 6"</i>/<b>&gt;</b><b>&lt;/svg</b><b>&gt;</b> Unlimited albums<b>&lt;/li</b><b>&gt;</b>
+      <b>&lt;/ul</b><b>&gt;</b>
+      <b>&lt;div</b> <em>class</em>=<i>"mt-auto"</i><b>&gt;</b><b>&lt;a</b> <em>class</em>=<i>"btn btn-primary"</i> <em>href</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/examples/checkout/index.html"</i><b>&gt;</b>Review checkout<b>&lt;/a</b><b>&gt;</b><b>&lt;/div</b><b>&gt;</b>
+    <b>&lt;/article</b><b>&gt;</b>
+  <b>&lt;/div</b><b>&gt;</b>
+  <b>&lt;div</b> <em>class</em>=<i>"col"</i><b>&gt;</b>
+    <b>&lt;article</b> <em>class</em>=<i>"card card-body p-4 h-100"</i><b>&gt;</b>
+      <b>&lt;h3</b> <em>class</em>=<i>"h4"</i><b>&gt;</b>Studio <b>&lt;/h3</b><b>&gt;</b>
+      <b>&lt;p</b><b>&gt;</b><b>&lt;strong</b> <em>class</em>=<i>"display-5"</i><b>&gt;</b>$49<b>&lt;/strong</b><b>&gt;</b> / month<b>&lt;/p</b><b>&gt;</b>
+      <b>&lt;ul</b> <em>class</em>=<i>"list-unstyled mb-4"</i><b>&gt;</b>
+        <b>&lt;li</b><b>&gt;</b><b>&lt;svg</b> <em>width</em>=<i>"16"</i> <em>height</em>=<i>"16"</i> <em>viewBox</em>=<i>"0 0 24 24"</i> <em>fill</em>=<i>"none"</i> <em>stroke</em>=<i>"currentColor"</i> <em>stroke-width</em>=<i>"1.9"</i> <em>stroke-linecap</em>=<i>"round"</i> <em>stroke-linejoin</em>=<i>"round"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;path</b> <em>d</em>=<i>"m4 12 5 5L20 6"</i>/<b>&gt;</b><b>&lt;/svg</b><b>&gt;</b> 10 shared workspaces<b>&lt;/li</b><b>&gt;</b>
+        <b>&lt;li</b><b>&gt;</b><b>&lt;svg</b> <em>width</em>=<i>"16"</i> <em>height</em>=<i>"16"</i> <em>viewBox</em>=<i>"0 0 24 24"</i> <em>fill</em>=<i>"none"</i> <em>stroke</em>=<i>"currentColor"</i> <em>stroke-width</em>=<i>"1.9"</i> <em>stroke-linecap</em>=<i>"round"</i> <em>stroke-linejoin</em>=<i>"round"</i> <em>aria-hidden</em>=<i>"true"</i><b>&gt;</b><b>&lt;path</b> <em>d</em>=<i>"m4 12 5 5L20 6"</i>/<b>&gt;</b><b>&lt;/svg</b><b>&gt;</b> Team analytics<b>&lt;/li</b><b>&gt;</b>
+      <b>&lt;/ul</b><b>&gt;</b>
+      <b>&lt;div</b> <em>class</em>=<i>"mt-auto"</i><b>&gt;</b><b>&lt;a</b> <em>class</em>=<i>"btn btn-outline-primary"</i> <em>href</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/examples/dashboard/index.html"</i><b>&gt;</b>Preview analytics<b>&lt;/a</b><b>&gt;</b><b>&lt;/div</b><b>&gt;</b>
+    <b>&lt;/article</b><b>&gt;</b>
+  <b>&lt;/div</b><b>&gt;</b>
+<b>&lt;/div</b><b>&gt;</b>
+<b>&lt;details</b> <em>class</em>=<i>"sl-glass mt-4 p-3"</i><b>&gt;</b>
+  <b>&lt;summary</b> <em>class</em>=<i>"fw-bold"</i><b>&gt;</b>Will I be charged?<b>&lt;/summary</b><b>&gt;</b>
+  <b>&lt;p</b> <em>class</em>=<i>"mt-2 mb-0"</i><b>&gt;</b>No. The example checkout runs entirely in this page.<b>&lt;/p</b><b>&gt;</b>
+<b>&lt;/details</b><b>&gt;</b></code></pre>
+</div>
+  </main>
+<footer class="sl-frame border-top d-flex flex-wrap gap-3 align-items-center justify-content-between py-4 mt-5 small">
+  <a class="sl-brand" href="../../index.html"><img src="../../demo/logo.svg" alt="">slop.css</a>
+  <nav class="hstack flex-wrap gap-3" aria-label="Footer">
+    <a href="../../docs/index.html">All docs</a>
+    <a href="../../docs/getting-started/download/index.html">Download</a>
+    <a href="../../docs/about/overview/index.html">About</a>
+    <a href="../../versions/index.html">Versions</a>
+    <a href="https://github.com/hirusha-adi/slop.css">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

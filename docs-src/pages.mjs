@@ -18,7 +18,7 @@ function tray(path, name, glyph, shade, body) {
   </div></article></div>`
 }
 export function home() {
-  const description = 'A delightfully overdesigned UI library with 24 components, responsive utilities, and zero dependencies.'
+  const description = 'A delightfully overdesigned UI library with 24 components, responsive utilities, and zero dependencies.'
   return layout({title:'Instant AI slop',description, home:true,theme:'sl-aurora',body:`
   <main id="main" class="sl-frame">
     <section class="sl-hero">

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carousel example · slop.css</title>
+  <meta name="description" content="A three-slide studio tour controlled by arrows, indicators, keyboard or swipe.">
+  <link rel="icon" href="../../demo/logo.svg">
+  <script>try{const t=localStorage.getItem('slop-theme');if(t)document.documentElement.dataset.bsTheme=t}catch{}</script>
+  <link rel="stylesheet" href="../../slop.css">
+  <style>@font-face{font-family:Jakarta;src:url("../../demo/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}:root{--bs-font:Jakarta,system-ui,sans-serif}</style>
+  <script src="../../slop.js" defer></script>
+  <script src="../../demo/search.js" defer></script>
+  <script src="../../demo/docs.js" defer></script>
+</head>
+<body class="">
+<a class="visually-hidden-focusable btn btn-primary position-absolute z-3" href="#main">Skip to content</a>
+<header class="sl-topbar">
+  <div class="sl-wide">
+    <a class="sl-brand" href="../../index.html"><img src="../../demo/logo.svg" alt="">slop.css</a>
+    <nav aria-label="Main" class="nav d-none d-lg-flex ms-3"><a class="nav-link" href="../../docs/getting-started/introduction/index.html">Docs</a><a class="nav-link" href="../../docs/components/index.html">Components</a><a class="nav-link" href="../../examples/index.html" aria-current="page">Examples</a><a class="nav-link" href="../../icons/index.html">Icons</a><a class="nav-link" href="../../blog/index.html">Blog</a></nav>
+    <div class="d-flex align-items-center gap-1 gap-lg-2 ms-auto">
+      <button class="sl-search-btn" aria-label="Search docs" data-bs-toggle="modal" data-bs-target="#search-dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5.5 5.5"/></svg><span class="d-none d-lg-inline">Search docs</span><kbd class="d-none d-xl-inline">Ctrl K</kbd></button>
+      <a class="sl-icon-btn" href="https://github.com/hirusha-adi/slop.css" aria-label="GitHub repository"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.93-1.38-3.93-1.38-.54-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.78 2.74 1.27 3.4.98.1-.75.4-1.27.74-1.56-2.58-.29-5.3-1.3-5.3-5.75 0-1.27.46-2.32 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.87 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.47-2.72 5.45-5.32 5.74.42.36.8 1.07.8 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+      <button class="sl-icon-btn" id="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+      <button class="sl-icon-btn d-lg-none" aria-label="Menu" data-bs-toggle="offcanvas" data-bs-target="#mobile-nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<dialog class="offcanvas offcanvas-start" id="mobile-nav" aria-labelledby="menu-title">
+  <div class="offcanvas-header"><h2 id="menu-title">Menu</h2><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+  <div class="offcanvas-body">
+    <nav class="nav mb-4" aria-label="Site navigation"><a class="nav-link" href="../../docs/getting-started/introduction/index.html">Docs</a><a class="nav-link" href="../../docs/components/index.html">Components</a><a class="nav-link" href="../../examples/index.html" aria-current="page">Examples</a><a class="nav-link" href="../../icons/index.html">Icons</a><a class="nav-link" href="../../blog/index.html">Blog</a></nav>
+    <div data-menu-rail></div>
+  </div>
+</dialog>
+<dialog id="search-dialog" class="modal modal-dialog-scrollable" aria-labelledby="search-title">
+  <div class="modal-header"><h2 id="search-title">Search slop.css</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close search"></button></div>
+  <div class="modal-body">
+    <input class="form-control" type="search" id="query" placeholder="Find components, utilities, and examples…" aria-label="Search the documentation" autocomplete="off" autofocus>
+    <nav class="vstack gap-1 pt-3" id="results" aria-label="Search results"></nav>
+  </div>
+</dialog>
+
+  <main class="sl-frame py-5" id="main">
+    <a class="icon-link mb-3" href="../../examples/index.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All examples</a>
+    <div class="hstack justify-content-between flex-wrap gap-3">
+      <h1 class="mb-0">Carousel</h1>
+      <a href="#source" class="btn btn-outline-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg> View HTML</a>
+    </div>
+    <p class="lead mt-3">A three-slide studio tour controlled by arrows, indicators, keyboard or swipe.</p>
+    <div class="py-5"><section id="tour" class="carousel carousel-fade" aria-label="Studio tour" lang="en">
+  <div class="carousel-inner">
+    <article class="carousel-item active">
+      <div class="sl-scene bg-primary-subtle px-5 py-5" style="min-height: 23rem">
+        <div>
+          <img src="../../demo/robot.webp" class="img-fluid " width="132" alt="">
+          <h2 class="display-6 mt-3">Instant ideas</h2>
+          <a class="fw-bold" href="../../examples/dashboard/index.html">Explore</a>
+        </div>
+      </div>
+    </article>
+    <article class="carousel-item">
+      <div class="sl-scene bg-info-subtle px-5 py-5" style="min-height: 23rem">
+        <div>
+          <img src="../../demo/sparkle.webp" class="img-fluid " width="132" alt="">
+          <h2 class="display-6 mt-3">Limitless sparkle</h2>
+          <a class="fw-bold" href="../../examples/album/index.html">Explore</a>
+        </div>
+      </div>
+    </article>
+    <article class="carousel-item">
+      <div class="sl-scene bg-danger-subtle px-5 py-5" style="min-height: 23rem">
+        <div>
+          <img src="../../demo/robot.webp" class="img-fluid " width="132" alt="">
+          <h2 class="display-6 mt-3">Meet your copilot</h2>
+          <a class="fw-bold" href="../../examples/dashboard/index.html">Explore</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <button class="carousel-control-prev" data-bs-target="#tour" data-bs-slide="prev" aria-label="Previous"></button>
+  <button class="carousel-control-next" data-bs-target="#tour" data-bs-slide="next" aria-label="Next"></button>
+  <div class="carousel-indicators">
+    <button class="active" data-bs-target="#tour" data-bs-slide-to="0" aria-label="Instant ideas"></button>
+    <button class="" data-bs-target="#tour" data-bs-slide-to="1" aria-label="Limitless sparkle"></button>
+    <button class="" data-bs-target="#tour" data-bs-slide-to="2" aria-label="Meet your copilot"></button>
+  </div>
+</section></div>
+    <h2 class="sl-anchor h3" id="source">Example source</h2>
+    <div class="sl-preview">
+  <div class="sl-preview-bar">HTML<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
+  <pre class="sl-code"><code><b>&lt;section</b> <em>id</em>=<i>"tour"</i> <em>class</em>=<i>"carousel carousel-fade"</i> <em>aria-label</em>=<i>"Studio tour"</i> <em>lang</em>=<i>"en"</i><b>&gt;</b>
+  <b>&lt;div</b> <em>class</em>=<i>"carousel-inner"</i><b>&gt;</b>
+    <b>&lt;article</b> <em>class</em>=<i>"carousel-item active"</i><b>&gt;</b>
+      <b>&lt;div</b> <em>class</em>=<i>"sl-scene bg-primary-subtle px-5 py-5"</i> <em>style</em>=<i>"min-height: 23rem"</i><b>&gt;</b>
+        <b>&lt;div</b><b>&gt;</b>
+          <b>&lt;img</b> <em>src</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/demo/robot.webp"</i> <em>class</em>=<i>"img-fluid "</i> <em>width</em>=<i>"132"</i> <em>alt</em>=<i>""</i><b>&gt;</b>
+          <b>&lt;h2</b> <em>class</em>=<i>"display-6 mt-3"</i><b>&gt;</b>Instant ideas<b>&lt;/h2</b><b>&gt;</b>
+          <b>&lt;a</b> <em>class</em>=<i>"fw-bold"</i> <em>href</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/examples/dashboard/index.html"</i><b>&gt;</b>Explore<b>&lt;/a</b><b>&gt;</b>
+        <b>&lt;/div</b><b>&gt;</b>
+      <b>&lt;/div</b><b>&gt;</b>
+    <b>&lt;/article</b><b>&gt;</b>
+    <b>&lt;article</b> <em>class</em>=<i>"carousel-item"</i><b>&gt;</b>
+      <b>&lt;div</b> <em>class</em>=<i>"sl-scene bg-info-subtle px-5 py-5"</i> <em>style</em>=<i>"min-height: 23rem"</i><b>&gt;</b>
+        <b>&lt;div</b><b>&gt;</b>
+          <b>&lt;img</b> <em>src</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/demo/sparkle.webp"</i> <em>class</em>=<i>"img-fluid "</i> <em>width</em>=<i>"132"</i> <em>alt</em>=<i>""</i><b>&gt;</b>
+          <b>&lt;h2</b> <em>class</em>=<i>"display-6 mt-3"</i><b>&gt;</b>Limitless sparkle<b>&lt;/h2</b><b>&gt;</b>
+          <b>&lt;a</b> <em>class</em>=<i>"fw-bold"</i> <em>href</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/examples/album/index.html"</i><b>&gt;</b>Explore<b>&lt;/a</b><b>&gt;</b>
+        <b>&lt;/div</b><b>&gt;</b>
+      <b>&lt;/div</b><b>&gt;</b>
+    <b>&lt;/article</b><b>&gt;</b>
+    <b>&lt;article</b> <em>class</em>=<i>"carousel-item"</i><b>&gt;</b>
+      <b>&lt;div</b> <em>class</em>=<i>"sl-scene bg-danger-subtle px-5 py-5"</i> <em>style</em>=<i>"min-height: 23rem"</i><b>&gt;</b>
+        <b>&lt;div</b><b>&gt;</b>
+          <b>&lt;img</b> <em>src</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/demo/robot.webp"</i> <em>class</em>=<i>"img-fluid "</i> <em>width</em>=<i>"132"</i> <em>alt</em>=<i>""</i><b>&gt;</b>
+          <b>&lt;h2</b> <em>class</em>=<i>"display-6 mt-3"</i><b>&gt;</b>Meet your copilot<b>&lt;/h2</b><b>&gt;</b>
+          <b>&lt;a</b> <em>class</em>=<i>"fw-bold"</i> <em>href</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/examples/dashboard/index.html"</i><b>&gt;</b>Explore<b>&lt;/a</b><b>&gt;</b>
+        <b>&lt;/div</b><b>&gt;</b>
+      <b>&lt;/div</b><b>&gt;</b>
+    <b>&lt;/article</b><b>&gt;</b>
+  <b>&lt;/div</b><b>&gt;</b>
+  <b>&lt;button</b> <em>class</em>=<i>"carousel-control-prev"</i> <em>data-bs-target</em>=<i>"#tour"</i> <em>data-bs-slide</em>=<i>"prev"</i> <em>aria-label</em>=<i>"Previous"</i><b>&gt;</b><b>&lt;/button</b><b>&gt;</b>
+  <b>&lt;button</b> <em>class</em>=<i>"carousel-control-next"</i> <em>data-bs-target</em>=<i>"#tour"</i> <em>data-bs-slide</em>=<i>"next"</i> <em>aria-label</em>=<i>"Next"</i><b>&gt;</b><b>&lt;/button</b><b>&gt;</b>
+  <b>&lt;div</b> <em>class</em>=<i>"carousel-indicators"</i><b>&gt;</b>
+    <b>&lt;button</b> <em>class</em>=<i>"active"</i> <em>data-bs-target</em>=<i>"#tour"</i> <em>data-bs-slide-to</em>=<i>"0"</i> <em>aria-label</em>=<i>"Instant ideas"</i><b>&gt;</b><b>&lt;/button</b><b>&gt;</b>
+    <b>&lt;button</b> <em>class</em>=<i>""</i> <em>data-bs-target</em>=<i>"#tour"</i> <em>data-bs-slide-to</em>=<i>"1"</i> <em>aria-label</em>=<i>"Limitless sparkle"</i><b>&gt;</b><b>&lt;/button</b><b>&gt;</b>
+    <b>&lt;button</b> <em>class</em>=<i>""</i> <em>data-bs-target</em>=<i>"#tour"</i> <em>data-bs-slide-to</em>=<i>"2"</i> <em>aria-label</em>=<i>"Meet your copilot"</i><b>&gt;</b><b>&lt;/button</b><b>&gt;</b>
+  <b>&lt;/div</b><b>&gt;</b>
+<b>&lt;/section</b><b>&gt;</b></code></pre>
+</div>
+  </main>
+<footer class="sl-frame border-top d-flex flex-wrap gap-3 align-items-center justify-content-between py-4 mt-5 small">
+  <a class="sl-brand" href="../../index.html"><img src="../../demo/logo.svg" alt="">slop.css</a>
+  <nav class="hstack flex-wrap gap-3" aria-label="Footer">
+    <a href="../../docs/index.html">All docs</a>
+    <a href="../../docs/getting-started/download/index.html">Download</a>
+    <a href="../../docs/about/overview/index.html">About</a>
+    <a href="../../versions/index.html">Versions</a>
+    <a href="https://github.com/hirusha-adi/slop.css">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
