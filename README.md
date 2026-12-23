@@ -80,3 +80,7 @@ npm run test:browser
 ```
 
 To repeat the same component checks with Bootstrap’s runtime, set `BOOTSTRAP_JS` to a local copy of the official 5.3.9 `bootstrap.bundle.min.js` before running the suite. The tests load each runtime on a fresh page. Neither the documentation nor the distributed files import Bootstrap.
+
+## License
+
+Copyright © 2026 Hirusha Adikari. The slop.css library and documentation are available under the [MIT License](LICENSE). See the [license page](https://hirusha-adi.github.io/slop.css/docs/about/license/) for the full terms and the separate font license.
