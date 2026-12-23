@@ -126,4 +126,198 @@ ${tiers(tier => `.sl-sticky${tier}-top{position:sticky;top:0;z-index:1020}
 .sl-icon-link-hover:dir(rtl):is(:hover,:focus-visible)>:is(svg,img,.sl-icon){transform:translateX(-.2em) rotate(8deg)}
 `;
 
-export default [layout, tiers(grid), helpers].join('\n');
+// Convert a property/value map to a family of prefixed classes. An empty
+// suffix selects the base class. Extensions can import utility() at build time.
+function family({name, property, values, states = [], important = true}, tier = '') {
+  const entries = Array.isArray(values) ? values.map(v => [v, v]) : Object.entries(values);
+  const props = [property].flat();
+  const rules = [];
+  for (const [suffix, value] of entries) {
+    const selector = `.sl-${name}${tier}${suffix === '' ? '' : '-' + suffix}`;
+    const body = props.map(p => `${p}:${value}${important ? '!important' : ''}`).join(';');
+    const guard = property === 'display' ? ':where(:not([hidden]))' : '';
+    rules.push(`${selector}${guard}{${body}}`);
+    for (const state of states) {
+      rules.push(`${selector}-${state}${guard}:${state}{${body}}`);
+    }
+  }
+  return rules.join('\n');
+}
+
+export function utility(config) {
+  const rules = config.responsive ? tiers(tier => family(config, tier)) : family(config);
+  return config.print ? `${rules}\n@media print{\n${family(config, '-print')}\n}` : rules;
+}
+
+const display = ['inline', 'inline-block', 'block', 'grid', 'inline-grid', 'table',
+  'table-row', 'table-cell', 'flex', 'inline-flex', 'contents', 'none'];
+const alignment = {start:'flex-start', end:'flex-end', center:'center'};
+const spread = {between:'space-between', around:'space-around', evenly:'space-evenly'};
+const item = {...alignment, baseline:'baseline', stretch:'stretch'};
+const sides = { '':'', x:'-inline', y:'-block', t:'-top', e:'-inline-end', b:'-bottom', s:'-inline-start' };
+const gaps = {...spacing};
+
+function responsive(tier) {
+  const rule = (name, property, values) => family({name, property, values}, tier);
+  const rules = [
+    rule('d', 'display', display),
+    rule('float', 'float', {start:'inline-start', end:'inline-end', none:'none'}),
+    rule('object-fit', 'object-fit', {contain:'contain', cover:'cover', fill:'fill', scale:'scale-down', none:'none'}),
+    rule('text', 'text-align', ['start', 'end', 'center']),
+    rule('flex', 'flex', {fill:'1 1 auto'}),
+    rule('flex', 'flex-direction', ['row', 'column', 'row-reverse', 'column-reverse']),
+    rule('flex', 'flex-wrap', ['wrap', 'nowrap', 'wrap-reverse']),
+    rule('flex', 'flex-grow', {'grow-0':0, 'grow-1':1}),
+    rule('flex', 'flex-shrink', {'shrink-0':0, 'shrink-1':1}),
+    rule('justify-content', 'justify-content', {...alignment, ...spread}),
+    rule('align-items', 'align-items', item),
+    rule('align-self', 'align-self', {...item, auto:'auto'}),
+    rule('align-content', 'align-content', {...alignment, ...spread, stretch:'stretch'}),
+    rule('order', 'order', {first:-1, 0:0, 1:1, 2:2, 3:3, 4:4, 5:5, last:6}),
+    rule('gap', 'gap', gaps),
+    rule('row-gap', 'row-gap', gaps),
+    rule('column-gap', 'column-gap', gaps),
+  ];
+  for (const [short, side] of Object.entries(sides)) {
+    rules.push(
+      rule('m' + short, 'margin' + side, {...gaps, auto:'auto'}),
+      rule('p' + short, 'padding' + side, gaps)
+    );
+  }
+  return rules.join('\n');
+}
+
+const rule = (name, property, values, states) => utility({name, property, values, states});
+const positions = {0:'0', 50:'50%', 100:'100%'};
+const sizes = {25:'25%', 50:'50%', 75:'75%', 100:'100%', auto:'auto'};
+const opacity = {0:'0%', 10:'10%', 25:'25%', 50:'50%', 75:'75%', 100:'100%'};
+
+const appearance = [
+  rule('position', 'position', ['static', 'relative', 'absolute', 'fixed', 'sticky']),
+  rule('top', 'top', positions),
+  rule('bottom', 'bottom', positions),
+  rule('start', 'inset-inline-start', positions),
+  rule('end', 'inset-inline-end', positions),
+  rule('translate-middle', 'translate', {'':'-50% -50%', x:'-50% 0', y:'0 -50%'}),
+  '.sl-translate-middle:dir(rtl){translate:50% -50%!important}',
+  '.sl-translate-middle-x:dir(rtl){translate:50% 0!important}',
+  rule('z', 'z-index', {n1:-1, 0:0, 1:1, 2:2, 3:3}),
+  rule('opacity', 'opacity', opacity),
+  rule('visible', 'visibility', {'':'visible'}),
+  rule('invisible', 'visibility', {'':'hidden'}),
+  rule('pe', 'pointer-events', ['none', 'auto']),
+  rule('user-select', ['-webkit-user-select', 'user-select'], ['all', 'auto', 'none', 'text']),
+  rule('shadow', 'box-shadow', {
+    '':'var(--sl-shadow)', sm:'0 3px 10px #6627981f',
+    lg:'0 20px 60px -15px #772fee55,0 6px 18px #ab46d626', none:'none'
+  }),
+  rule('align', 'vertical-align', ['baseline', 'top', 'middle', 'bottom', 'text-bottom', 'text-top']),
+  rule('font', 'font-family', {monospace:'var(--sl-mono)'}),
+  rule('fs', 'font-size', {
+    1:'clamp(1.85rem,1.3rem + 2vw,2.6rem)', 2:'clamp(1.6rem,1.25rem + 1.5vw,2.15rem)',
+    3:'clamp(1.45rem,1.25rem + .85vw,1.8rem)', 4:'clamp(1.25rem,1.1rem + .75vw,1.5rem)',
+    5:'1.25rem', 6:'1rem'
+  }),
+  rule('fw', 'font-weight', {lighter:'lighter', light:300, normal:400, medium:500, semibold:600, bold:700, bolder:'bolder'}),
+  rule('fst', 'font-style', ['italic', 'normal']),
+  rule('lh', 'line-height', {1:1, sm:1.25, base:1.6, lg:2}),
+  rule('text', 'text-transform', ['lowercase', 'uppercase', 'capitalize']),
+  rule('text-decoration', 'text-decoration', ['none', 'underline', 'line-through']),
+  rule('text', 'white-space', {wrap:'normal', nowrap:'nowrap'}),
+  rule('text', 'overflow-wrap', {break:'anywhere'}),
+];
+for (const [dim, property] of [['w','width'], ['h','height']]) {
+  appearance.push(
+    rule(dim, property, sizes),
+    rule('m' + dim, 'max-' + property, {100:'100%'}),
+    rule('v' + dim, property, {100:`100v${dim}`}),
+    rule('min-v' + dim, 'min-' + property, {100:`100v${dim}`}),
+  );
+}
+for (const property of ['overflow', 'overflow-x', 'overflow-y']) {
+  appearance.push(rule(property, property, ['auto', 'hidden', 'visible', 'scroll']));
+}
+
+// Border width and color go after the shorthand so they can override it.
+const border = [];
+const radii = {
+  '':'var(--sl-radius)', 0:0, 1:'.35rem', 2:'.6rem', 3:'.9rem',
+  4:'1.25rem', 5:'1.75rem', circle:'50%', pill:'999rem'
+};
+const corners = {
+  top:['start-start', 'start-end'], end:['start-end', 'end-end'],
+  bottom:['end-start', 'end-end'], start:['start-start', 'end-start']
+};
+const edge = { '':'', top:'-top', end:'-inline-end', bottom:'-bottom', start:'-inline-start' };
+for (const [key, side] of Object.entries(edge)) {
+  const suffix = key ? '-' + key : '';
+  const properties = key ? corners[key].map(corner => `border-${corner}-radius`) : 'border-radius';
+  border.push(
+    rule('border' + suffix, 'border' + side, {'':'1px solid var(--sl-border)', 0:'0'}),
+    rule('rounded' + suffix, properties, radii)
+  );
+}
+border.push(rule('border', 'border-width', {1:'1px', 2:'2px', 3:'3px', 4:'4px', 5:'5px'}));
+
+// Opacity affects a single paint layer. Keep text inside translucent surfaces opaque.
+const mix = (color, name) => `color-mix(in srgb,${color} var(--sl-${name}-opacity,100%),transparent)`;
+const palette = [
+  rule('text', 'color', {
+    reset:'inherit', body:'var(--sl-text)', muted:'var(--sl-muted)',
+    'body-secondary':'var(--sl-muted)', 'body-tertiary':'color-mix(in srgb,var(--sl-text) 65%,transparent)',
+    'body-emphasis':'var(--sl-text)', 'white-50':'#ffffff80', 'black-50':'#00000080'
+  }),
+  rule('bg', 'background-color', {
+    transparent:'transparent', body:'var(--sl-bg)', 'body-secondary':'var(--sl-surface)',
+    'body-tertiary':'color-mix(in srgb,var(--sl-primary) 7%,var(--sl-bg))'
+  }),
+  rule('bg', 'background-image', {gradient:'var(--sl-gradient)'}),
+  rule('bg-opacity', '--sl-bg-opacity', opacity),
+  rule('text-opacity', '--sl-text-opacity', opacity),
+  rule('border-opacity', '--sl-border-opacity', opacity),
+  rule('link-opacity', '--sl-link-opacity', opacity, ['hover']),
+  rule('link-underline-opacity', '--sl-link-underline-opacity', opacity, ['hover']),
+  rule('link-offset', 'text-underline-offset', {1:'.125em', 2:'.25em', 3:'.375em'}, ['hover']),
+  rule('link-underline', 'text-decoration-line', {'':'underline'}),
+];
+
+for (const name of [...colors, 'white', 'black']) {
+  const paint = colors.includes(name) ? `var(--sl-${name})` : name;
+  palette.push(
+    rule('text', 'color', {[name]:mix(paint, 'text')}),
+    rule('border', 'border-color', {[name]:mix(paint, 'border')}),
+    rule('bg', 'background-color', {[name]:mix(paint, 'bg')}),
+  );
+  if (!colors.includes(name)) continue;
+  palette.push(
+    rule('focus-ring', '--sl-ring', {[name]:paint}),
+    rule('bg', 'background-color', {[name + '-subtle']:`var(--sl-${name}-subtle)`}),
+    rule('border', 'border-color', {[name + '-subtle']:`var(--sl-${name}-border)`}),
+    rule('text', 'color', {[name + '-emphasis']:`var(--sl-${name}-text)`}),
+    rule('text-bg', 'background-color', {[name]:mix(paint, 'bg')}),
+    rule('text-bg', 'color', {[name]:`var(--sl-on-${name})`}),
+    rule('link-underline', '--sl-underline', {[name]:paint})
+  );
+}
+for (const name of [...colors, 'body-emphasis']) {
+  const paint = name === 'body-emphasis' ? 'var(--sl-text)' : `var(--sl-${name}-text)`;
+  palette.push(
+    `.sl-link-${name}{--sl-link-paint:${paint}}`,
+    `.sl-link-${name}:is(:hover,:focus-visible){--sl-link-paint:color-mix(in srgb,${paint} 75%,var(--sl-text))}`
+  );
+}
+const links = [...colors, 'body-emphasis'].map(name => '.sl-link-' + name).join(',');
+palette.push(`
+:is(${links},[class*="sl-link-opacity-"]){
+  color:${mix('var(--sl-link-paint,var(--sl-primary-text))', 'link')}!important;
+}
+:is(${links},[class*="sl-link-underline"]){
+  text-decoration-color:${mix('var(--sl-underline,currentColor)', 'link-underline')}!important;
+}
+`);
+
+export default [
+  layout, tiers(grid), helpers, '/* Utilities */',
+  tiers(responsive), ...appearance, ...border, ...palette,
+  `@media print{\n${family({name:'d', property:'display', values:display}, '-print')}\n}`
+].join('\n');
