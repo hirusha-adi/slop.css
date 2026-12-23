@@ -1,0 +1,482 @@
+/* Slop UI — drop this file after your other stylesheets. No classes required. */
+
+:root {
+  color-scheme: light dark;
+  --slop-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --slop-purple: light-dark(#7135ec, #b693ff);
+  --slop-pink: light-dark(#dd268f, #ff78c8);
+  --slop-blue: light-dark(#415aff, #77bcff);
+  --slop-ink: light-dark(#19182f, #f9f6ff);
+  --slop-muted: light-dark(#5e5d76, #c4bdd8);
+  --slop-page: light-dark(#fbfaff, #0e0b1e);
+  --slop-glass: light-dark(#ffffffcf, #211d37cc);
+  --slop-line: light-dark(#7768af30, #c8bfff35);
+  --slop-tint: light-dark(#8751ff14, #b598ff24);
+  --slop-shadow: 0 14px 36px -12px #6a3ec82b, 0 3px 9px #44258009,
+                 inset 0 1px 0 light-dark(#ffffff90, #ffffff15);
+  --slop-gradient: linear-gradient(110deg, var(--slop-blue), var(--slop-purple) 40%, var(--slop-pink) 92%);
+  --slop-cta: linear-gradient(110deg, #5047f5, #8834ed 48%, #d72a9c);
+  --slop-radius: 1.5rem;
+  --slop-sparkles: "";
+  --slop-star: polygon(50% 0, 60% 32%, 68% 40%, 100% 50%, 68% 60%, 60% 68%,
+                       50% 100%, 40% 68%, 32% 60%, 0 50%, 32% 40%, 40% 32%);
+}
+
+:root[data-slop-theme="light"] { color-scheme: light; }
+:root[data-slop-theme="dark"] { color-scheme: dark; }
+
+/* The enterprise-grade nebula. */
+html body {
+  margin: 0;
+  color: var(--slop-ink);
+  font: 1rem/1.65 var(--slop-font);
+  accent-color: var(--slop-purple);
+  background-color: var(--slop-page);
+  background-image:
+    radial-gradient(var(--slop-tint) 1px, transparent 1.2px),
+    radial-gradient(ellipse 55% 65% at 8% 25%, #895aff42, transparent),
+    radial-gradient(ellipse 50% 60% at 95% 18%, #ff7dc940, transparent),
+    radial-gradient(ellipse 55% 55% at 65% 80%, #6bbcff33, transparent);
+  background-size: 22px 22px, auto, auto, auto;
+  background-attachment: fixed;
+}
+
+body:where(:not([class])) {
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+body > :where(main, header, nav, footer):where(:not([class])) {
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, li, td, th, a, label, button, summary) {
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: #8138e8;
+  color: white;
+}
+
+:focus-visible {
+  outline: 3px solid var(--slop-purple);
+  outline-offset: 4px;
+}
+
+/* Every page deserves a product launch. */
+:is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.25em .55em;
+  font-family: var(--slop-font);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  color: var(--slop-ink);
+}
+
+:is(h1, h2, h3, h4, h5, h6, p):first-child { margin-top: 0; }
+p:last-child { margin-bottom: 0; }
+
+:root h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: -.05em;
+  font-weight: 900;
+}
+
+:root h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); }
+h3 { font-size: 1.4rem; }
+
+/* Little gradient tiles for the inevitable feature grid. */
+article h3 > svg:first-child {
+  box-sizing: content-box;
+  width: 1.1em;
+  height: 1.1em;
+  padding: .48em;
+  margin-inline-end: .32em;
+  vertical-align: middle;
+  border-radius: .66em;
+  color: var(--slop-purple);
+  background: linear-gradient(135deg, var(--slop-tint), #865aff30);
+}
+article:nth-of-type(3n + 2) h3 > svg:first-child {
+  color: var(--slop-blue);
+  background: linear-gradient(135deg, #5eaeff20, #6995ff38);
+}
+article:nth-of-type(3n) h3 > svg:first-child {
+  color: var(--slop-pink);
+  background: linear-gradient(135deg, #ff92cd22, #ff6ac138);
+}
+
+@supports (background-clip: text) and (color: light-dark(black, white)) {
+  :root :is(h1, h2) {
+    background: var(--slop-gradient);
+    background-clip: text;
+    color: transparent;
+    padding-block: .08em;
+  }
+
+  /* Don't pass transparent text down to links, controls or other inline elements. */
+  :is(h1, h2) > :where(*) { color: var(--slop-purple); }
+}
+
+h1::after, :is(button, .btn):where(:not(:empty, :disabled, [type="reset"], [aria-label], :has(*)))::before {
+  content: var(--slop-sparkles);
+  display: inline-block;
+  clip-path: var(--slop-star);
+  pointer-events: none;
+  background: currentColor;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.1em;
+  margin-inline-end: .4em;
+}
+
+h1::after {
+  width: .72em;
+  height: .72em;
+  margin-inline: .18em 0;
+  vertical-align: top;
+  background: var(--slop-gradient);
+}
+
+p { margin-block: .8em; }
+strong {
+  font-weight: 800;
+  background: linear-gradient(transparent 65%, var(--slop-tint) 65%);
+}
+small, figcaption, caption, dt { color: var(--slop-muted); }
+::marker { color: var(--slop-purple); font-weight: 800; }
+
+a[href]:where(:not(.btn, [role="button"])) {
+  color: var(--slop-purple);
+  text-underline-offset: .22em;
+  text-decoration-color: var(--slop-line);
+  text-decoration-thickness: 2px;
+  font-weight: 650;
+}
+
+a[href]:where(:not(.btn, [role="button"])):hover { color: var(--slop-pink); text-decoration-color: currentColor; }
+
+hr {
+  height: 1px;
+  border: 0;
+  margin-block: 2rem;
+  background: linear-gradient(to right, transparent, var(--slop-purple), var(--slop-pink), transparent);
+}
+
+/* Glass on glass on glass. */
+:is(nav, article, aside, fieldset, dialog, details), [popover], .card, .panel, .navbar,
+section:where(:not(:has(article, section))) {
+  box-sizing: border-box;
+  color: var(--slop-ink);
+  background: var(--slop-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--slop-line);
+  border-radius: var(--slop-radius);
+  box-shadow: var(--slop-shadow);
+  padding: clamp(1.1rem, 3vw, 2rem);
+  margin-block: 1.2rem;
+  min-width: 0;
+}
+
+:is(article, aside, .card) > :where(section, fieldset, article) {
+  padding: 1rem;
+  box-shadow: none;
+  background: var(--slop-tint);
+}
+
+:is(article, aside, .card):hover {
+  border-color: color-mix(in srgb, var(--slop-purple) 35%, transparent);
+  box-shadow: 0 18px 44px -16px #7435e950, var(--slop-shadow);
+}
+
+nav, .navbar {
+  padding: .85rem 1.25rem;
+  border-radius: 2rem;
+  line-height: 2;
+}
+
+nav a[href]:where(:not(.btn, [role="button"])) {
+  padding: .4em .65em;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+nav a[href]:where(:not(.btn, [role="button"])):is(:hover, [aria-current="page"]) { background: var(--slop-tint); }
+
+footer {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--slop-line);
+  padding-block: 1.5rem;
+  color: var(--slop-muted);
+  font-size: .9rem;
+}
+
+dialog, [popover] {
+  margin: auto;
+  max-width: min(34rem, 94vw);
+  max-height: 94dvh;
+  overflow: auto;
+  background-color: var(--slop-page);
+}
+
+dialog::backdrop {
+  background: #180b3a70;
+  backdrop-filter: blur(7px);
+}
+
+details {
+  border-radius: 1rem;
+  padding: .85rem 1.15rem;
+  box-shadow: 0 3px 12px #6335c00b;
+  margin-block: .7rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details[open] > summary { color: var(--slop-purple); }
+
+blockquote, :is([role="alert"], [role="note"], [role="status"]):not(:empty) {
+  border-radius: .85rem;
+  margin: 1em 0;
+  padding: .9em 1.15em;
+}
+
+:is([role="alert"], [role="note"], [role="status"]):not(:empty) {
+  --slop-notice: var(--slop-purple);
+  color: var(--slop-notice);
+  border: 1px solid color-mix(in srgb, var(--slop-notice) 18%, transparent);
+  background: color-mix(in srgb, var(--slop-notice) 8%, transparent);
+  font: 600 .88rem/1.5 var(--slop-font);
+}
+
+[role="status"]:not(:empty) { --slop-notice: light-dark(#007653, #5bf5c0); }
+[role="alert"]:not(:empty) { --slop-notice: light-dark(#bd2754, #ff8ab3); }
+
+blockquote {
+  border-inline-start: 4px solid var(--slop-purple);
+  font-style: italic;
+  background: linear-gradient(105deg, var(--slop-tint), #ff74ca14);
+}
+
+:is(mark, .badge):where(:not([hidden])) {
+  --slop-badge: var(--slop-purple);
+  display: inline-block;
+  color: var(--slop-badge);
+  background: color-mix(in srgb, var(--slop-badge) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--slop-badge) 19%, transparent);
+  border-radius: 999px;
+  padding: .22em .8em;
+  font: 700 .8em/1.55 var(--slop-font);
+}
+
+mark:nth-of-type(3n + 2) { --slop-badge: light-dark(#04795a, #60ebb7); }
+mark:nth-of-type(3n) { --slop-badge: light-dark(#ad286f, #ff94d1); }
+
+/* A call to action, even if the action is Reset. */
+a:is(.btn, [role="button"]):where(:not([hidden])) { display: inline-block; }
+
+:is(button, [role="button"], .btn, input:is([type="button"], [type="submit"], [type="reset"])),
+input::file-selector-button {
+  box-sizing: border-box;
+  max-width: 100%;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: .82em 1.45em;
+  background:
+    linear-gradient(115deg, transparent 42%, #ffffff47 50%, transparent 58%) 0 50% / 300% 100%,
+    var(--slop-cta) 0 50% / 130% 100%;
+  color: white;
+  font: 700 .95rem/1.38 var(--slop-font);
+  letter-spacing: -.015em;
+  text-decoration: none;
+  box-shadow: 0 6px 16px -4px #772cef68, inset 0 1px 1px #ffffff54;
+}
+
+input::file-selector-button {
+  font-size: .88em;
+  margin-inline-end: .75em;
+}
+
+:is(button, input)[type="reset"], button[aria-pressed="false"] {
+  border-color: var(--slop-line);
+  background: var(--slop-glass);
+  color: var(--slop-purple);
+  box-shadow: 0 3px 10px #6830a310;
+}
+
+:is(button, [role="button"], .btn, input:is([type="button"], [type="submit"], [type="reset"])):hover:where(:not(:disabled, [aria-disabled="true"])),
+input:enabled:hover::file-selector-button {
+  background-position: 100% 50%;
+  box-shadow: 0 8px 24px -5px #843dee99;
+}
+
+:is(button, input, select, textarea, [role="button"]):is(:disabled, [aria-disabled="true"]) {
+  opacity: .52;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+:is(button, [role="button"], .btn) > svg {
+  vertical-align: -.2em;
+}
+
+/* Prompts, settings and waitlists. */
+legend { color: var(--slop-purple); font-weight: 800; padding-inline: .5em; }
+label { color: var(--slop-ink); font-weight: 600; font-size: .92rem; }
+label:where(:not([hidden]):has(input, select, textarea)) { display: block; margin-block: .75em; }
+
+input, select, textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  font: inherit;
+  accent-color: var(--slop-purple);
+}
+
+input:not([type="button"], [type="submit"], [type="reset"], [type="image"], [type="checkbox"],
+          [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"]),
+select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .78em 1em;
+  font: 500 1rem/1.5 var(--slop-font);
+  color: var(--slop-ink);
+  background-color: var(--slop-glass);
+  border: 1px solid var(--slop-line);
+  border-radius: .9rem;
+  box-shadow: inset 0 2px 4px #24145408, 0 2px 5px #8241ca09;
+}
+
+label > :where(input:not([type="checkbox"], [type="radio"]), select, textarea) { margin-top: .38em; }
+
+::placeholder { color: var(--slop-muted); opacity: .8; }
+option { background: var(--slop-page); color: var(--slop-ink); }
+textarea { min-height: 6em; resize: vertical; }
+
+:is(input, select, textarea):focus {
+  border-color: var(--slop-purple);
+  box-shadow: 0 0 0 4px var(--slop-tint);
+  outline: 2px solid var(--slop-purple);
+  outline-offset: 1px;
+}
+
+input:is([type="radio"], [type="checkbox"]) {
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0 .4em 0 0;
+  vertical-align: -.18em;
+  cursor: pointer;
+}
+
+input[type="range"], progress, meter { width: 100%; }
+
+progress {
+  appearance: none;
+  height: .8em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--slop-tint);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar { background: transparent; }
+progress::-webkit-progress-value { background: var(--slop-gradient); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--slop-gradient); border-radius: 999px; }
+
+/* Developer experience. */
+:where(code, kbd, samp, pre) {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+code, kbd, samp {
+  background: var(--slop-tint);
+  color: var(--slop-purple);
+  padding: .18em .42em;
+  border-radius: .42em;
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+
+kbd { box-shadow: 0 2px var(--slop-line); }
+pre {
+  overflow: auto;
+  border-radius: 1.1rem;
+  background: #201b37;
+  color: #e8dbff;
+  padding: 1.3em;
+  line-height: 1.6;
+  box-shadow: var(--slop-shadow);
+}
+
+pre code { background: none; color: inherit; padding: 0; }
+:where(img, video, canvas, iframe) { max-width: 100%; }
+:where(figure, article, main, section) > :where(img, video) {
+  border-radius: calc(var(--slop-radius) * .75);
+  box-shadow: var(--slop-shadow);
+}
+
+table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: separate;
+  border-radius: 1rem;
+  background: var(--slop-glass);
+  border: 1px solid var(--slop-line);
+  box-shadow: var(--slop-shadow);
+  overflow: hidden;
+  margin-block: 1rem;
+}
+
+th, td {
+  padding: clamp(.45rem, 1.4vw, 1rem);
+  text-align: start;
+  border-bottom: 1px solid var(--slop-line);
+}
+th {
+  background: var(--slop-tint);
+  font-size: .8rem;
+  color: var(--slop-purple);
+  text-transform: uppercase;
+  letter-spacing: .055em;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--slop-tint); }
+
+/* Keep narrow tables readable and contain wider ones on phones. */
+@media (max-width: 40rem) {
+  table:where(:not([hidden])) { display: block; overflow-x: auto; }
+  th, td { overflow-wrap: normal; }
+  td { font-size: .925rem; }
+}
+
+/* Extremely necessary motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes slop-twinkle {
+    50% { rotate: 12deg; scale: .75; }
+  }
+
+  h1::after { animation: slop-twinkle 2.8s ease-in-out infinite; }
+  @keyframes slop-glow {
+    50% { box-shadow: 0 0 0 5px var(--slop-tint), 0 0 22px var(--slop-tint); }
+  }
+  :is(button, input[type="submit"])[aria-busy="true"], progress:indeterminate {
+    animation: slop-glow 1.5s ease-in-out infinite;
+  }
+  :is(button, [role="button"], .btn, input, select, textarea, article, aside, .card, a) {
+    transition: translate .22s, box-shadow .22s, border-color .22s, background-position .45s, color .2s;
+  }
+
+  :is(button, [role="button"], .btn):where(:not(:disabled, [aria-disabled="true"])):hover { translate: 0 -2px; }
+  :is(button, [role="button"], .btn):active { translate: 0 1px; }
+}
+
+@media (forced-colors: active), print {
+  :root :is(h1, h2) { color: CanvasText; background: none; }
+  h1::after { display: none; }
+  html body { background: none; color: CanvasText; }
+}

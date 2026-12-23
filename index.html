@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SlopUI — Instant AI slop</title>
+  <meta name="description" content="A classless CSS framework for making any website look suspiciously AI-generated. One stylesheet, no dependencies.">
+  <link rel="icon" href="demo/logo.svg">
+  <link rel="stylesheet" href="slop.css" id="slop">
+  <link rel="stylesheet" href="demo/site.css">
+  <script src="demo/site.js" defer></script>
+</head>
+<body class="showcase">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="3"/>
+      <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="glint" viewBox="0 0 24 24">
+      <path d="M10 3.8c1.5 6.8 2.5 7.8 9.3 9.3-6.8 1.5-7.8 2.5-9.3 9.3-1.5-6.8-2.5-7.8-9.3-9.3C7.5 11.6 8.5 10.6 10 3.8Z"/>
+      <path d="M19 1v6m-3-3h6M4 2v3m-1.5-1.5h3"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar wrap">
+    <a class="brand" href="./"><img src="demo/logo.svg" width="37" height="37" alt="">SlopUI</a>
+    <span class="version">v1.0.0</span>
+    <nav aria-label="Main">
+      <a href="#playground">Playground</a>
+      <a href="#install">Installation</a>
+      <a href="https://github.com/hirusha-adi/slop.css" class="github">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.2c-3.25.7-3.93-1.38-3.93-1.38-.54-1.35-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.04 1.78 2.74 1.27 3.4.98.1-.75.4-1.27.74-1.56-2.58-.29-5.3-1.3-5.3-5.75 0-1.27.46-2.32 1.2-3.13-.12-.29-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.87 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.6.24 2.79.12 3.08.75.81 1.2 1.86 1.2 3.13 0 4.47-2.72 5.45-5.32 5.74.42.36.8 1.07.8 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+        GitHub
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg>
+      </a>
+    </nav>
+    <button class="theme icon-button" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13a9 9 0 0 1-9.8-9.8A9 9 0 1 0 20.8 13Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="decor" aria-hidden="true">
+        <img class="star" src="demo/sparkle.webp" alt="" width="340" height="340">
+        <img class="robot" src="demo/robot.webp" alt="" width="460" height="460">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#glint"/></svg> Classless CSS framework</div>
+      <h1>Instant <span>AI slop.</span></h1>
+      <p>Give any website that unmistakable AI-generated look.<br>One CSS file. Zero classes. Zero restraint.</p>
+      <div class="actions">
+        <a class="action primary" href="slop.css" download="slop.css">
+          <svg aria-hidden="true"><use href="#download"/></svg>Download CSS
+        </a>
+        <button class="action secondary" type="button" data-copy="snippet">
+          <svg aria-hidden="true"><use href="#copy"/></svg><span>Copy &lt;link&gt; tag</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="playground">
+      <div class="toolbar">
+        <h2><span class="status"></span>Live playground</h2>
+        <button id="view" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5m12-10 5 5-5 5M14 4l-4 16"/></svg>
+          <span>View HTML</span>
+        </button>
+        <button type="button" id="toggle" role="switch" aria-checked="true" aria-controls="examples">
+          Slop mode <span class="switch"></span>
+        </button>
+      </div>
+
+      <form id="examples" autocomplete="off">
+        <article>
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 10 11 4.5-5 1.5-1.5 5L10 10ZM5.5 5.5 3 3M10 5V2M5 10H2m4 4-2 2m10-10 2-2"/></svg>
+            Buttons
+          </h3>
+          <button type="submit">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c1.5 6.6 2.4 7.5 9 9-6.6 1.5-7.5 2.4-9 9-1.5-6.6-2.4-7.5-9-9 6.6-1.5 7.5-2.4 9-9Zm9-3v6m-3-3h6"/></svg>
+            Generate magic
+          </button>
+          <button type="reset">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+            Reset inputs
+          </button>
+          <button type="button" disabled>Coming soon</button>
+        </article>
+        <article>
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M8 9v6m-2-6h4m-4 6h4m3-3h.01m3 0h.01"/></svg>
+            Form inputs
+          </h3>
+          <label>Your name
+            <input name="author" placeholder="Jane Doe" maxlength="60">
+          </label>
+          <label>AI model
+            <select name="model">
+              <option>SlopGPT-4o</option>
+              <option>Claude Slopnet</option>
+              <option>Gemini Ultra Slop</option>
+            </select>
+          </label>
+          <label><input name="sparkles" type="checkbox" checked> Add extra sparkles</label>
+        </article>
+        <article>
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4a1 1 0 0 1 1-1h8l9 9a2 2 0 0 1 0 2.8L14.8 21a2 2 0 0 1-2.8 0l-9-9Z"/><circle cx="8" cy="8" r="1.2"/></svg>
+            Badges &amp; alerts
+          </h3>
+          <p>
+            <mark>✦ AI Powered</mark>
+            <mark>● Live</mark>
+            <mark>Pro</mark>
+          </p>
+          <div role="status">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            Slop applied successfully!
+          </div>
+          <div role="note">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/></svg>
+            You are out of free tokens.
+          </div>
+        </article>
+        <article>
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>
+            Typography
+          </h3>
+          <h2>Hello, world!</h2>
+          <p>A <strong>bold</strong> statement, a little <em>emphasis</em> and a <a href="#install">link to the docs</a>.</p>
+          <blockquote>Let’s delve into the future.</blockquote>
+        </article>
+        <article>
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a10 10 0 1 1 18 0M12 13l5-5"/><circle cx="12" cy="13" r="1.5"/></svg>
+            Progress
+          </h3>
+          <label>Slop level
+            <input type="range" name="level" value="85" min="0" max="100">
+          </label>
+          <p>AI saturation <output name="percent">85%</output></p>
+          <progress aria-label="AI saturation" value="85" max="100"></progress>
+          <p><small>Slide responsibly.</small></p>
+        </article>
+        <article>
+          <h3>
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.3 2.7c-.9.4-1.3 1-1.3 1.8m0 3v.01"/></svg>
+            Accordion
+          </h3>
+          <details>
+            <summary>Does it actually use AI?</summary>
+            <p>No. The gradients do all the heavy lifting.</p>
+          </details>
+          <details>
+            <summary>Do I need JavaScript?</summary>
+            <p>Only the playground controls use JavaScript. The framework is pure CSS.</p>
+          </details>
+          <details>
+            <summary>Can I undo this?</summary>
+            <p>Remove the <code>&lt;link&gt;</code> tag. Your good taste will return immediately.</p>
+          </details>
+        </article>
+      </form>
+    </div>
+
+    <div id="install">
+      <h2>Installation</h2>
+      <p><a href="slop.css" download>Download slop.css</a> next to your HTML file. Paste this line at the end of your <code>&lt;head&gt;</code>.</p>
+      <div class="snippet">
+        <pre><code id="snippet">&lt;link rel="stylesheet" href="slop.css"&gt;</code></pre>
+        <button class="icon-button" type="button" data-copy="snippet" aria-label="Copy link tag" title="Copy link tag"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+      </div>
+      <p><a href="example.html">See a page styled with just this link →</a></p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="#"><img src="demo/logo.svg" width="27" height="27" alt="">SlopUI</a>
+    <span>Made with questionable taste.</span>
+  </footer>
+
+  <dialog id="source" aria-labelledby="source-title">
+    <h2 id="source-title">Playground HTML</h2>
+    <pre><code id="markup"></code></pre>
+    <form method="dialog">
+      <button type="reset" data-copy="markup"><svg aria-hidden="true"><use href="#copy"/></svg> <span>Copy HTML</span></button>
+      <button>Close</button>
+    </form>
+  </dialog>
+
+  <dialog id="magic" aria-labelledby="magic-title">
+    <h2 id="magic-title">Fresh slop</h2>
+    <p></p>
+    <small></small>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <div id="notice" aria-live="polite"></div>
+</body>
+</html>
