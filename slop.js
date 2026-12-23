@@ -90,6 +90,7 @@
         pane.setAttribute('aria-labelledby', item.id);
         pane.setAttribute('role', 'tabpanel');
         pane.classList.toggle('active', selected);
+        pane.classList.toggle('show', selected);
       }
     }
     if (!initial) {
@@ -248,7 +249,9 @@
       overlays.set(el, { backdrop, restore: trigger || document.activeElement });
       el.classList.add('show');
       el.removeAttribute('aria-hidden');
-      el.setAttribute('aria-modal', 'true');
+      if (el.dataset.bsScroll !== 'true' || el.dataset.bsBackdrop !== 'false') {
+        el.setAttribute('aria-modal', 'true');
+      }
       el.setAttribute('role', 'dialog');
       if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
       (el.querySelector('[autofocus]') || el).focus();
@@ -376,7 +379,7 @@
     if (!nav) return;
     const page = el === document.body;
     const scroller = page ? document.scrollingElement : el;
-    const y = (page ? 0 : el.getBoundingClientRect().top) + (Number(el.dataset.bsOffset) || 10);
+    const y = (page ? 0 : el.getBoundingClientRect().top) + Number(el.dataset.bsOffset ?? 10);
     const links = all('a[href^="#"]', nav);
     const atEnd = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop <= 1;
     let active;
@@ -419,6 +422,11 @@
   function refresh() {
     syncCollapse();
     dock();
+    for (const btn of all('[data-bs-toggle="button"]')) {
+      const pressed = btn.classList.contains('active') || btn.getAttribute('aria-pressed') === 'true';
+      btn.classList.toggle('active', pressed);
+      btn.setAttribute('aria-pressed', pressed);
+    }
     const groups = new Set(all(tabSelector).map(tab => tab.closest(groupSelector)).filter(Boolean));
     for (const group of groups) {
       const tabs = tabsFor(group).filter(tab => !disabled(tab));
@@ -517,13 +525,13 @@
       setOpen(btn, false);
       return;
     }
-    const layer = [...overlays.keys()].at(-1);
+    const layer = at.closest?.('dialog[open]') ? null : [...overlays.keys()].at(-1);
     if (layer && key === 'Escape' && layer.dataset.bsKeyboard !== 'false') {
       event.preventDefault();
       setOpen(layer, false);
       return;
     }
-    if (layer && key === 'Tab') {
+    if (layer?.hasAttribute('aria-modal') && key === 'Tab') {
       const controls = all('a[href], input, button, select, textarea, [tabindex]', layer)
         .filter(node => node.tabIndex >= 0 && !disabled(node) && node.getClientRects().length);
       if (!controls.length || !layer.contains(at) || (event.shiftKey ? at === controls[0] || at === layer : at === controls.at(-1))) {
@@ -531,7 +539,7 @@
         (controls.at(event.shiftKey ? -1 : 0) || layer).focus();
       }
     }
-    if (at.matches('input, textarea, select, [contenteditable]')) return;
+    if (!(at instanceof Element) || at.matches('input, textarea, select, [contenteditable]')) return;
     if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(key)) return;
     const tab = at.closest(tabSelector);
     const menu = at.closest('.dropdown-menu');
