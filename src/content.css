@@ -144,3 +144,14 @@
 @media (width < 992px) { .table-responsive-lg { overflow-x: auto; } }
 @media (width < 1200px) { .table-responsive-xl { overflow-x: auto; } }
 @media (width < 1400px) { .table-responsive-xxl { overflow-x: auto; } }
+
+/* Oversized display headings get the full launch-day treatment. */
+@supports (background-clip: text) and (color: light-dark(black, white)) {
+  @media screen and (forced-colors: none) {
+    :is(.display-1, .display-2, .display-3, .display-4, .display-5, .display-6):not(:has(*)) {
+      background-image: linear-gradient(110deg, var(--bs-primary-text), light-dark(#a32ac8,#ed96ff) 44%, var(--bs-pink));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}

@@ -38,6 +38,7 @@
   --bs-form-invalid-color: var(--bs-danger-text);
   --bs-form-valid-border-color: var(--bs-success);
   --bs-form-invalid-border-color: var(--bs-danger);
+  --bs-link-opacity: 1;
   --bs-link-decoration: underline;
   --bs-link-hover-color: var(--bs-danger-text);
   --bs-highlight-bg: var(--bs-warning-subtle);
@@ -195,7 +196,12 @@
 :where(body) {
   margin: 0;
   color: var(--bs-body-color);
-  background: var(--bs-body-bg);
+  background-color: var(--bs-body-bg);
+  background-image: var(--sl-ambient,
+    radial-gradient(ellipse 45% 29rem at 0 6rem, #8855ff1f, transparent),
+    radial-gradient(ellipse 38% 27rem at 100% 16rem, #fc52be1c, transparent),
+    radial-gradient(ellipse 58% 30rem at 52% 36rem, #559cff12, transparent));
+  background-repeat: no-repeat;
   font: var(--bs-body-font-weight) var(--bs-body-font-size)/var(--bs-body-line-height) var(--bs-body-font-family);
   accent-color: var(--bs-primary);
 }

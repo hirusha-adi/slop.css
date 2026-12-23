@@ -86,6 +86,17 @@
   transition: translate .16s, filter .16s, box-shadow .16s, background-color .16s;
 }
 .btn-primary { --bs-btn-bg: var(--bs-gradient); }
+.btn-primary:where(:not(:has(*),:empty,[aria-label],.dropdown-toggle,.btn-check + .btn,.btn-group > .btn))::before {
+  content: var(--sl-sparkle, "");
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  transition: rotate .4s ease-out, scale .4s;
+}
+.btn-primary:hover::before { rotate: 90deg; scale: 1.2; }
 .btn:where([class*="btn-outline-"]) {
   --bs-btn-bg: var(--bs-glass);
   --bs-btn-color: var(--bs-tone-text);
