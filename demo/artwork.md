@@ -1,6 +1,8 @@
 # Playground artwork
 
-The built-in image generation tool produced both transparent PNGs. I exported the images as WebP at quality 92, using 460 × 460 pixels for [the robot](robot.webp) and 340 × 340 pixels for [the sparkle](sparkle.webp). Only the playground uses these assets.
+The built-in image generation tool produced both transparent PNGs. I exported the images as WebP at quality 92, using 460 × 460 pixels for [the robot](robot.webp) and 340 × 340 pixels for [the sparkle](sparkle.webp). The site and README banners use these assets.
+
+To rebuild the light and dark README banners, install the development dependencies with `npm ci` and run `node scripts/readme-banner.mjs` from the project root. Set `CHROME` to your Chromium executable or use the browser installed by Playwright.
 
 ## Prompt for `demo/robot.webp`
 
