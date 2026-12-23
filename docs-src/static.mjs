@@ -475,4 +475,111 @@ add('components', 'close-button', 'Close button',
   <button type="button" class="btn-close btn-close-white" aria-label="Close" disabled></button>
 </div>`));
 
+add('components', 'list-group', 'List group',
+  'Display related rows, link to other pages or switch among panels with the same list structure.',
+  example('States and counts', 'Use <code>.list-group-item</code> for each row. An active row stands out with a gradient. Pair the active class with <code>aria-current</code> when a row represents the current view.',
+`<ul class="list-group">
+  <li class="list-group-item active" aria-current="true">All renders</li>
+  <li class="list-group-item d-flex justify-content-between align-items-center">Favorites <span class="badge rounded-pill">17</span></li>
+  <li class="list-group-item disabled" aria-disabled="true">Archive unavailable</li>
+</ul>`),
+  example('Links and flush edges', 'Use <code>.list-group-item-action</code> on links or buttons for hover and focus feedback. Flush rows work well inside a card.',
+`<div class="list-group list-group-flush">
+  <a class="list-group-item list-group-item-action" href="${start}">Quick start</a>
+  <a class="list-group-item list-group-item-action" href="${buttons}">Button guide</a>
+</div>`),
+  example('Counters and direction', 'Use <code>.list-group-numbered</code> to number items automatically. Add <code>.list-group-horizontal</code> or a responsive suffix from <code>-sm</code> to <code>-xxl</code> to place them side by side.',
+`<ol class="list-group list-group-numbered list-group-horizontal-sm">
+  <li class="list-group-item">Write</li>
+  <li class="list-group-item">Refine</li>
+  <li class="list-group-item">Publish</li>
+</ol>`),
+  example('Contextual rows', 'Place the variant on each item. To make a row selectable, wrap a native check or radio input in a label with the same item classes.',
+`<ul class="list-group">
+${variants((tone,label) => `  <li class="list-group-item list-group-item-${tone}">${label}</li>`)}
+</ul>`),
+  example('Tabbed content', 'Load <code>slop.js</code> to activate linked panes with <code>data-bs-toggle="list"</code>. Each tab targets one unique panel ID. Use the arrow keys to move between tabs.',
+`<div class="row g-3">
+  <div class="col-sm-4">
+    <div class="list-group" role="tablist" aria-label="Studio">
+      <button role="tab" id="draft-tab" type="button" data-bs-toggle="list" data-bs-target="#drafts" class="list-group-item list-group-item-action active">Drafts</button>
+      <button role="tab" id="saved-tab" type="button" data-bs-toggle="list" data-bs-target="#saved" class="list-group-item list-group-item-action">Saved</button>
+    </div>
+  </div>
+  <div class="col-sm-8 tab-content">
+    <div class="tab-pane active" id="drafts" role="tabpanel" aria-labelledby="draft-tab">3 drafts need your attention.</div>
+    <div class="tab-pane" id="saved" role="tabpanel" aria-labelledby="saved-tab">12 saved projects.</div>
+  </div>
+</div>`));
+
+const pagination = classes => `<nav aria-label="Component pages">
+  <ul class="pagination ${classes}">
+    <li class="page-item"><a class="page-link" href="${docs}components/list-group/index.html" aria-label="Previous page">‹</a></li>
+    <li class="page-item"><a class="page-link" href="${docs}components/list-group/index.html">1</a></li>
+    <li class="page-item active"><span class="page-link" aria-current="page">2</span></li>
+    <li class="page-item"><a class="page-link" href="${docs}components/placeholders/index.html">3</a></li>
+    <li class="page-item"><a class="page-link" href="${docs}components/placeholders/index.html" aria-label="Next page">›</a></li>
+  </ul>
+</nav>`.replace('pagination "', 'pagination"');
+add('components', 'pagination', 'Pagination',
+  'Offer a short sequence of links to nearby pages. Give each navigation landmark a useful name.',
+  example('Page links', 'Mark the current page with <code>aria-current="page"</code>. When a direction is unavailable, use a span inside a disabled item so the keyboard skips it.', pagination('')),
+  example('Sizing and alignment', 'Use <code>.pagination-sm</code> or <code>.pagination-lg</code> on the list. Flex utilities change alignment without changing the reading order.', pagination('pagination-sm justify-content-center')));
+
+add('components', 'placeholders', 'Placeholders',
+  'Reserve space for content that is still loading. Match the approximate proportions of the final layout to keep nearby elements steady.',
+  example('Skeleton card', 'Set the width of each placeholder with a grid or sizing utility. Hide the decoration from assistive technology and include a single status message for the region.',
+`<div class="card" aria-busy="true">
+  <div class="card-body">
+    <span class="visually-hidden" role="status">Loading preview…</span>
+    <div class="placeholder-glow" aria-hidden="true">
+      <span class="placeholder placeholder-lg col-6"></span>
+      <p><span class="placeholder col-10"></span>
+      <span class="placeholder col-8"></span></p>
+      <span class="placeholder bg-primary col-4"></span>
+    </div>
+  </div>
+</div>`),
+  example('Sizes and animation', 'Use <code>.placeholder-wave</code> for a traveling highlight or <code>.placeholder-glow</code> for a gentle pulse. Slop reduces animation when requested by the operating system.',
+`<div class="placeholder-wave vstack gap-2" aria-hidden="true">
+  <span class="placeholder placeholder-xs col-8"></span>
+  <span class="placeholder placeholder-sm col-5"></span>
+  <span class="placeholder col-11"></span>
+  <span class="placeholder placeholder-lg col-6"></span>
+</div>`));
+
+const progress = (label,value,classes='',text='',style='') => `<div class="progress" role="progressbar" aria-label="${label}" aria-valuenow="${value}" aria-valuemin="0" aria-valuemax="100"${style ? ' style="'+style+'"' : ''}>
+  <div class="progress-bar${classes ? ' '+classes : ''}" style="width: ${value}%">${text}</div>
+</div>`;
+add('components', 'progress', 'Progress',
+  'Visualize completed work with one bar or several segments on a shared track.',
+  example('Track and value', 'Set the percentage width on the bar. Keep <code>aria-valuenow</code> on the outer progress element in sync whenever the value changes.',
+    progress('Uploading',65)),
+  example('Labels and height', 'Use <code>--bs-progress-height</code> to make more room for a short label. Place longer descriptions above the track so narrow percentages do not clip them.',
+    progress('Rendering',72,'','72%','--bs-progress-height: 1.6rem')),
+  example('Striped and animated', 'Add a background utility for a solid color. Pair <code>.progress-bar-striped</code> with <code>.progress-bar-animated</code> while the task is running.',
+    progress('Converting',84,'bg-success progress-bar-striped progress-bar-animated')),
+  example('Stacked segments', 'Use one labeled progress element per segment. Set widths on the wrappers, keep the total at or below 100% and let each inner bar fill its own portion.',
+`<div class="progress-stacked">
+  ${progress('Text',35,'bg-primary','','width: 35%').replace(' style="width: 35%"></div>','></div>')}
+  ${progress('Images',25,'bg-info','','width: 25%').replace(' style="width: 25%"></div>','></div>')}
+</div>`));
+
+add('components', 'spinners', 'Spinners',
+  'Show ongoing work when there is no meaningful percentage to display.',
+  example('Rotating border', 'A spinner uses the current text color. Include one readable status for screen readers and mark any repeated decoration as hidden.',
+    wrap(variants((tone,label) => `  <span class="spinner-border text-${tone}" role="status"><span class="visually-hidden">Loading ${label}</span></span>`))),
+  example('Growing spinner', 'Use the matching small modifier for compact indicators. Center a single spinner with flex utilities or set a custom <code>--bs-spinner-size</code>.',
+`<div class="d-flex justify-content-center align-items-center gap-3 text-primary" role="status">
+  <span class="spinner-grow spinner-grow-sm"></span>
+  <span class="spinner-grow"></span>
+  <span class="spinner-grow" style="--bs-spinner-size: 3rem"></span>
+  <span class="visually-hidden">Generating…</span>
+</div>`),
+  example('Busy action', 'Disable the button while waiting. Let its text describe the work and hide the redundant spinner from assistive technology.',
+`<button class="btn btn-primary" type="button" disabled aria-busy="true">
+  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+  Generating…
+</button>`));
+
 export default pages;
