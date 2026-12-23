@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve, relative, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import './check-css.mjs'
-import { inventory, labels } from '../docs-src/layout.mjs'
+import { inventory, labels, site, cdn } from '../docs-src/layout.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const routes = [
@@ -22,6 +22,17 @@ for (const path of pages) {
   assert.match(source, /<link rel="stylesheet" href="(?:\.\.\/)*slop\.css">/, path)
   assert.match(source, /<script src="(?:\.\.\/)*slop\.js" defer>/, path)
   assert.doesNotMatch(source, /%ROOT%|<link[^>]+bootstrap(?:\.min)?\.css/, path)
+  // Links in copyable markup need to work outside the documentation site.
+  for (const [url] of source.matchAll(/https:\/\/[^"\s<>]+/g)) {
+    const base = [site, cdn].find(prefix=>url.startsWith(prefix))
+    if (!base) continue
+    const asset = url.slice(base.length).split(/[?#]/)[0]
+    assert(existsSync(resolve(root,asset)),path+' references missing '+url)
+    if (asset.endsWith('.html')) assert.equal(base,site,'Raw HTML link in '+path)
+  }
+  if (path === 'docs/getting-started/webpack/index.html') {
+    assert(source.includes(String.raw`test: /\.css$/i`), 'Incorrect CSS loader rule')
+  }
   const ids = [...source.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
   assert.equal(ids.length,new Set(ids).size,'Repeated ID in '+path)
   fragments.set(path,new Set(ids))

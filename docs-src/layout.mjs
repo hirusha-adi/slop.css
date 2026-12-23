@@ -2,6 +2,7 @@ import { icon } from '../src/icons.mjs'
 import { readFileSync } from 'node:fs'
 
 export const repo = 'https://github.com/hirusha-adi/slop.css'
+export const site = 'https://hirusha-adi.github.io/slop.css/'
 export const cdn = 'https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/'
 export const inventory = JSON.parse(readFileSync(new URL('../reference/topics.json',import.meta.url)))
 export const labels = {
@@ -94,9 +95,12 @@ function highlight(source) {
 
 export function preview({demo, code=demo, lang='html'}) {
   if (!code && !demo) return ''
+  // Copied navigation should open rendered pages. Keep static assets on the CDN.
+  const source = code.trim().replaceAll(/%ROOT%([\w./-]+)/g, (_, path) =>
+    (path.endsWith('.html') ? site : cdn) + path)
   return `<div class="sl-preview">${demo ? '<div class="sl-preview-body">'+demo+'</div>':''}
   <div class="sl-preview-bar">${lang.toUpperCase()}<button class="sl-icon-btn" data-copy>${icon('copy',16)} <span>Copy</span></button></div>
-  <pre class="sl-code"><code>${highlight(code.trim().replaceAll('%ROOT%',cdn))}</code></pre>
+  <pre class="sl-code"><code>${highlight(source)}</code></pre>
 </div>`
 }
 

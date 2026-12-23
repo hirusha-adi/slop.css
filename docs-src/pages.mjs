@@ -128,6 +128,7 @@ export function examplePage(page) {
     <p class="lead mt-3">${escape(page.intro)}</p>
     <div class="py-5"${page.rtl?' dir="rtl"':''}>${page.body}</div>
     <h2 class="sl-anchor h3" id="source">Example source</h2>
+    <p>Load <a href="${doc('getting-started/download')}">slop.css</a> before using this HTML.${/Slop\.|data-bs-(toggle|dismiss|slide|ride|spy)|needs-validation/.test(page.body) ? ` This example uses <a href="${doc('getting-started/javascript')}">slop.js</a> for interaction. Use only one JavaScript runtime.` : ''}</p>
     ${preview({code:page.rtl?`<div dir="rtl">\n${page.body}\n</div>`:page.body})}
   </main>`})
 }
@@ -154,12 +155,12 @@ export function notes(versions=false) {
   <article class="card mb-4 p-4">
     <h2>${versions?'1.0.0 · Component library':'One URL, 2,026 class names'}</h2>
     <p>Slop now uses the public class names of Bootstrap 5.3.9. We checked the compiled selectors against a <a href="%ROOT%reference/classes.txt">list of 2,026 class names</a> and tested standard interactive markup with both JavaScript runtimes, one at a time.</p>
-    <a href="${doc('getting-started/bootstrap')}">Read the CSS swap guide →</a>
+    ${versions ? `<a href="${doc('getting-started/download')}">Download the library →</a>` : `<a href="${doc('getting-started/bootstrap')}">Read the CSS swap guide →</a>`}
   </article>
   <article class="card p-4">
     <h2>${versions?'Classless build':'Where the original theme went'}</h2>
     <p>The first version styled tags like <code>article</code> and <code>button</code> directly. We moved it to <code>slop-dropin.css</code> so the main library could style components selectively.</p>
-    <a href="${doc('getting-started/drop-in')}">Try the classless theme →</a>
+    ${versions ? '<a href="%ROOT%slop-dropin.css" download>Download slop-dropin.css →</a>' : `<a href="${doc('getting-started/drop-in')}">Try the classless theme →</a>`}
   </article>
   <p class="mt-4"><a href="${repo}/commits/main/">See changes on GitHub</a></p>
   </main>`})
