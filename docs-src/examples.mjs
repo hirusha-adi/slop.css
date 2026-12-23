@@ -495,4 +495,186 @@ template('jumbotron','An oversized campaign banner with feature panels and a sit
 ${features}
 ${footer}`));
 
+const framework = (slug, intro, body) => add('Framework',slug,intro,body);
+framework('starter-template','A narrow starter with a title, introduction and links to the core guides.',
+  `<section class="container py-4" style="max-width: 47rem">
+  <div class="hstack gap-2 border-bottom pb-3 mb-4">
+    <img src="%ROOT%demo/logo.svg" alt="" width="32"> <strong>My project</strong>
+  </div>
+  <h2 class="display-5">Hello, <span class="sl-gradient-text">slop.css</span></h2>
+  <p class="lead">Choose a layout, add a few components and start making the page your own.</p>
+  <a class="btn btn-primary" href="${docs('getting-started/introduction')}">Read the guide ${icon('arrow')}</a>
+  <div class="row g-4 mt-3">
+    <div class="col-sm-6"><h3 class="h5">Structure</h3>${link('grid','Try the grid','')}</div>
+    <div class="col-sm-6"><h3 class="h5">Components</h3>${link('cheatsheet','See the cheatsheet','')}</div>
+  </div>
+  <footer class="text-body-secondary small border-top mt-5 pt-3">Made with slop.css</footer>
+</section>`);
+
+const gridRow = (spans, tier = '') => `<div class="row g-2 mb-3">
+${spans.map((count,i) => `  <div class="col${tier}-${count}">
+    <div class="rounded p-3 bg-${colors[i]}-subtle text-center text-break">.col${tier}-${count}</div>
+  </div>`).join('\n')}
+</div>`;
+framework('grid','Resize these rows to compare fixed twelve-unit spans, responsive columns and nested layouts.',
+  `<section class="container">
+  <h2 class="h4">Always side by side</h2>
+  ${gridRow([4,4,4])}
+  ${gridRow([3,6,3])}
+  <h2 class="h4 mt-4">Stack below 768px</h2>
+  ${gridRow([8,4],'-md')}
+  ${gridRow([5,7],'-md')}
+  <h2 class="h4 mt-4">Nested rows</h2>
+  <div class="row g-2">
+    <div class="col-lg-8">
+      <div class="p-3 bg-primary-subtle rounded">
+        <strong>Eight columns</strong>
+        ${gridRow([6,6],'-sm')}
+      </div>
+    </div>
+    <div class="col-lg-4"><div class="p-3 rounded bg-info-subtle h-100">Four columns</div></div>
+  </div>
+</section>`);
+
+function cheatsheet(rtl) {
+  const t = localize(rtl);
+  return `<div class="row g-3" lang="${t('en','ar')}">
+  <section class="col-md-6">
+    <div class="card card-body h-100">
+      <h2 class="h4">${t('Typography','الطباعة')}</h2>
+      <p class="lead">${t('Meet your new workflow.','تعرّف على أسلوب عملك الجديد.')}</p>
+      <blockquote class="blockquote">${t('Add a little more purple.','أضف المزيد من البنفسجي.')}</blockquote>
+      <div><span class="badge text-bg-primary">${t('AI assisted','بمساعدة ذكية')}</span>
+      <span class="badge badge-success">${t('Ready','جاهز')}</span></div>
+    </div>
+  </section>
+  <section class="col-md-6">
+    <div class="card card-body h-100">
+      <h2 class="h4">${t('Controls','التحكم')}</h2>
+      <label class="form-label" for="preset">${t('Style','النمط')}</label>
+      <select class="form-select" id="preset"><option>${t('Aurora','شفق')}</option><option>${t('Prism','منشور')}</option></select>
+      <label class="form-check form-switch my-3"><input class="form-check-input" type="checkbox" checked> ${t('Sparkles','لمعان')}</label>
+      <label class="form-label" for="brightness">${t('Glow','توهج')}</label>
+      <input id="brightness" class="form-range" type="range" value="80">
+    </div>
+  </section>
+  <section class="col-md-6">
+    <div class="card card-body h-100">
+      <h2 class="h4">${t('Feedback','التنبيهات')}</h2>
+      <div class="alert alert-success alert-dismissible" role="status">
+        ${t('Saved to your library.','حُفظ في مكتبتك.')}
+        <button class="btn-close" data-bs-dismiss="alert" aria-label="${t('Dismiss','إغلاق')}"></button>
+      </div>
+      <div class="progress" role="progressbar" aria-label="${t('Storage','التخزين')}" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar progress-bar-striped" style="width: 70%">70%</div>
+      </div>
+    </div>
+  </section>
+  <section class="col-md-6">
+    <div class="card card-body h-100">
+      <h2 class="h4">${t('Actions','إجراءات')}</h2>
+      <div class="hstack flex-wrap gap-2">
+        ${cta(rtl?'album-rtl':'album',t('Gallery','المعرض'))}
+        ${toggleButton('heart',t('Favorite','مفضل'),'outline-danger')}
+        <button class="btn btn-outline-primary" data-bs-toggle="collapse" data-bs-target="#note" aria-controls="note" aria-expanded="false">${t('Details','التفاصيل')}</button>
+      </div>
+      <div id="note" class="collapse"><p class="my-3">${t('This content uses the collapse plugin.','يستخدم هذا المحتوى أداة الطي.')}</p></div>
+    </div>
+  </section>
+</div>`;
+}
+framework('cheatsheet','A compact reference for type, controls, progress, dismissible messages and toggles.',cheatsheet(false));
+
+const navigation = (slug, intro, body) => add('Navbars', slug, intro, body);
+function navbar(id, tier, label) {
+  return `<nav class="navbar${tier?' navbar-expand-'+tier:''}" aria-label="${label}">
+    ${brand}
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#${id}" aria-expanded="false" aria-controls="${id}" aria-label="Toggle ${label}"></button>
+    <div id="${id}" class="navbar-collapse collapse">
+      <div class="navbar-nav">${navLinks}</div>
+      ${link('sign-in','Sign in','btn btn-primary btn-sm' + (tier?' ms-'+tier+'-auto':''))}
+    </div>
+  </nav>`;
+}
+navigation('navbars','Compare an always-collapsed menu and two breakpoint-controlled navigation bars.',
+  wrap([['','Always collapsed'],['md','Expanded at 768px'],['xl','Expanded at 1200px']].map(([tier,label],i) =>
+    `<section><h2 class="h5">${label}</h2>${navbar('bar-'+i, tier, label)}</section>`).join('\n')));
+
+function drawer(id, direction) {
+  return `<nav class="navbar" aria-label="${direction} menu example">
+  ${brand}
+  <button class="navbar-toggler" data-bs-toggle="offcanvas" data-bs-target="#${id}" aria-label="Open ${direction} menu" aria-controls="${id}"></button>
+</nav>
+<dialog class="offcanvas offcanvas-${direction}" id="${id}" aria-labelledby="${id}-title">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title" id="${id}-title">Workspace</h2>
+    <button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    ${sideMenu()}
+    <hr>
+    ${cta('sign-in','Switch account','outline-primary')}
+  </div>
+</dialog>`;
+}
+navigation('navbars-offcanvas','Two compact bars with drawers that open from opposite logical edges.',
+  wrap(`<section><h2 class="h5">Start edge</h2>${drawer('left-panel','start')}</section>
+<section><h2 class="h5">End edge</h2>${drawer('right-panel','end')}</section>`));
+
+// A transform confines fixed positioning to the sample, away from the docs header.
+function viewport(position) {
+  const bar = `<nav class="navbar ${position}" aria-label="Product navigation">
+    ${brand}
+    ${link('pricing','Pricing','btn btn-sm btn-outline-primary')}
+  </nav>`;
+  return `<div class="rounded border bg-body-secondary overflow-hidden" style="transform: translateZ(0)">
+  ${position ? bar : ''}
+  <div class="overflow-auto" tabindex="0" role="region" aria-label="Scrollable page" style="height: min(65vh, 32rem); padding-block: ${position==='fixed-top'?'5rem':'0'} ${position==='fixed-bottom'?'5rem':'0'}">
+    ${position ? '' : bar}
+    <section class="p-4">
+      <h2 class="display-6">Keep scrolling.</h2>
+      <p class="lead">${position ? 'Navigation stays in view as you scroll the preview.' : 'The navigation moves up with the content.'}</p>
+      ${features}
+      <div class="mt-4">${banner}</div>
+    </section>
+  </div>
+</div>`;
+}
+navigation('navbar-static','Scroll inside the frame to move the navigation bar with the page.',viewport(''));
+navigation('navbar-fixed','A fixed header with enough space reserved above the content.',viewport('fixed-top'));
+navigation('navbar-bottom','A fixed bottom bar that leaves the final link in reach.',viewport('fixed-bottom'));
+navigation('offcanvas-navbar','A slide-out workspace menu above a compact activity feed.',
+  wrap(`${drawer('workspace-menu','end')}
+<section class="mx-auto w-100" style="max-width: 42rem">
+  <h2 class="h4">Recent activity</h2>
+  <div class="list-group">
+${['Milo created a new gallery','Alex edited the launch copy','Lee shared the project dashboard'].map((activity,i) =>
+    link(['album','blog','dashboard'][i], `<span class="sl-tile me-2">${icon(['image','edit','layout'][i])}</span> ${activity}`, 'list-group-item list-group-item-action')).join('\n')}
+  </div>
+</section>`));
+
+for (const [slug, render, intro] of [
+  ['album', album, 'Browse and favorite stickers in an Arabic gallery.'],
+  ['checkout', checkout, 'An Arabic checkout with a left-to-right email field and isolated prices.'],
+  ['carousel', showcase, 'An Arabic tour with mirrored slide controls and swipe direction.'],
+  ['blog', blog, 'An Arabic article with the reading column and related links reversed.'],
+  ['dashboard', dashboard, 'A right-to-left workspace with logical navigation, metrics and a data table.'],
+  ['cheatsheet', cheatsheet, 'Check Arabic typography, form alignment, labels and feedback states.']
+]) add('RTL', slug + '-rtl', intro, render(true), true);
+
+add('Integrations', 'masonry', 'A variable-height gallery using CSS columns and break avoidance, with no layout plugin required.',
+  `<div class="sl-masonry">
+  ${block(`<h2 class="h4">The mood board</h2><p class="mb-0">Collect a few very different kinds of shine.</p>`)}
+  <figure class="card p-4 text-center bg-info-subtle">
+    ${art('robot',160,'mx-auto')}<figcaption class="mt-2">Our assistant</figcaption>
+  </figure>
+  ${block(`<blockquote class="blockquote mb-0">Could the glass be glassier?</blockquote>`)}
+  <div class="rounded p-4 bg-gradient text-white"><strong>More gradient, please.</strong></div>
+  <figure class="card p-4 text-center">
+    ${art('sparkle',104,'mx-auto')}<figcaption class="mt-2">One last sparkle</figcaption>
+  </figure>
+  ${block(`<h2 class="h5">Pinned palette</h2>${badges}`)}
+  ${block(`<h2 class="h5">Explore the collection</h2>${cta('album','Open album')}`)}
+</div>`);
+
 export default pages;
