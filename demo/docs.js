@@ -139,3 +139,15 @@ if (sampler) {
   sampler.oninput = sync
   sync()
 }
+
+$('#magic')?.addEventListener('sl:show',()=>{
+  const phrases = [
+    'Updated.',
+    'Your workflow just got a little smarter.',
+    'Supercharge your workflow with AI-powered magic.',
+    'In today’s rapidly evolving digital landscape, let’s delve into a new era of seamless, hyper-personalized experiences. ✨'
+  ]
+  const prompt = $('#prompt').value.trim()
+  $('[data-pitch]').textContent = (prompt ? '“' + prompt + '” — ' : '') + phrases[Math.floor(sampler.valueAsNumber / 26)]
+  $('[data-credit]').textContent = $('#model').value + ' · ' + sampler.value + '% slop'
+})
