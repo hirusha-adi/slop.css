@@ -580,7 +580,7 @@
       }
       if (name === 'focusout') {
         for (const [btn, box] of floating) {
-          if (box.matches('.dropdown-menu') && !within(btn) && !within(box) && btn.dataset.bsAutoClose !== 'false') {
+          if (box.matches('.dropdown-menu') && !within(btn) && !within(box) && !['false', 'inside'].includes(btn.dataset.bsAutoClose)) {
             setOpen(btn, false);
           }
         }

@@ -90,7 +90,7 @@ for (const controller of controllers) {
         <button class="btn" data-bs-dismiss="offcanvas">Done</button>
       </div>
       <div class="dropdown">
-        <button class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Options</button>
+        <button class="btn dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="inside" aria-expanded="false">Options</button>
         <div class="dropdown-menu"><button class="dropdown-item">One</button><button class="dropdown-item">Two</button></div>
       </div>
       <div role="tablist" class="nav nav-tabs">
@@ -115,6 +115,11 @@ for (const controller of controllers) {
     await page.keyboard.press('ArrowDown')
     assert.equal(await page.evaluate(()=>document.activeElement.textContent),'One')
     await page.keyboard.press('Escape')
+    await page.waitForSelector('.dropdown-menu',{state:'hidden'})
+    await page.click('.dropdown-toggle')
+    await page.click('.navbar-toggler')
+    assert(await page.isVisible('.dropdown-menu'))
+    await page.click('.dropdown-item:first-child')
     await page.waitForSelector('.dropdown-menu',{state:'hidden'})
     await page.click('[data-bs-target="#one"]')
     await page.keyboard.press('ArrowRight')
