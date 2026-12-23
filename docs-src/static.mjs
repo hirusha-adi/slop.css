@@ -108,4 +108,209 @@ add('content', 'figures', 'Figures',
   <figcaption class="sl-figure-caption sl-text-end">Figure 2</figcaption>
 </figure>`));
 
+const choices = '<option>Dreamy</option><option>Cosmic</option><option>Professional</option>';
+const check = (id,label,type='checkbox',attrs='',extra='') => `<div class="sl-form-check${extra ? ' '+extra : ''}">
+  <input class="sl-form-check-input" type="${type}" id="${id}"${attrs ? ' '+attrs : ''}>
+  <label class="sl-form-check-label" for="${id}">${label}</label>
+</div>`;
+
+add('forms', 'overview', 'Forms',
+  'Pair native controls with labels, hints and explicit actions. The examples on these pages keep values in your browser.',
+  example('A small form', 'Connect each label to its input through a unique ID. Point <code>aria-describedby</code> to longer instructions. This demo uses a reset button so you can try changes without sending any data.',
+`<form>
+  <div class="sl-mb-3">
+    <label class="sl-form-label" for="workspace">Workspace name</label>
+    <input class="sl-form-control" id="workspace" required aria-describedby="name-help">
+    <div class="sl-form-text" id="name-help">Choose a name your team will recognize.</div>
+  </div>
+  ${check('public','Show in our gallery')}
+  <button class="sl-btn sl-btn-outline-primary sl-mt-3" type="reset">Reset</button>
+</form>`),
+  example('Disable a section', 'Set <code>disabled</code> on a fieldset to disable the native controls inside it. Keep an explanation visible outside the disabled region.',
+`<p>Upgrade your plan to unlock these features.</p>
+<fieldset disabled>
+  <legend>Premium effects</legend>
+  ${check('unicorns','Unlimited unicorns')}
+  <button class="sl-btn sl-btn-primary" type="button">Unlock</button>
+</fieldset>`));
+
+add('forms', 'form-control', 'Form controls',
+  'Give inputs and textareas a rounded surface, legible hints and a visible focus ring.',
+  example('Text and help', 'Use a visible label even when the placeholder gives an example. Let the browser pick a suitable keyboard by choosing the right input type.',
+`<label for="email" class="sl-form-label">Contact email</label>
+<input type="email" class="sl-form-control" id="email" placeholder="you@example.com" aria-describedby="email-help">
+<div id="email-help" class="sl-form-text">For project notifications only.</div>
+<label for="idea" class="sl-form-label sl-mt-3">Design brief</label>
+<textarea class="sl-form-control" id="idea" rows="3" placeholder="A gentle gradient, please"></textarea>`),
+  example('Size and editability', 'Apply <code>.sl-form-control-sm</code> or <code>.sl-form-control-lg</code> alongside the base class. A read-only field remains selectable. The plaintext variant removes the frame.',
+`<div class="sl-vstack sl-gap-2">
+  <input class="sl-form-control sl-form-control-lg" aria-label="Headline" placeholder="Large">
+  <input class="sl-form-control" aria-label="Summary" placeholder="Default">
+  <input class="sl-form-control sl-form-control-sm" aria-label="Caption" placeholder="Small">
+  <input class="sl-form-control" value="Read only" aria-label="Role" readonly>
+  <input class="sl-form-control-plaintext" value="Unframed text" aria-label="Project" readonly>
+  <input class="sl-form-control" value="Disabled" aria-label="Quota" disabled>
+</div>`),
+  example('File, color and suggestions', 'The native picker handles local files and colors. A datalist provides suggestions while leaving other values available.',
+`<label class="sl-form-label" for="art">Artwork</label>
+<input class="sl-form-control" type="file" accept="image/*" id="art" multiple>
+<label class="sl-form-label sl-mt-3" for="tint">Tint</label>
+<input type="color" class="sl-form-control sl-form-control-color" id="tint" value="#7642ed">
+<label class="sl-form-label sl-mt-3" for="style">Style</label>
+<input class="sl-form-control" id="style" list="style-options">
+<datalist id="style-options">${choices}</datalist>`));
+
+add('forms', 'select', 'Select',
+  'Keep native select menus and style the closed control to match other fields.',
+  example('Default and sizing', 'Choose <code>.sl-form-select</code> for a full-width control. Add a small or large modifier for denser or more prominent forms.',
+    ['lg','','sm'].map((size,i) => `<select class="sl-form-select${size ? ' sl-form-select-'+size : ''} sl-mb-2" aria-label="Tone ${i+1}">
+  ${choices}
+</select>`).join('\n')),
+  example('Multiple and disabled', 'The HTML <code>size</code> attribute sets the number of visible rows. Give users instructions when multiple selection needs a modifier key.',
+`<label for="tones" class="sl-form-label">Choose one or more voices</label>
+<select class="sl-form-select" id="tones" multiple size="3">
+  ${choices}
+</select>
+<select class="sl-form-select sl-mt-2" aria-label="Unavailable preset" disabled>
+  <option>Custom model unavailable</option>
+</select>`));
+
+add('forms', 'checks-radios', 'Checks and radios',
+  'Choose checkboxes for independent options, radios for one choice, or switches for settings that take effect immediately.',
+  example('Checkboxes', 'Use a label next to the input to make the entire description clickable. A disabled checkbox dims its label too.',
+    check('cloud','Cloud sync','checkbox','checked')+'\n'+check('draft','Keep drafts')+'\n'+check('archive','Archive to tape','checkbox','disabled')),
+  {title:'Mixed state',text:'Set the DOM property from JavaScript to show that only some child options are selected. It does not affect the submitted value.',lang:'js',code:"document.querySelector('#cloud').indeterminate = true"},
+  example('Inline choices', 'Give every radio in a group the same name and each option its own value. Use a fieldset and legend to name the group.',
+`<fieldset>
+  <legend>Export format</legend>
+  ${check('pdf','PDF','radio','name="export" value="pdf" checked','sl-form-check-inline')}
+  ${check('html','HTML','radio','name="export" value="html"','sl-form-check-inline')}
+</fieldset>`),
+  example('Switches and reverse alignment', 'Use a checkbox with <code>role="switch"</code>. Apply <code>.sl-form-check-reverse</code> to place the control at the inline end. Give any standalone control an accessible name.',
+    check('magic','Magic edits','checkbox','role="switch" checked','sl-form-switch')+'\n'+check('cats','Cat mode','checkbox','role="switch"','sl-form-switch sl-form-check-reverse')),
+  example('Button appearance', 'Place <code>.sl-btn-check</code> immediately before its label. Keep the input in the focus order so the keyboard still works.',
+`<input type="checkbox" class="sl-btn-check" id="turbo">
+<label class="sl-btn sl-btn-outline-primary" for="turbo">Turbo mode</label>`));
+
+add('forms', 'range', 'Range',
+  'Use a slider when an approximate value is enough. Native keyboard controls work without a script.',
+  example('Minimum, maximum and step', 'This slider has six possible values, starting at zero and increasing by two. Press an arrow key while the slider has focus.',
+`<label class="sl-form-label" for="intensity">Sparkle intensity</label>
+<input class="sl-form-range" type="range" id="intensity" min="0" max="10" step="2" value="6">
+<output for="intensity" id="level">6</output>`),
+  {title:'Show the current value',text:'Add this small listener after the slider to update the output as the thumb moves.',lang:'js',code:`const slider = document.getElementById('intensity')
+const result = document.getElementById('level')
+slider.addEventListener('input', () => {
+  result.value = slider.value
+})`},
+  example('Unavailable controls', 'Disable the slider when a setting cannot change and display the current value alongside the label.',
+`<label class="sl-form-label" for="drama">Drama at 80%</label>
+<input class="sl-form-range" type="range" id="drama" value="80" disabled>`));
+
+add('forms', 'input-group', 'Input group',
+  'Join labels, units, controls and actions along one shared edge.',
+  example('Add-ons', 'Place the label above the group. The browser announces the unit through <code>aria-describedby</code>.',
+`<label class="sl-form-label" for="price">Subscription</label>
+<div class="sl-input-group">
+  <span class="sl-input-group-text">$</span>
+  <input class="sl-form-control" type="number" min="0" id="price" aria-describedby="period" value="12">
+  <span class="sl-input-group-text" id="period">USD / month</span>
+</div>`),
+  example('Multiple controls', 'The controls divide available space evenly. The small and large variants belong on the group. Apply <code>.sl-flex-nowrap</code> when every segment must stay on the same line.',
+`<div class="sl-input-group sl-input-group-sm">
+  <span class="sl-input-group-text">Name</span>
+  <input class="sl-form-control" aria-label="First name" placeholder="First">
+  <input class="sl-form-control" aria-label="Last name" placeholder="Last">
+</div>
+<div class="sl-input-group sl-input-group-lg sl-mt-3">
+  <span class="sl-input-group-text"><input class="sl-form-check-input" type="checkbox" aria-label="Use preset"></span>
+  <select class="sl-form-select" aria-label="Preset">${choices}</select>
+</div>`),
+  example('Button add-ons', 'Submit, reset and dropdown buttons can sit beside a field. A native reset clears the text in this example.',
+`<form class="sl-input-group">
+  <input class="sl-form-control" aria-label="Prompt" placeholder="Type a prompt">
+  <button class="sl-btn sl-btn-outline-primary" type="reset">Clear</button>
+</form>`));
+
+add('forms', 'floating-labels', 'Floating labels',
+  'Keep a field name visible after typing without a separate line above the control.',
+  example('Text inputs', 'Place the input before its label in <code>.sl-form-floating</code>. Include a placeholder so CSS can distinguish an empty field from a filled one.',
+`<div class="sl-form-floating">
+  <input class="sl-form-control" id="project" placeholder="Project name">
+  <label for="project">Project name</label>
+</div>`),
+  example('Textareas and selects', 'Use a height utility or a custom height on the textarea for more room. The label stays above a selected value.',
+`<div class="sl-form-floating sl-mb-3">
+  <textarea class="sl-form-control" style="height: 7rem" id="feedback" placeholder="Feedback"></textarea>
+  <label for="feedback">Feedback</label>
+</div>
+<div class="sl-form-floating">
+  <select class="sl-form-select" id="voice">${choices}</select>
+  <label for="voice">Voice</label>
+</div>`),
+  example('Joined fields', 'Wrap the input and label together before adding them to a group. Keep the prefix outside the floating wrapper.',
+`<div class="sl-input-group">
+  <span class="sl-input-group-text">@</span>
+  <div class="sl-form-floating">
+    <input class="sl-form-control" id="handle" value="orbit" placeholder="Username" readonly>
+    <label for="handle">Username</label>
+  </div>
+</div>`));
+
+add('forms', 'layout', 'Form layout',
+  'Use the same responsive grid and spacing utilities for page content and forms.',
+  example('Field grid', 'Apply gutters on the row and choose a width for each column. Here the two fields stack until the small breakpoint.',
+`<div class="sl-row sl-g-3">
+  <div class="sl-col-sm-6">
+    <label class="sl-form-label" for="title">Title</label>
+    <input class="sl-form-control" id="title">
+  </div>
+  <div class="sl-col-sm-6">
+    <label class="sl-form-label" for="caption">Caption</label>
+    <input class="sl-form-control" id="caption">
+  </div>
+</div>`),
+  example('Horizontal labels', 'Match <code>.sl-col-form-label-sm</code> or <code>.sl-col-form-label-lg</code> to the size of the adjacent control.',
+`<div class="sl-row sl-g-2">
+  <label class="sl-col-sm-4 sl-col-form-label sl-col-form-label-sm" for="slug">Page slug</label>
+  <div class="sl-col-sm-8">
+    <input class="sl-form-control sl-form-control-sm" id="slug" value="instant-glow">
+  </div>
+</div>`),
+  example('Inline and automatic widths', 'Let the action fit its content and use the rest of the row for a text input. The visually hidden label still identifies the field.',
+`<form class="sl-row sl-g-2 sl-align-items-center">
+  <div class="sl-col">
+    <label for="filter" class="sl-visually-hidden">Filter</label>
+    <input class="sl-form-control" id="filter" placeholder="Filter">
+  </div>
+  <div class="sl-col-auto"><button type="reset" class="sl-btn">Clear</button></div>
+</form>`));
+
+add('forms', 'validation', 'Validation',
+  'Show local validation after submission or render field-specific feedback from a server.',
+  example('Validate on submit', 'Load <code>slop.js</code> and pair <code>.sl-needs-validation</code> with <code>novalidate</code>. Submission adds <code>.sl-was-validated</code>, reveals feedback and focuses the first invalid field. A valid form submits normally.',
+`<form class="sl-needs-validation" novalidate>
+  <label class="sl-form-label" for="team">Team name</label>
+  <input class="sl-form-control" id="team" required minlength="3" aria-describedby="team-error">
+  <div class="sl-invalid-feedback" id="team-error">Enter at least three characters.</div>
+  <div class="sl-valid-feedback">That fits!</div>
+  <button class="sl-btn sl-btn-primary sl-mt-3" type="submit">Check team</button>
+</form>`),
+  example('Explicit states', 'Set <code>.sl-is-valid</code> or <code>.sl-is-invalid</code> directly for server results. Pair an invalid field with <code>aria-invalid</code> and a linked explanation. Feedback belongs after its field.',
+`<label class="sl-form-label" for="username">Username</label>
+<div class="sl-input-group sl-has-validation">
+  <span class="sl-input-group-text">@</span>
+  <input class="sl-form-control sl-is-invalid" id="username" value="robot" aria-invalid="true" aria-describedby="taken">
+  <div class="sl-invalid-feedback" id="taken">That handle is taken. Try robot2.</div>
+</div>
+<label class="sl-form-label sl-mt-3" for="region">Region</label>
+<select class="sl-form-select sl-is-valid" id="region"><option>Pacific</option></select>
+<div class="sl-valid-feedback">Supported region</div>`),
+  example('Tooltips', 'Use a positioned wrapper and leave room for <code>.sl-valid-tooltip</code> or <code>.sl-invalid-tooltip</code> under the field. In tight layouts, inline feedback avoids overlap.',
+`<div class="sl-position-relative sl-pb-5">
+  <label class="sl-form-label" for="pin">Four digit PIN</label>
+  <input class="sl-form-control sl-is-invalid" id="pin" value="12" aria-invalid="true" aria-describedby="pin-tip">
+  <div class="sl-invalid-tooltip" id="pin-tip">Two digits missing</div>
+</div>`));
+
 export default pages;
