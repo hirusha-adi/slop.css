@@ -63,6 +63,17 @@
 .form-control-color::-webkit-color-swatch { border: 0; border-radius: .45em; }
 .form-control-color::-moz-color-swatch { border: 0; border-radius: .45em; }
 .form-select { cursor: pointer; }
+.form-select:not([multiple],[size]:not([size="1"])) {
+  appearance: none;
+  padding-inline-end: 2.6em;
+  background-image: var(--bs-form-select-bg-img,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%238567d7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")), var(--bs-form-select-bg-icon,none);
+  background-position: right .9em center, right 2.2em center;
+  background-size: 1em 1em;
+  background-repeat: no-repeat;
+}
+.form-select:not([multiple],[size]:not([size="1"])):dir(rtl) {
+  background-position: left .9em center, left 2.2em center;
+}
 .form-select option { background: var(--bs-surface); color: var(--bs-text); }
 .form-select:is([multiple],[size]) option { padding: .4em .6em; border-radius: .4em; }
 
@@ -77,6 +88,26 @@
   vertical-align: -.2em;
   accent-color: var(--bs-primary);
   cursor: pointer;
+  appearance: none;
+  border: 1px solid var(--bs-secondary-border);
+  border-radius: .37em;
+  background: var(--bs-form-check-bg,var(--bs-surface)) var(--bs-form-check-bg-image,none) center / contain no-repeat;
+}
+.form-check-input[type=radio] { border-radius: 50%; }
+.form-check-input:checked, .form-check-input[type=checkbox]:indeterminate {
+  --bs-form-check-bg: var(--bs-primary);
+  border-color: transparent;
+  box-shadow: 0 .12em .4em var(--bs-primary-border);
+}
+.form-check-input[type=checkbox]:checked {
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3 3 7-7' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.form-check-input[type=radio]:checked {
+  --bs-form-check-bg-image: radial-gradient(circle,white 36%,transparent 40%);
+}
+.form-check-input[type=checkbox]:indeterminate {
+  --bs-form-check-bg-image: linear-gradient(white,white);
+  background-size: 58% 12%;
 }
 .form-check > .form-check-input { position: absolute; inset-inline-start: 0; inset-block-start: .17em; }
 .form-check-reverse > .form-check-input { inset-inline-start: auto; inset-inline-end: 0; }
@@ -85,7 +116,7 @@
 .form-switch { padding-inline-start: 3.05em; }
 .form-switch.form-check-reverse { padding-inline: 0 3.05em; }
 .form-switch .form-check-input {
-  appearance: none;
+  border: none;
   width: 2.5em;
   height: 1.4em;
   inset-block-start: .1em;
@@ -100,7 +131,7 @@
   height: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: white;
+  background: var(--bs-form-switch-bg,white) center / contain no-repeat;
   box-shadow: 0 2px 5px #18032e40;
   transition: transform .18s;
 }
@@ -183,11 +214,11 @@
   display: none;
   width: 100%;
   margin-block-start: .36rem;
-  color: var(--bs-success-text);
+  color: var(--bs-form-valid-color);
   font-size: .86rem;
   font-weight: 620;
 }
-.invalid-feedback { color: var(--bs-danger-text); }
+.invalid-feedback { color: var(--bs-form-invalid-color); }
 .valid-tooltip, .invalid-tooltip {
   position: absolute;
   z-index: 5;
@@ -201,8 +232,8 @@
   color: var(--bs-on-success);
 }
 .invalid-tooltip { background: var(--bs-danger); color: var(--bs-on-danger); }
-.is-valid, .was-validated :enabled:valid { --bs-field-border: var(--bs-success); }
-.is-invalid, .was-validated :enabled:invalid { --bs-field-border: var(--bs-danger); }
+.is-valid, .was-validated :enabled:valid { --bs-field-border: var(--bs-form-valid-border-color); }
+.is-invalid, .was-validated :enabled:invalid { --bs-field-border: var(--bs-form-invalid-border-color); }
 .form-check-input:is(.is-valid,.is-invalid), .was-validated .form-check-input {
   accent-color: var(--bs-field-border);
   outline: 1px solid var(--bs-field-border);
@@ -214,6 +245,6 @@
 .was-validated :enabled:invalid ~ :is(.invalid-feedback,.invalid-tooltip) { display: block; }
 
 @media (forced-colors: active) {
-  .form-switch .form-check-input { appearance: auto; }
+  .form-select:not([multiple],[size]:not([size="1"])), .form-check-input { appearance: auto; background-image: none; }
   .form-switch .form-check-input::before { content: none; }
 }
