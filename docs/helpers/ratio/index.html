@@ -75,13 +75,13 @@
 </section>
 <section class="sl-section">
   <h2 id="a-custom-frame">A custom frame</h2>
-  <p>Use CSS width divided by height in <code>--bs-ratio</code>. The child fills the frame, so set an object fit on media.</p>
+  <p>Express the height as a percentage of the width in <code>--bs-aspect-ratio</code>. The child fills the frame, so set an object fit on media.</p>
 
-  <div class="sl-preview"><div class="sl-preview-body"><div class="ratio bg-info-subtle rounded" style="--bs-ratio: 3 / 1">
+  <div class="sl-preview"><div class="sl-preview-body"><div class="ratio bg-info-subtle rounded" style="--bs-aspect-ratio: 33.3333%">
   <img class="object-fit-contain" src="../../../demo/sparkle.webp" alt="Purple star">
 </div></div>
   <div class="sl-preview-bar">HTML<button class="sl-icon-btn" data-copy><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h9q2 0 2 2v8q0 2-2 2h-9q-2 0-2-2v-8q0-2 2-2ZM15 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"/></svg> <span>Copy</span></button></div>
-  <pre class="sl-code"><code><b>&lt;div</b> <em>class</em>=<i>"ratio bg-info-subtle rounded"</i> <em>style</em>=<i>"--bs-ratio: 3 / 1"</i><b>&gt;</b>
+  <pre class="sl-code"><code><b>&lt;div</b> <em>class</em>=<i>"ratio bg-info-subtle rounded"</i> <em>style</em>=<i>"--bs-aspect-ratio: 33.3333%"</i><b>&gt;</b>
   <b>&lt;img</b> <em>class</em>=<i>"object-fit-contain"</i> <em>src</em>=<i>"https://cdn.jsdelivr.net/gh/hirusha-adi/slop.css@main/demo/sparkle.webp"</i> <em>alt</em>=<i>"Purple star"</i><b>&gt;</b>
 <b>&lt;/div</b><b>&gt;</b></code></pre>
 </div>
