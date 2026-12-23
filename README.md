@@ -68,3 +68,13 @@ npm test
 ```
 
 Edit CSS modules and utility generators under `src/`, the standalone runtime in `slop.js` and documentation templates under `docs-src/`. Run `npm run build:css` to generate just the CSS and icon sprite, or rebuild the entire site before committing. Tests also check local links, IDs and component targets. The [site font](demo/plus-jakarta-sans-LICENSE.txt) and [generated illustrations](demo/artwork.md) are optional demo assets.
+
+### Browser tests
+
+For the optional browser suite, install the development dependency with `npm ci`. Set `CHROME` to a Chromium executable or run `npx playwright-core install chromium` to install a matching browser.
+
+```sh
+npm run test:browser
+```
+
+To repeat the same component checks with Bootstrap’s runtime, set `BOOTSTRAP_JS` to a local copy of the official 5.3.9 `bootstrap.bundle.min.js` before running the suite. The tests load each runtime on a fresh page. Neither the documentation nor the distributed files import Bootstrap.

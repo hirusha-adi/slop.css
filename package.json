@@ -13,6 +13,10 @@
   "scripts": {
     "build:css": "node scripts/css.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node scripts/check.mjs"
+    "test": "node scripts/check.mjs",
+    "test:browser": "node --test tests/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }
