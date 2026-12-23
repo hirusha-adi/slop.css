@@ -309,7 +309,7 @@ add('forms', 'validation', 'Validation',
 <select class="form-select is-valid" id="region"><option>Pacific</option></select>
 <div class="valid-feedback">Supported region</div>`),
   example('Tooltips', 'Use a positioned wrapper and leave room for <code>.valid-tooltip</code> or <code>.invalid-tooltip</code> under the field. In tight layouts, inline feedback avoids overlap.',
-`<div class="position-relative pb-5">
+`<div class="position-relative mb-5">
   <label class="form-label" for="pin">Four digit PIN</label>
   <input class="form-control is-invalid" id="pin" value="12" aria-invalid="true" aria-describedby="pin-tip">
   <div class="invalid-tooltip" id="pin-tip">Two digits missing</div>
